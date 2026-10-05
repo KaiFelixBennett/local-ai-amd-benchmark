@@ -228,6 +228,10 @@ through "bring your own key", without a Copilot subscription and without signing
 The agents used here are in [`harness/agents/`](harness/agents/): drop them into
 `.github/agents/` and they show up in the chat picker.
 
+Prefer an agent in the terminal? [hermes-claude-code-local](https://github.com/KaiFelixBennett/hermes-claude-code-local)
+wires Hermes Agent and Claude Code to the same kind of `llama-server`, with a one-command setup
+for Windows, Linux and macOS. The runs measured here used VS Code, not that stack.
+
 **3. Check that this repository is not lying to you.**
 
 ```bash
