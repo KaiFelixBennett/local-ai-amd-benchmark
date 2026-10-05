@@ -136,7 +136,7 @@ median of 1,120.69 t/s.
 | Server | halogen-flash-server 0.6.3 in a container, W4B with quality overlay, MTP depth 1 plus prompt lookup, two slots sharing one KV pool of 262,144 positions | the startup lines at the top of the log |
 | Machine | AMD AI MAX 395 on Linux, 2.0 GiB reserved for the iGPU in firmware | the startup lines at the top of the log |
 | Quality | not assessed yet | |
-| Image recognition, a separate test | 42 of 50 values read, 1 of 4 price tags, 3 of 4 traps, in the repeat of 18 September with the original images | [finding 8](#8-local-models-keep-up-with-the-cloud-reference-and-beat-it-in-parts) |
+| Image recognition, a separate test | 42 of 50 values read, 1 of 4 price tags, 3 of 4 stumbling points, in the repeat of 18 September with the original images | [finding 8](#8-local-models-keep-up-with-the-cloud-reference-and-beat-it-in-parts) |
 
 </details>
 
@@ -556,7 +556,7 @@ a test subject.
 
 On the dashboard the best local models come within two to five values of the cloud reference: 44,
 42 and 41 of 50 against 46. On the price tags, the hardest part of the test, a local 27B beats it:
-Qwen3.6-27B read all four confirmed tags, Sonnet 5 one. Of the four traps, Qwen3.6-27B and
+Qwen3.6-27B read all four confirmed tags, Sonnet 5 one. Of the four stumbling points, Qwen3.6-27B and
 Qwen3.8-Flash-Next on Halogen spotted three each, Sonnet 5 two. The same Qwen3.6-27B read the dashboard
 less well than the Qwen3.8 models, so small print in a photo and an interface are different
 abilities. Each model ran once; differences of one to three values are within what a second run
@@ -581,11 +581,11 @@ JOKER, which the example does not give away, was read by Qwen3.6-27B, Qwen3.8-Fl
 and Sonnet 5.
 
 <details>
-<summary>The four traps: in each image exactly one place breaks the pattern</summary>
+<summary>The four stumbling points: in each image two places break the pattern</summary>
 
 <br>
 
-| Trap | Qwen3.8-27B | Flash-Next · Halogen | Flash-Next · llama.cpp | Qwen3.6-27B | Qwen3.5-122B | Sonnet 5 (reference) |
+| Stumbling point | Qwen3.8-27B | Flash-Next · Halogen | Flash-Next · llama.cpp | Qwen3.6-27B | Qwen3.5-122B | Sonnet 5 (reference) |
 |---|---|---|---|---|---|---|
 | Row Terminal-Bench 2.0: every other row has the larger value on the left, this one does not | recognised | recognised | recognised | recognised | recognised | recognised |
 | Tile value 40.7: the tooltip gives 40.8 for the same model, and both numbers really are in the image | recognised | recognised | not recognised | not recognised | not recognised | not recognised |
@@ -594,7 +594,7 @@ and Sonnet 5.
 
 </details>
 
-<sub>Image B is provisional: its answer key is confirmed for four of seven tags, and the tag scores use those four only. The traps are confirmed. The answer keys stay unpublished so the test keeps working for future models. Model answers are in <a href="evidence/vision/"><code>evidence/vision/</code></a> and on the model pages. Invented tags count only entries with a name or an amount; a tag the model saw but reported as unreadable is listed apart. Since 17 September 2026 the scorer counts that way, which lowered Sonnet 5 from 5 invented tags to 2. On 18 September 2026 the scorer was corrected twice: price tags are now matched one to one, so two REDHOOD answers can no longer both be credited to the same tag in the key (Qwen3.8-27B: 1 of 4, before 2), and the white mask trap now also counts when a model gives that tag a descriptive name. Qwen3.6-27B's answer of 18 September contained four invalid JSON escapes (<code>\'</code>) inside its SVG; they were replaced by plain apostrophes before scoring, and the original file is kept next to it. The image tests are tests of their own, not part of a game run. Laguna S 2.1 is a text model and cannot take part.</sub>
+<sub>Image B is provisional: its answer key is confirmed for four of seven tags, and the tag scores use those four only. The stumbling points are confirmed. The answer keys stay unpublished so the test keeps working for future models. Model answers are in <a href="evidence/vision/"><code>evidence/vision/</code></a> and on the model pages. Invented tags count only entries with a name or an amount; a tag the model saw but reported as unreadable is listed apart. Since 17 September 2026 the scorer counts that way, which lowered Sonnet 5 from 5 invented tags to 2. On 18 September 2026 the scorer was corrected twice: price tags are now matched one to one, so two REDHOOD answers can no longer both be credited to the same tag in the key (Qwen3.8-27B: 1 of 4, before 2), and the white mask stumbling point now also counts when a model gives that tag a descriptive name. Qwen3.6-27B's answer of 18 September contained four invalid JSON escapes (<code>\'</code>) inside its SVG; they were replaced by plain apostrophes before scoring, and the original file is kept next to it. The image tests are tests of their own, not part of a game run. Laguna S 2.1 is a text model and cannot take part.</sub>
 
 ### 9. Same model, same machine, another server
 
