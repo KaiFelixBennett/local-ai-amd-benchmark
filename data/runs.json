@@ -367,7 +367,7 @@
    "presentation": 7,
    "code_quality": 7,
    "scope": 8,
-   "status": "proposal"
+   "status": "confirmed"
   },
   "spec": "DFlash2, spec 6, draft-conf 0.7",
   "build": "Strata 0.1.56 (CUDA 13)",
@@ -376,7 +376,7 @@
   "ub": null,
   "media": null,
   "source": "Strata engine log (Strata 0.1.56, CUDA 13), written along by scripts/strata_mitschrift.py without a proxy, 324 of 417 responses at >=200 tokens; re-derived by scripts/parse_logs.py",
-  "note": "Derselbe Auftrag wie in den Läufen mit llama.cpp und Halogen, diesmal auf der RTX 5080 im PC mit Strata 0.1.56 und den Gewichten GSQ-RCO-IQ3_S. Die Experten liegen im Arbeitsspeicher, ein Experten-Cache auf der Grafikkarte; was dort fehlt, holt die Karte über PCIe 5.0 nach. Ein Slot, Denken ohne Grenze. Ohne Proxy zählen nur beantwortete Anfragen. Die Qualitätsbewertung ist ein Vorschlag.",
+  "note": "Derselbe Auftrag wie in den Läufen mit llama.cpp und Halogen, diesmal auf der RTX 5080 im PC mit Strata 0.1.56 und den Gewichten GSQ-RCO-IQ3_S. Die Experten liegen im Arbeitsspeicher, ein Experten-Cache auf der Grafikkarte; was dort fehlt, holt die Karte über PCIe 5.0 nach. Ein Slot, Denken ohne Grenze. Ohne Proxy zählen nur beantwortete Anfragen.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log",
@@ -437,7 +437,7 @@
    "presentation": 6,
    "code_quality": 7,
    "scope": 7,
-   "status": "proposal"
+   "status": "confirmed"
   },
   "spec": "DFlash2, spec 6, draft-conf 0.35",
   "build": "Strata 0.1.57 (HIP)",
@@ -446,7 +446,7 @@
   "ub": null,
   "media": null,
   "source": "Strata engine log (Strata 0.1.57, HIP), written along by scripts/strata_mitschrift.py without a proxy, 506 of 775 responses at >=200 tokens; the capture started at 19:14:13 and misses the first 14 responses of the run; re-derived by scripts/parse_logs.py",
-  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit dem Agenten pi statt Copilot Chat, auf der R9700 im selben PC wie die RTX 5080, mit Strata 0.1.57 (HIP) und den Gewichten GSQ-RCO-IQ3_S. Ein Slot, Denken ohne Grenze, einmal „weiter“. Die Mitschrift begann erst um 19:14:13: Die ersten 14 Antworten (19:10:31 bis 19:13:58) fehlen im Protokoll und in allen Werten hier. Laut pi-Session waren es 789 Antworten und 196,9 Minuten Arbeitsfenster. Die Qualitätsbewertung ist ein Vorschlag.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit dem Agenten pi statt Copilot Chat, auf der R9700 im selben PC wie die RTX 5080, mit Strata 0.1.57 (HIP) und den Gewichten GSQ-RCO-IQ3_S. Ein Slot, Denken ohne Grenze, einmal „weiter“. Die Mitschrift begann erst um 19:14:13: Die ersten 14 Antworten (19:10:31 bis 19:13:58) fehlen im Protokoll und in allen Werten hier. Laut pi-Session waren es 789 Antworten und 196,9 Minuten Arbeitsfenster.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log",
@@ -500,9 +500,15 @@
    "dateien_test": 8,
    "zeilen_test": 1006
   },
-  "quality": null,
+  "quality": 33,
   "quality_scale": 40,
-  "rubric": null,
+  "rubric": {
+   "game_feel": 8,
+   "presentation": 9,
+   "code_quality": 7,
+   "scope": 9,
+   "status": "confirmed"
+  },
   "spec": "dspark-Drafts, Schwelle 0,6",
   "build": "Abyss 1.3.244 (Engine Strata, HIP, ROCm 10.2.0)",
   "ctx": 262144,
@@ -510,7 +516,7 @@
   "ub": null,
   "media": null,
   "source": "Abyss-Mitschrift (abyss-capture) auf dem Inferenzrechner, ohne Proxy: requests.jsonl mit einer Zeile je beantworteter Anfrage aus /metrics des Servers, 478 von 755 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py. Eine Testanfrage um 15:59:15 vor dem Lauf zählt nicht.",
-  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit DeepSeek-V4.1-Flash-1017 in IQ2_XXS (Variante 132G) auf der R9700 im CachyOS-Rechner mit Threadripper PRO 5955WX und 125 GiB RAM, Server Abyss 1.3.244. Die Experten liegen im VRAM, in einer RAM-Stufe von 92 GB und auf der NVMe. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. 6 h 39 min am Stück mit nur dem Auftrag, ohne „weiter“; vier Kompaktierungen bei rund 252 000 Tokens, der größte Prompt hatte 252202 Tokens. Decode fällt dabei kaum ab: 31,3 t/s im Median bis 64K, 29,8 t/s ab 192K. Eine Anfrage scheiterte im Server mit HTTP 500, pi fragte neu an. Am Ende 79 von 79 Tests grün, Lint, Typprüfung und Build sauber. Eine Qualitätsbewertung steht noch aus.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit DeepSeek-V4.1-Flash-1017 in IQ2_XXS (Variante 132G) auf der R9700 im CachyOS-Rechner mit Threadripper PRO 5955WX und 125 GiB RAM, Server Abyss 1.3.244. Die Experten liegen im VRAM, in einer RAM-Stufe von 92 GB und auf der NVMe. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. 6 h 39 min am Stück mit nur dem Auftrag, ohne „weiter“; vier Kompaktierungen bei rund 252 000 Tokens, der größte Prompt hatte 252202 Tokens. Decode fällt dabei kaum ab: 31,3 t/s im Median bis 64K, 29,8 t/s ab 192K. Eine Anfrage scheiterte im Server mit HTTP 500, pi fragte neu an. Am Ende 79 von 79 Tests grün, Lint, Typprüfung und Build sauber.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",

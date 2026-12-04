@@ -81,7 +81,7 @@ Selbst geprüft am 03.12.2026 um 23:30 im Arbeitsordner:
 - `vite build` fehlerfrei (JS 1 713 kB, gzip 407 kB)
 - Umfang, gezählt wie in `data/runs.json`: alle `.ts`, `.js`, `.cjs`, `.mjs`, `.css` und `.html` ohne `node_modules/` und `dist/`, Tests und Konfig-Skripte eingeschlossen. Das sind 45 Dateien mit 15 356 Zeilen, darunter 8 Testdateien mit 1 006 Zeilen.
 
-Den Funktionsumfang und die bekannten Einschränkungen beschreibt der Agent in `README.md` und `PROGRESS.md`. Eine Qualitätsbewertung steht noch aus.
+Den Funktionsumfang und die bekannten Einschränkungen beschreibt der Agent in `README.md` und `PROGRESS.md`. Die Qualitätsbewertung ist bestätigt: 33 von 40 Punkten (Spielgefühl 8, Präsentation 9, Codequalität 7, Umfang 9), die Begründungen stehen auf der Modellseite.
 
 ## Zu den Protokolldateien
 
