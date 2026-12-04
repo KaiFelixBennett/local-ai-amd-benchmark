@@ -27,9 +27,9 @@ tried out first hand on local, affordable AMD hardware.</p>
 <p>
   <a href="https://benchmark.securesight.ai"><img alt="Website benchmark.securesight.ai" src="https://img.shields.io/badge/website-benchmark.securesight.ai-cb7815?style=flat-square"></a>
   <a href="#halogen-the-fastest-run"><img alt="Fastest run: Qwen3.8-Flash-Next on Halogen, 38.28 t/s decode median" src="https://img.shields.io/badge/fastest_run-38.28_t%2Fs_%C2%B7_Halogen-e0533d?style=flat-square"></a>
-  <a href="#verify-every-number"><img alt="3,013,509 tokens generated, as printed by scripts/parse_logs.py" src="https://img.shields.io/badge/tokens_generated-3%2C013%2C509-1c9ab8?style=flat-square"></a>
-  <a href="evidence/SHA256SUMS"><img alt="7 raw server logs, pinned by SHA-256" src="https://img.shields.io/badge/raw_logs-7_%C2%B7_SHA--256_pinned-8957e5?style=flat-square"></a>
-  <img alt="Servers: llama.cpp on Vulkan, and Halogen in one run" src="https://img.shields.io/badge/servers-llama.cpp_Vulkan_%C2%B7_Halogen-141130?style=flat-square">
+  <a href="#verify-every-number"><img alt="3,560,055 tokens generated, as printed by scripts/parse_logs.py" src="https://img.shields.io/badge/tokens_generated-3%2C560%2C055-1c9ab8?style=flat-square"></a>
+  <a href="evidence/SHA256SUMS"><img alt="8 runs with raw server data, pinned by SHA-256" src="https://img.shields.io/badge/raw_logs-8_%C2%B7_SHA--256_pinned-8957e5?style=flat-square"></a>
+  <img alt="Servers: llama.cpp on Vulkan, Halogen and Abyss in one run each" src="https://img.shields.io/badge/servers-llama.cpp_Vulkan_%C2%B7_Halogen_%C2%B7_Abyss-141130?style=flat-square">
   <a href="#license-and-citation"><img alt="Code MIT, measurement data CC BY 4.0" src="https://img.shields.io/badge/license-MIT_%C2%B7_data_CC_BY_4.0-3fb950?style=flat-square"></a>
 </p>
 
@@ -246,8 +246,8 @@ Python 3, no dependencies. `parse_logs.py` also reads a log of your own: pass it
 
 ## Every measured run
 
-Seven agent runs have a raw server log. Their speed is the median over every response of 200
-tokens or more in that log.
+Eight agent runs have raw server data: seven a server log, one the request log of its server.
+Their speed is the median over every response of 200 tokens or more in that log.
 
 | Model | Task | Decode | Quality | Tests | Evidence |
 |---|---|--:|--:|--:|---|
@@ -260,9 +260,11 @@ tokens or more in that log.
 | Qwen3.8-Flash-Next<br><sub>W4B · Halogen</sub> | Moorhuhn | **38.28** | **32** ✓ | 11 | [log](evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2) |
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Clair Obscure | **10.93** | 22 | 0 | [log](evidence/logs/qwen38-flashnext-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-clairobscure-evox2) |
 | DeepSeek-V4-Flash-0731<br><sub>UD-IQ3_XXS</sub> | Clair Obscure | **7.02** | 16 | 0 | [log](evidence/logs/deepseek-v4-flash-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/deepseek-v4-flash-0731/en?lauf=deepseek-v4-flash-clairobscure-evox2) |
+| **Radeon AI PRO R9700 · Threadripper, CachyOS** | | | | | |
+| DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | — | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) |
 
 <sub><b>Decode</b> median in t/s · <b>Quality</b> rubric of four criteria with 10 points each (game feel, presentation, code quality, scope), ✓ confirmed, — not assessed yet, the others are proposals · <b>Tests</b> files named <code>*.test.*</code> in the delivered project · <b>page</b> the model page with video, playable build and the reason behind every rubric point.<br>
-The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about 9 hours (31 Aug, 16:20 to 19:32); the rest of the first session and the second session have no server log. Qwen3.6-27B on Moorhuhn is disqualified: the prompt was sent once more together with a hint on two bugs, which the test rules do not allow. It stays as a reference, and its speed values are valid. For the Flash-Next Clair Obscure run the run notes record an older MTP version, but its log shows no draft model being loaded and no draft acceptance line, so this log cannot show what MTP contributed. The Halogen run used another server on Linux, halogen-flash-server 0.6.3 with weights in W4B, and served two requests at a time: 268 of its 652 scored responses ran next to a second one.</sub>
+The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about 9 hours (31 Aug, 16:20 to 19:32); the rest of the first session and the second session have no server log. Qwen3.6-27B on Moorhuhn is disqualified: the prompt was sent once more together with a hint on two bugs, which the test rules do not allow. It stays as a reference, and its speed values are valid. For the Flash-Next Clair Obscure run the run notes record an older MTP version, but its log shows no draft model being loaded and no draft acceptance line, so this log cannot show what MTP contributed. The Halogen run used another server on Linux, halogen-flash-server 0.6.3 with weights in W4B, and served two requests at a time: 268 of its 652 scored responses ran next to a second one. The DeepSeek-V4.1-Flash run used a second machine with an R9700 (Threadripper PRO 5955WX, 125 GiB, CachyOS), the server Abyss 1.3.244 and the agent pi; its evidence is the server's own request log, see [`evidence/README.md`](evidence/README.md). Its model page is not built yet.</sub>
 
 <details>
 <summary>Percentiles, prefill, largest prompt, tokens and GPU time per run</summary>
@@ -278,8 +280,9 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 | Qwen3.8-Flash-Next W4B · Halogen · Moorhuhn | 652 of 891 | 33.08 to 43.65 | 347.85<br><sub>1,120.69 from 8,192 new tokens</sub> | 149,681 | 1,177,886 | 634.9 |
 | Qwen3.8-Flash-Next · Clair Obscure | 92 of 106 | 9.70 to 13.85 | 109.74 | 35,009 | 238,371 | 368.0 |
 | DeepSeek-V4-Flash-0731 · Clair Obscure | 98 of 152 | 4.85 to 9.89 | 15.24 | 36,962 | 158,469 | 500.3 |
+| DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · Moorhuhn | 478 of 755 | 29.14 to 32.60 | 185.99<br><sub>909.77 from 8,192 new tokens</sub> | 169,897 | 546,546 | 369.4 |
 
-<sub><b>n</b> scored responses of all responses · <b>Prefill</b> median t/s over all prompts; Halogen logs no prefill rate, so there it is the new prompt tokens divided by the prefill time the server reports. Its requests bring 654 new tokens in the median, and requests with 32 to 511 new tokens already took 1.46 s in the median, so its median over all prompts describes those small steps; from 8,192 new tokens up its prefill median is 1,120.69 t/s over 39 requests · <b>Tokens</b> generated over all responses · <b>GPU min</b> decode plus prefill as timed by the server. Totals as <code>parse_logs.py</code> prints them: 1,521 scored responses, 3,013,509 tokens generated, 45.7 h of GPU time.</sub>
+<sub><b>n</b> scored responses of all responses · <b>Prefill</b> median t/s over all prompts; Halogen logs no prefill rate, so there it is the new prompt tokens divided by the prefill time the server reports. Its requests bring 654 new tokens in the median, and requests with 32 to 511 new tokens already took 1.46 s in the median, so its median over all prompts describes those small steps; from 8,192 new tokens up its prefill median is 1,120.69 t/s over 39 requests · <b>Tokens</b> generated over all responses · <b>GPU min</b> decode plus prefill as timed by the server. Totals as <code>parse_logs.py</code> prints them: 1,999 scored responses, 3,560,055 tokens generated, 51.9 h of GPU time.</sub>
 
 </details>
 
@@ -698,7 +701,7 @@ Nothing in the agent run tables is typed by hand. The raw logs are in [`evidence
 pinned by SHA-256, and the parser reads exactly those files:
 
 ```bash
-cd evidence && sha256sum -c SHA256SUMS && cd ..   # 23 files, all pinned
+cd evidence && sha256sum -c SHA256SUMS && cd ..   # 33 files, all pinned
 python scripts/parse_logs.py                      # re-derive every agent run figure
 python scripts/verify_runs.py                     # cross-check data/runs.json against the logs
 ```
@@ -733,7 +736,7 @@ because a benchmark that silently edits its own numbers is worth nothing.
 
 | Path | What it is |
 |---|---|
-| [`evidence/logs/`](evidence/logs/) | seven raw server logs, one per agent run: six from `llama.cpp`, one from Halogen |
+| [`evidence/logs/`](evidence/logs/) | seven raw server logs, one per agent run: six from `llama.cpp`, one from Halogen; and one directory with the capture of the run on Abyss |
 | [`evidence/reports/`](evidence/reports/) | six measurement protocols behind the synthetic figures and the findings |
 | [`evidence/csv/`](evidence/csv/) | ten tables and sweeps behind those reports |
 | [`evidence/prompts/`](evidence/prompts/) | the two prompts, exactly as the models received them |

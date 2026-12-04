@@ -101,5 +101,59 @@
   "alloc": "—",
   "price": "nach Verbrauch",
   "specs": []
+ },
+ "r9700-cachyos": {
+  "id": "r9700-cachyos",
+  "name": "Radeon AI PRO R9700 im CachyOS-Rechner",
+  "short": "R9700 · CachyOS",
+  "color": "#5b5fe6",
+  "arch": "gfx1201 · RDNA4",
+  "memory": "32 GB dediziert + 125 GiB RAM",
+  "alloc": "32.624 MiB",
+  "price": null,
+  "specs": [
+   [
+    "Zuweisbar",
+    "32.624 MiB"
+   ],
+   [
+    "Anbindung",
+    "PCIe 4.0 x16 (Root-Port 16 GT/s)"
+   ],
+   [
+    "CPU",
+    "AMD Ryzen Threadripper PRO 5955WX, 16 Kerne / 32 Threads"
+   ],
+   [
+    "RAM",
+    "125 GiB"
+   ],
+   [
+    "Mainboard",
+    "Dell 0DMYN9, BIOS 1.29.0"
+   ],
+   [
+    "Speicher",
+    "Lexar SSD M7 1 TB (NVMe), Modell unter /data"
+   ],
+   [
+    "Treiber",
+    "ROCm 10.2.0 (von Abyss mitgebracht), Kernel 7.3.5-2-cachyos"
+   ],
+   [
+    "Leistungsgrenze",
+    "300 W"
+   ],
+   [
+    "System",
+    "CachyOS"
+   ],
+   [
+    "Besonderheit",
+    "eigener Inferenzrechner; der Agent läuft auf dem Windows-PC und erreicht ihn über einen SSH-Tunnel"
+   ]
+  ],
+  "aka": "die R9700 im Threadripper-Rechner unter CachyOS",
+  "evidence": "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/system.txt"
  }
 }

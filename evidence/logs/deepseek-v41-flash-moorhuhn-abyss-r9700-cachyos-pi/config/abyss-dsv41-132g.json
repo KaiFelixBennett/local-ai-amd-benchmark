@@ -1,0 +1,51 @@
+{
+  "exe": "/data/abyss/engine/build-hip/abyss",
+  "args": [
+    "--glm-pack",
+    "/data/models/abyss/models/zephel01/DeepSeek-V4.1-Flash-1017-IQ2_XXS-32G96G-GGUF/132G/pack",
+    "--max-context",
+    "262144",
+    "--prefill",
+    "auto"
+  ],
+  "cwd": "/data/abyss/engine",
+  "tokenizer": "/data/models/abyss/models/zephel01/DeepSeek-V4.1-Flash-1017-IQ2_XXS-32G96G-GGUF/132G/pack/tokenizer",
+  "model_name": "deepseek-v4.1-flash-1017",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "port": 8080,
+  "log": "/data/abyss/engine/abyss-dsv41-132g.log",
+  "backend": "hip",
+  "gpu": [
+    0
+  ],
+  "lib_dirs": [
+    "/data/abyss/rocm-root/opt/rocm/lib"
+  ],
+  "env": {
+    "STRATA_GLM_DISK_READERS": "8",
+    "STRATA_GLM_TAIL_SKIP": "4",
+    "STRATA_GLM_TAIL_SKIP_DISK": "1",
+    "STRATA_GLM_ROUTE_AFFINITY_RAM": "0.08",
+    "STRATA_GLM_RAM_HEADROOM_GB": "16",
+    "GPU_MAX_HW_QUEUES": "2",
+    "STRATA_GLM_RESERVE_MB": "3072",
+    "STRATA_GLM_SPLIT": "0",
+    "STRATA_GLM_PREFILL_SUB": "1024",
+    "STRATA_GLM_PREFILL_MB": "4096",
+    "STRATA_GLM_RAM_GB": "92",
+    "STRATA_GLM_VL_BIAS": "/data/models/abyss/models/zephel01/DeepSeek-V4.1-Flash-1017-IQ2_XXS-32G96G-GGUF/132G/pack/exp_probs_b_vl.f32"
+  },
+  "gpu_pci": [
+    "0000:53:00.0"
+  ],
+  "vision": {
+    "exe": "/data/abyss/engine/build-vision-b12950/bin/strata-vision",
+    "mmproj": "/data/models/vision/mmproj-DeepSeek-V4.1-Flash-1017-BF16.gguf",
+    "model": "/data/models/abyss/models/zephel01/DeepSeek-V4.1-Flash-1017-IQ2_XXS-32G96G-GGUF/132G/DeepSeek-V4.1-Flash-1017-LDLQ-132G-00001-of-00006.gguf",
+    "gpu": false,
+    "threads": 24
+  }
+}
