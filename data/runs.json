@@ -328,6 +328,146 @@
   "wall_minutes": 703
  },
  {
+  "slug": "qwen38-flashnext-moorhuhn-strata-rtx5080",
+  "model": "Qwen3.8-Flash-Next",
+  "quant": "IQ3_S",
+  "engine": "Strata",
+  "hw": "rtx5080",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 79.54,
+   "p10": 54.91,
+   "p90": 107.8,
+   "peak": 130.7,
+   "n": 324
+  },
+  "prefill": {
+   "median": 154.64,
+   "max": 3196.43,
+   "large_prompts": {
+    "min_new_tokens": 8192,
+    "median": 2594.95,
+    "n": 12
+   }
+  },
+  "tokens": 398118,
+  "fixes": null,
+  "code": {
+   "dateien": 58,
+   "zeilen_quelle": 10601,
+   "dateien_test": 10,
+   "zeilen_test": 800
+  },
+  "quality": 29,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 7,
+   "presentation": 7,
+   "code_quality": 7,
+   "scope": 8,
+   "status": "proposal"
+  },
+  "spec": "DFlash2, spec 6, draft-conf 0.7",
+  "build": "Strata 0.1.56 (CUDA 13)",
+  "ctx": 204800,
+  "kv": "int8, 32768 Positionen im VRAM",
+  "ub": null,
+  "media": null,
+  "source": "Strata engine log (Strata 0.1.56, CUDA 13), written along by scripts/strata_mitschrift.py without a proxy, 324 of 417 responses at >=200 tokens; re-derived by scripts/parse_logs.py",
+  "note": "Derselbe Auftrag wie in den Läufen mit llama.cpp und Halogen, diesmal auf der RTX 5080 im PC mit Strata 0.1.56 und den Gewichten GSQ-RCO-IQ3_S. Die Experten liegen im Arbeitsspeicher, ein Experten-Cache auf der Grafikkarte; was dort fehlt, holt die Karte über PCIe 5.0 nach. Ein Slot, Denken ohne Grenze. Ohne Proxy zählen nur beantwortete Anfragen. Die Qualitätsbewertung ist ein Vorschlag.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log",
+   "sha256": "cb95b2e323ecea7f5c4b87e510ebc9214aa58cb21203b0f3ce1d2e4dcc7802c2",
+   "bytes": 905124,
+   "antworten_gesamt": 417,
+   "gewertet": 324,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: erzeugte Tokens geteilt durch die gemeldete Zeit fürs Erzeugen; Prefill je Anfrage: neu gelesene Tokens geteilt durch die gemeldete Zeit fürs Lesen; dazu der Median ab 8192 neuen Tokens"
+  },
+  "tokens_all": 411059,
+  "responses_all": 417,
+  "requests": 417,
+  "gpu_minutes": {
+   "decode": 79.9,
+   "prefill": 11.1
+  },
+  "largest_prompt_tokens": 88320,
+  "wall_minutes": 117,
+  "datum": "2026-11-05"
+ },
+ {
+  "slug": "qwen38-flashnext-moorhuhn-strata-r9700-pi",
+  "model": "Qwen3.8-Flash-Next",
+  "quant": "IQ3_S",
+  "engine": "Strata",
+  "hw": "r9700",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 73.35,
+   "p10": 59.67,
+   "p90": 86.44,
+   "peak": 107.34,
+   "n": 506
+  },
+  "prefill": {
+   "median": 210.6,
+   "max": 838.95,
+   "large_prompts": {
+    "min_new_tokens": 8192,
+    "median": 786.64,
+    "n": 17
+   }
+  },
+  "tokens": 595393,
+  "fixes": null,
+  "code": {
+   "dateien": 70,
+   "zeilen_quelle": 19716,
+   "dateien_test": 10,
+   "zeilen_test": 1825
+  },
+  "quality": 26,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 6,
+   "presentation": 6,
+   "code_quality": 7,
+   "scope": 7,
+   "status": "proposal"
+  },
+  "spec": "DFlash2, spec 6, draft-conf 0.35",
+  "build": "Strata 0.1.57 (HIP)",
+  "ctx": 204800,
+  "kv": "int8, 32768 Positionen im VRAM",
+  "ub": null,
+  "media": null,
+  "source": "Strata engine log (Strata 0.1.57, HIP), written along by scripts/strata_mitschrift.py without a proxy, 506 of 775 responses at >=200 tokens; the capture started at 19:14:13 and misses the first 14 responses of the run; re-derived by scripts/parse_logs.py",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit dem Agenten pi statt Copilot Chat, auf der R9700 im selben PC wie die RTX 5080, mit Strata 0.1.57 (HIP) und den Gewichten GSQ-RCO-IQ3_S. Ein Slot, Denken ohne Grenze, einmal „weiter“. Die Mitschrift begann erst um 19:14:13: Die ersten 14 Antworten (19:10:31 bis 19:13:58) fehlen im Protokoll und in allen Werten hier. Laut pi-Session waren es 789 Antworten und 196,9 Minuten Arbeitsfenster. Die Qualitätsbewertung ist ein Vorschlag.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log",
+   "sha256": "ee43493525ec80f61e259c5fd5aac73ce63f45cc7c74b48772acada9adf1e34e",
+   "bytes": 1571332,
+   "antworten_gesamt": 775,
+   "gewertet": 506,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: erzeugte Tokens geteilt durch die gemeldete Zeit fürs Erzeugen; Prefill je Anfrage: neu gelesene Tokens geteilt durch die gemeldete Zeit fürs Lesen; dazu der Median ab 8192 neuen Tokens"
+  },
+  "tokens_all": 628079,
+  "responses_all": 775,
+  "requests": 775,
+  "gpu_minutes": {
+   "decode": 136.3,
+   "prefill": 37.2
+  },
+  "largest_prompt_tokens": 94693,
+  "wall_minutes": 193,
+  "datum": "2026-11-05"
+ },
+ {
   "slug": "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi",
   "model": "DeepSeek-V4.1-Flash-1017",
   "quant": "IQ2_XXS (LDLQ, 132G)",

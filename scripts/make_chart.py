@@ -26,7 +26,7 @@ OUT = os.path.join(ROOT, "media", "chart")
 W, H = 900, 562
 X0, X1 = 64, 752            # plot area
 Y0, Y1 = 44, 474
-XMAX = 42.0                 # t/s; the Halogen run reaches 38.28, its label needs room to the right
+XMAX = 85.0                 # t/s; the Strata run on the RTX 5080 reaches 79.54
 QMIN, QMAX = 0.0, 40.0      # rubric, four criteria of 10 points each
 QSTEP = 5
 
@@ -34,16 +34,19 @@ FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-ser
 
 THEMES = {
     "light": dict(bg="#ffffff", ink="#1f2328", mute="#656d76", grid="#d8dee4",
-                  axis="#8c959f", r9700="#14748c", evox2="#a35f11", cloud="#5f5b75"),
+                  axis="#8c959f", r9700="#14748c", evox2="#a35f11", cloud="#5f5b75",
+                  rtx5080="#8a55d0"),
     "dark":  dict(bg="#0d1117", ink="#e6edf3", mute="#8b949e", grid="#30363d",
-                  axis="#6e7681", r9700="#2bb3d1", evox2="#e0912c", cloud="#9c98b5"),
+                  axis="#6e7681", r9700="#2bb3d1", evox2="#e0912c", cloud="#9c98b5",
+                  rtx5080="#9466ee"),
 }
 
 # Where each point's label sits, so nothing collides. dx/dy in px, anchor for text.
 LABELS = {
-    # Below its point: above it run the Sonnet 5 reference line and the end of the Pareto front.
-    "qwen38-27b-q4xl-moorhuhn-r9700":       (  8,  30, "end",    "Qwen3.8-27B Q4_XL"),
-    "qwen36-27b-q6-moorhuhn-r9700":         (-12,   5, "end",    "Qwen3.6-27B Q6 · disqualified"),
+    # Below and right of its point, under the Sonnet 5 reference line; left of it sits Qwen3.8-27B Q6.
+    "qwen38-27b-q4xl-moorhuhn-r9700":       ( 10,  26, "start",  "Qwen3.8-27B Q4_XL"),
+    # Right of its point: DeepSeek-V4-Flash-0731 sits at the same quality to the left.
+    "qwen36-27b-q6-moorhuhn-r9700":         ( 12,   5, "start",  "Qwen3.6-27B Q6 · disqualified"),
     "qwen38-27b-q6-clairobscure-r9700":     (-12,   5, "end",    "Qwen3.8-27B Q6"),
     # High enough that the second line clears the point.
     "qwen38-flashnext-moorhuhn-evox2":      (  0, -30, "middle", "Qwen3.8-Flash-Next"),
@@ -52,6 +55,10 @@ LABELS = {
     "deepseek-v4-flash-clairobscure-evox2": ( 12,   5, "start",  "DeepSeek-V4-Flash-0731"),
     "qwen35-122b-a10b-evox2":               (-12,   5, "end",    "Qwen3.5-122B-A10B"),
     "laguna-s21-evox2":                     ( 13,   5, "start",  "Laguna S 2.1"),
+    # Left of their points: the right edge holds the cloud labels. The RTX 5080 label sits
+    # above the Sonnet 5 line, where the Pareto front runs below the text.
+    "qwen38-flashnext-moorhuhn-strata-rtx5080": (8, -30, "end",  "Qwen3.8-Flash-Next · Strata · RTX 5080"),
+    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (-13, 5, "end", "Qwen3.8-Flash-Next · Strata · R9700"),
 }
 
 # Cloud rows are drawn as a horizontal reference line, never as a point: they have no
@@ -125,7 +132,7 @@ def draw(theme_name, agent, synth, cloud):
           % (X0, y, X1, y, c["grid"]))
         a('<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="end">%d</text>'
           % (X0 - 10, y + 4, c["mute"], q))
-    for v in range(0, int(XMAX) + 1, 5):
+    for v in range(0, int(XMAX) + 1, 10):
         x = px(v)
         a('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>'
           % (x, Y0, x, Y1, c["grid"]))
@@ -188,10 +195,11 @@ def draw(theme_name, agent, synth, cloud):
     for p in agent:
         marker(p, True)
 
-    # legend, bottom left: the cloud reference line crosses the top left
-    lx, ly = X0 + 16, Y1 - 12 - 4 * 21
+    # legend, bottom right: no run sits there
+    lx, ly = X1 - 236, Y1 - 12 - 5 * 21
     rows = [
         ("dot", c["r9700"], True, "Radeon AI PRO R9700"),
+        ("dot", c["rtx5080"], True, "GeForce RTX 5080"),
         ("dot", c["evox2"], True, "AMD AI MAX 395 (AMD Halo)"),
         ("dot", c["evox2"], False, "synthetic sweep, not comparable"),
         ("dash", c["ink"], True, "Pareto front of the agent runs"),

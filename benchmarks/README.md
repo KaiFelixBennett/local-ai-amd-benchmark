@@ -13,6 +13,8 @@ vorkommen, mit verschiedenen Aufgaben, Quantisierungen oder Reasoning-Stufen.
 | [`qwen36-27b/moorhuhn-q6`](qwen36-27b/moorhuhn-q6/) | Qwen3.6-27B | UD-Q6_K_XL | Moorhuhn | — |
 | [`qwen38-flashnext/moorhuhn-q4xl`](qwen38-flashnext/moorhuhn-q4xl/) | Qwen3.8-Flash-Next | UD-Q4_K_XL | Moorhuhn | — |
 | [`qwen38-flashnext/moorhuhn-halogen`](qwen38-flashnext/moorhuhn-halogen/) | Qwen3.8-Flash-Next | W4B, Server Halogen | Moorhuhn | — |
+| [`qwen38-flashnext/moorhuhn-strata-rtx5080`](qwen38-flashnext/moorhuhn-strata-rtx5080/) | Qwen3.8-Flash-Next | IQ3_S, Server Strata, RTX 5080 | Moorhuhn | xhigh |
+| [`qwen38-flashnext/moorhuhn-strata-r9700-pi`](qwen38-flashnext/moorhuhn-strata-r9700-pi/) | Qwen3.8-Flash-Next | IQ3_S, Server Strata, R9700 | Moorhuhn | xhigh |
 | [`qwen38-flashnext/clairobscure-q4xl`](qwen38-flashnext/clairobscure-q4xl/) | Qwen3.8-Flash-Next | UD-Q4_K_XL | Clair Obscure | — |
 | [`qwen38-27b/clairobscure-q6`](qwen38-27b/clairobscure-q6/) | Qwen3.8-27B | UD-Q6_K_M | Clair Obscure | — |
 | [`qwen36-27b/clairobscure-q6`](qwen36-27b/clairobscure-q6/) | Qwen3.6-27B | UD-Q6_K_XL | Clair Obscure | — |
@@ -52,5 +54,5 @@ npm run dev
 ```
 
 Die Aufträge, aus denen diese Projekte entstanden sind, liegen unter
-`evidence/prompts/`. Zwei Aufträge, vierzehn Läufe: derselbe Text ging an jedes
+`evidence/prompts/`. Zwei Aufträge, sechzehn Läufe: derselbe Text ging an jedes
 Modell.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Moorland Mayhem - Featherstorm: original cartoon arcade shooter." />
+    <meta name="color-scheme" content="dark" />
+    <title>Moorland Mayhem – Featherstorm</title>
+  </head>
+  <body>
+    <script>
+      window.__mmfErrors = [];
+      window.addEventListener('error', (e) => {
+        window.__mmfErrors.push(String(e.message) + ' @ ' + String(e.filename) + ':' + e.lineno + '\n' + String((e.error && e.error.stack) || 'no-stack'));
+      });
+      window.addEventListener('unhandledrejection', (e) => {
+        window.__mmfErrors.push('rejection: ' + String(e.reason));
+      });
+    </script>
+    <div id="app">
+      <div id="stage">
+        <div id="game-root"></div>
+        <div id="ui-root"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

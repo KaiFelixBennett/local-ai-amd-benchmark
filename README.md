@@ -26,10 +26,10 @@ tried out first hand on local, affordable AMD hardware.</p>
 
 <p>
   <a href="https://benchmark.securesight.ai"><img alt="Website benchmark.securesight.ai" src="https://img.shields.io/badge/website-benchmark.securesight.ai-cb7815?style=flat-square"></a>
-  <a href="#halogen-the-fastest-run"><img alt="Fastest run: Qwen3.8-Flash-Next on Halogen, 38.28 t/s decode median" src="https://img.shields.io/badge/fastest_run-38.28_t%2Fs_%C2%B7_Halogen-e0533d?style=flat-square"></a>
-  <a href="#verify-every-number"><img alt="3,560,055 tokens generated, as printed by scripts/parse_logs.py" src="https://img.shields.io/badge/tokens_generated-3%2C560%2C055-1c9ab8?style=flat-square"></a>
-  <a href="evidence/SHA256SUMS"><img alt="8 runs with raw server data, pinned by SHA-256" src="https://img.shields.io/badge/raw_logs-8_%C2%B7_SHA--256_pinned-8957e5?style=flat-square"></a>
-  <img alt="Servers: llama.cpp on Vulkan, Halogen and Abyss in one run each" src="https://img.shields.io/badge/servers-llama.cpp_Vulkan_%C2%B7_Halogen_%C2%B7_Abyss-141130?style=flat-square">
+  <a href="#every-measured-run"><img alt="Fastest run: Qwen3.8-Flash-Next on Strata with the RTX 5080, 79.54 t/s decode median" src="https://img.shields.io/badge/fastest_run-79.54_t%2Fs_%C2%B7_Strata_%C2%B7_RTX_5080-e0533d?style=flat-square"></a>
+  <a href="#verify-every-number"><img alt="4,599,193 tokens generated, as printed by scripts/parse_logs.py" src="https://img.shields.io/badge/tokens_generated-4%2C599%2C193-1c9ab8?style=flat-square"></a>
+  <a href="evidence/SHA256SUMS"><img alt="10 runs with raw server data, pinned by SHA-256" src="https://img.shields.io/badge/raw_logs-10_%C2%B7_SHA--256_pinned-8957e5?style=flat-square"></a>
+  <img alt="Servers: llama.cpp on Vulkan, Strata in two runs, Halogen and Abyss in one run each" src="https://img.shields.io/badge/servers-llama.cpp_Vulkan_%C2%B7_Strata_%C2%B7_Halogen_%C2%B7_Abyss-141130?style=flat-square">
   <a href="#license-and-citation"><img alt="Code MIT, measurement data CC BY 4.0" src="https://img.shields.io/badge/license-MIT_%C2%B7_data_CC_BY_4.0-3fb950?style=flat-square"></a>
 </p>
 
@@ -37,8 +37,9 @@ tried out first hand on local, affordable AMD hardware.</p>
 
 ## At a glance
 
-Every local model got one of two prompts in VS Code Copilot Chat and then worked on its own
-against a server on the local network: `llama-server`, and Halogen in one run. What it
+Every local model got one of two prompts, in VS Code Copilot Chat or in the agent pi, and then
+worked on its own against a local server: `llama-server`, Strata in two runs, Halogen and Abyss
+in one run each. What it
 shipped is a playable game. What the server log recorded is what it cost, and two
 independent scripts re-derive every agent run figure from those logs. Each run has its own
 page on
@@ -97,7 +98,9 @@ The log covers the first of two sessions<br>
 >
 > **Kai Bennett**
 
-## Halogen, the fastest run
+<a id="halogen-the-fastest-run"></a>
+
+## Halogen, the fastest run on the AI MAX 395
 
 <div align="center">
 <a href="https://benchmark.securesight.ai/spiel/qwen38-flashnext-moorhuhn-halogen-evox2/"><img src="media/gif/moorhuhn-flashnext-halogen.gif" width="720" alt="The last seconds of a Blitz round in Moorland Mayhem, Federsturm, built by Qwen3.8-Flash-Next on Halogen: birds, a combo counter and PERFECT popups, played by a script"></a>
@@ -106,8 +109,9 @@ The log covers the first of two sessions<br>
 The same model with the same Moorhuhn prompt, byte for byte, on the same AMD AI MAX 395, served by
 [halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server) 0.6.3 on Linux with the
 [W4B weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) and their quality
-overlay. No other agent run in this repository decodes faster, and large prompts go in at a
-median of 1,120.69 t/s.
+overlay. No other agent run on this machine decodes faster, and large prompts go in at a
+median of 1,120.69 t/s. Faster still are only the two Strata runs on the graphics cards of the
+PC, see [Every measured run](#every-measured-run).
 
 | Decode median | Decode p10 to p90 | Prefill from 8,192 new tokens | Requests | Tokens generated | Working window |
 |--:|--:|--:|--:|--:|--:|
@@ -246,7 +250,7 @@ Python 3, no dependencies. `parse_logs.py` also reads a log of your own: pass it
 
 ## Every measured run
 
-Eight agent runs have raw server data: seven a server log, one the request log of its server.
+Ten agent runs have raw server data: nine a server log, one the request log of its server.
 Their speed is the median over every response of 200 tokens or more in that log.
 
 | Model | Task | Decode | Quality | Tests | Evidence |
@@ -255,16 +259,19 @@ Their speed is the median over every response of 200 tokens or more in that log.
 | Qwen3.8-27B<br><sub>UD-Q4_K_XL</sub> | Moorhuhn | **33.69** | **31** ✓ | 11 | [log](evidence/logs/qwen38-27b-q4xl-moorhuhn-r9700.log) · [page](https://benchmark.securesight.ai/m/qwen38-27b/en?lauf=qwen38-27b-q4xl-moorhuhn-r9700) |
 | Qwen3.6-27B<br><sub>UD-Q6_K_XL · disqualified</sub> | Moorhuhn | **33.45** | **16** ✓ | 0 | [log](evidence/logs/qwen36-27b-q6-moorhuhn-r9700.log) · [page](https://benchmark.securesight.ai/m/qwen36-27b/en?lauf=qwen36-27b-q6-moorhuhn-r9700) |
 | Qwen3.8-27B<br><sub>UD-Q6_K_M</sub> | Clair Obscure | **26.30** | 28 | 0 | [log](evidence/logs/qwen38-27b-q6-clairobscur-r9700.log) · [page](https://benchmark.securesight.ai/m/qwen38-27b/en?lauf=qwen38-27b-q6-clairobscure-r9700) |
+| Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata · pi</sub> | Moorhuhn | **73.35** | 26 | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-r9700-pi) |
+| **GeForce RTX 5080 · in the same PC as the R9700** | | | | | |
+| Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata</sub> | Moorhuhn | **79.54** | 29 | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-rtx5080) |
 | **AMD AI MAX 395 (AMD Halo)** | | | | | |
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Moorhuhn | **21.76** | **34** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-evox2) |
 | Qwen3.8-Flash-Next<br><sub>W4B · Halogen</sub> | Moorhuhn | **38.28** | **32** ✓ | 11 | [log](evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2) |
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Clair Obscure | **10.93** | 22 | 0 | [log](evidence/logs/qwen38-flashnext-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-clairobscure-evox2) |
 | DeepSeek-V4-Flash-0731<br><sub>UD-IQ3_XXS</sub> | Clair Obscure | **7.02** | 16 | 0 | [log](evidence/logs/deepseek-v4-flash-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/deepseek-v4-flash-0731/en?lauf=deepseek-v4-flash-clairobscure-evox2) |
 | **Radeon AI PRO R9700 · Threadripper, CachyOS** | | | | | |
-| DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | — | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) |
+| DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | — | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi) |
 
 <sub><b>Decode</b> median in t/s · <b>Quality</b> rubric of four criteria with 10 points each (game feel, presentation, code quality, scope), ✓ confirmed, — not assessed yet, the others are proposals · <b>Tests</b> files named <code>*.test.*</code> in the delivered project · <b>page</b> the model page with video, playable build and the reason behind every rubric point.<br>
-The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about 9 hours (31 Aug, 16:20 to 19:32); the rest of the first session and the second session have no server log. Qwen3.6-27B on Moorhuhn is disqualified: the prompt was sent once more together with a hint on two bugs, which the test rules do not allow. It stays as a reference, and its speed values are valid. For the Flash-Next Clair Obscure run the run notes record an older MTP version, but its log shows no draft model being loaded and no draft acceptance line, so this log cannot show what MTP contributed. The Halogen run used another server on Linux, halogen-flash-server 0.6.3 with weights in W4B, and served two requests at a time: 268 of its 652 scored responses ran next to a second one. The DeepSeek-V4.1-Flash run used a second machine with an R9700 (Threadripper PRO 5955WX, 125 GiB, CachyOS), the server Abyss 1.3.244 and the agent pi; its evidence is the server's own request log, see [`evidence/README.md`](evidence/README.md). Its model page is not built yet.</sub>
+The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about 9 hours (31 Aug, 16:20 to 19:32); the rest of the first session and the second session have no server log. Qwen3.6-27B on Moorhuhn is disqualified: the prompt was sent once more together with a hint on two bugs, which the test rules do not allow. It stays as a reference, and its speed values are valid. For the Flash-Next Clair Obscure run the run notes record an older MTP version, but its log shows no draft model being loaded and no draft acceptance line, so this log cannot show what MTP contributed. The Halogen run used another server on Linux, halogen-flash-server 0.6.3 with weights in W4B, and served two requests at a time: 268 of its 652 scored responses ran next to a second one. The DeepSeek-V4.1-Flash run used a second machine with an R9700 (Threadripper PRO 5955WX, 125 GiB, CachyOS), the server Abyss 1.3.244 and the agent pi; its evidence is the server's own request log, see [`evidence/README.md`](evidence/README.md). The two Strata runs used the PC that holds the R9700, once its RTX 5080 with Strata 0.1.56 (CUDA 13) and Copilot Chat, once the R9700 with Strata 0.1.57 (HIP) and the agent pi. Both ran the weights in IQ3_S with the experts in system RAM, an expert cache on the card and DFlash2 speculative decoding. Strata writes one line per response with exact milliseconds, and [`scripts/strata_mitschrift.py`](scripts/strata_mitschrift.py) wrote it along with the wall clock, without a proxy. On the R9700 the capture started four minutes into the run and misses its first 14 responses.</sub>
 
 <details>
 <summary>Percentiles, prefill, largest prompt, tokens and GPU time per run</summary>
@@ -276,13 +283,15 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 | Qwen3.8-27B UD-Q4_K_XL · Moorhuhn | 82 of 108 | 27.83 to 45.34 | 234.86 | 139,720 | 336,107<br><sub>first 3.2 h only, over 390,000 by 21:12, total not recorded</sub> | 188.9 |
 | Qwen3.6-27B UD-Q6_K_XL · Moorhuhn | 221 of 409 | 29.02 to 38.25 | 152.71 | 43,238 | 196,543 | 139.1 |
 | Qwen3.8-27B UD-Q6_K_M · Clair Obscure | 30 of 35 | 15.55 to 34.22 | 159.40 | 180,396 | 119,627 | 114.5 |
+| Qwen3.8-Flash-Next IQ3_S · Strata · R9700 · Moorhuhn | 506 of 775 | 59.67 to 86.44 | 210.60<br><sub>786.64 from 8,192 new tokens</sub> | 94,693 | 628,079<br><sub>without the first 14 responses</sub> | 173.5 |
+| Qwen3.8-Flash-Next IQ3_S · Strata · RTX 5080 · Moorhuhn | 324 of 417 | 54.91 to 107.80 | 154.64<br><sub>2,594.95 from 8,192 new tokens</sub> | 88,320 | 411,059 | 91.0 |
 | Qwen3.8-Flash-Next · Moorhuhn | 346 of 459 | 17.15 to 26.28 | 77.63 | 69,985 | 786,506 | 798.8 |
 | Qwen3.8-Flash-Next W4B · Halogen · Moorhuhn | 652 of 891 | 33.08 to 43.65 | 347.85<br><sub>1,120.69 from 8,192 new tokens</sub> | 149,681 | 1,177,886 | 634.9 |
 | Qwen3.8-Flash-Next · Clair Obscure | 92 of 106 | 9.70 to 13.85 | 109.74 | 35,009 | 238,371 | 368.0 |
 | DeepSeek-V4-Flash-0731 · Clair Obscure | 98 of 152 | 4.85 to 9.89 | 15.24 | 36,962 | 158,469 | 500.3 |
 | DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · Moorhuhn | 478 of 755 | 29.14 to 32.60 | 185.99<br><sub>909.77 from 8,192 new tokens</sub> | 169,897 | 546,546 | 369.4 |
 
-<sub><b>n</b> scored responses of all responses · <b>Prefill</b> median t/s over all prompts; Halogen logs no prefill rate, so there it is the new prompt tokens divided by the prefill time the server reports. Its requests bring 654 new tokens in the median, and requests with 32 to 511 new tokens already took 1.46 s in the median, so its median over all prompts describes those small steps; from 8,192 new tokens up its prefill median is 1,120.69 t/s over 39 requests · <b>Tokens</b> generated over all responses · <b>GPU min</b> decode plus prefill as timed by the server. Totals as <code>parse_logs.py</code> prints them: 1,999 scored responses, 3,560,055 tokens generated, 51.9 h of GPU time.</sub>
+<sub><b>n</b> scored responses of all responses · <b>Prefill</b> median t/s over all prompts; Halogen logs no prefill rate, so there it is the new prompt tokens divided by the prefill time the server reports. Its requests bring 654 new tokens in the median, and requests with 32 to 511 new tokens already took 1.46 s in the median, so its median over all prompts describes those small steps; from 8,192 new tokens up its prefill median is 1,120.69 t/s over 39 requests · <b>Tokens</b> generated over all responses · <b>GPU min</b> decode plus prefill as timed by the server. Totals as <code>parse_logs.py</code> prints them: 2,829 scored responses, 4,599,193 tokens generated, 56.3 h of GPU time.</sub>
 
 </details>
 
@@ -307,17 +316,17 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/chart/field-dark.svg">
-  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second against quality on a rubric from 0 to 40. Filled points are agent runs, hollow points synthetic sweeps, teal for the Radeon AI PRO R9700 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next on Moorhuhn at 21.76 t/s and 34 points with its Halogen run at 38.28 t/s and 32 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
+  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second against quality on a rubric from 0 to 40. Filled points are agent runs, hollow points synthetic sweeps, teal for the Radeon AI PRO R9700, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next on Moorhuhn at 21.76 t/s and 34 points, its Halogen run at 38.28 t/s and 32 points and its Strata run on the RTX 5080 at 79.54 t/s and 29 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
 </picture>
 </div>
 
-<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34) and with Halogen (38.28 t/s, 32). Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data. The Halogen run has no quality score yet and is not drawn.</sub>
+<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34), with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29, a proposal). Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
 
 > [!IMPORTANT]
 > **There is no overall ranking here.** Any weighting of speed against quality is an opinion, so
 > this repository does not publish a total score. Decode t/s follows model size, memory bandwidth
 > and speculation settings, not how good a model is. Quality is a rubric scored by a person, with
-> a written reason for every point on the model pages; two scores are confirmed, the others are
+> a written reason for every point on the model pages; five scores are confirmed, the others are
 > proposals.
 
 ## One prompt, 13 h 35 min
@@ -701,7 +710,7 @@ Nothing in the agent run tables is typed by hand. The raw logs are in [`evidence
 pinned by SHA-256, and the parser reads exactly those files:
 
 ```bash
-cd evidence && sha256sum -c SHA256SUMS && cd ..   # 33 files, all pinned
+cd evidence && sha256sum -c SHA256SUMS && cd ..   # 35 files, all pinned
 python scripts/parse_logs.py                      # re-derive every agent run figure
 python scripts/verify_runs.py                     # cross-check data/runs.json against the logs
 ```
@@ -736,7 +745,7 @@ because a benchmark that silently edits its own numbers is worth nothing.
 
 | Path | What it is |
 |---|---|
-| [`evidence/logs/`](evidence/logs/) | seven raw server logs, one per agent run: six from `llama.cpp`, one from Halogen; and one directory with the capture of the run on Abyss |
+| [`evidence/logs/`](evidence/logs/) | nine raw server logs, one per agent run: six from `llama.cpp`, one from Halogen, two from Strata; and one directory with the capture of the run on Abyss |
 | [`evidence/reports/`](evidence/reports/) | six measurement protocols behind the synthetic figures and the findings |
 | [`evidence/csv/`](evidence/csv/) | ten tables and sweeps behind those reports |
 | [`evidence/prompts/`](evidence/prompts/) | the two prompts, exactly as the models received them |
@@ -744,6 +753,7 @@ because a benchmark that silently edits its own numbers is worth nothing.
 | [`scripts/parse_logs.py`](scripts/parse_logs.py) | the parser; `--json` for machine readable output, or pass the path of your own log |
 | [`scripts/verify_runs.py`](scripts/verify_runs.py) | cross-checks `data/runs.json` against the same logs, independently of the parser |
 | [`scripts/make_chart.py`](scripts/make_chart.py) | draws the chart from `data/runs.json` |
+| [`scripts/strata_mitschrift.py`](scripts/strata_mitschrift.py) | writes the Strata engine log along with the wall clock while a run goes on; it only reads files |
 
 The logs are server telemetry only. They carry no prompt text and no response text, so there was
 nothing in them to redact.
@@ -777,7 +787,7 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 
 | Gap | Affects | Status |
 |---|---|---|
-| **Confirmed quality scores** | ten of twelve scored runs | Two rubric scores are confirmed, the others are proposals. |
+| **Confirmed quality scores** | ten of fifteen scored runs | Five rubric scores are confirmed, the others are proposals. |
 | **Energy** | both machines | Not measured. Needs a wall meter or `amdsmi` sampling. |
 | **The same quant on both machines** | any hardware comparison | Without it there is no true head to head, only two lists. |
 | **Agent logs for Laguna S 2.1 and Qwen3.5-122B-A10B** | AMD AI MAX 395 | Both have builds and synthetic sweeps but no agent log, so neither can join the Pareto front. |
@@ -786,7 +796,7 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 | **Cloud runs on Moorhuhn** | GPT 5.6 Sol | Pending. The Opus 5 run is done, its build is not published yet. Cloud speed is not measured on purpose, because it depends on someone else's load. |
 | **The rest of the image B answer key** | image recognition | Confirmed for four of seven price tags. |
 | **DeepSeek-V4-Flash prefill at depth** | AMD AI MAX 395 | Its 15.24 t/s prefill median is the lowest in the field and took 171.5 of its 500.3 GPU minutes. |
-| **A quality score for the Halogen run** | Qwen3.8-Flash-Next · Halogen | Not assessed yet. |
+| **The first 14 responses of the Strata run on the R9700** | Qwen3.8-Flash-Next · Strata · R9700 | The capture started four minutes into the run. The pi session holds them, the log does not, so every figure of that run leaves them out. |
 
 ## FAQ
 
@@ -825,8 +835,10 @@ the fastest llama.cpp run, Qwen3.8-27B UD-Q4_K_XL at 33.69 t/s; if your models f
 is the quicker machine on llama.cpp. The **AMD AI MAX 395 (AMD Halo)** has 128 GiB of unified
 memory and runs models no consumer GPU holds, like Qwen3.8-Flash-Next with 177 billion parameters
 or DeepSeek-V4-Flash-0731. On llama.cpp it produced the longest run in this repository, and on
-Halogen the fastest of all, 38.28 t/s ([Halogen, the fastest run](#halogen-the-fastest-run)). My
-pick for each is [at the top](#at-a-glance).
+Halogen its fastest, 38.28 t/s ([Halogen](#halogen-the-fastest-run)). Faster than every
+llama.cpp and Halogen run were the two Strata runs in the PC, 79.54 t/s on the RTX 5080 and
+73.35 t/s on the R9700, with the experts in system RAM and an expert cache on the card. My pick
+for each is [at the top](#at-a-glance).
 
 </details>
 

@@ -10,6 +10,8 @@
 35885e4476e8528fe7bc5bd1ec8512b2ec3fac24f397032c5c4ed57a3f2a4164 *logs/qwen38-flashnext-clairobscur-halo.log
 317185ea5ee4760c7f2e838c7feed8cf05b793969cab8679c2ceedb893d71eba *logs/qwen38-flashnext-moorhuhn-evox2.log
 cca4ec5e200a3aaf6fe6a7f04cdb9a2268126199e844df2a9677a80d017bedc8 *logs/qwen38-flashnext-moorhuhn-halogen-evox2.log
+ee43493525ec80f61e259c5fd5aac73ce63f45cc7c74b48772acada9adf1e34e *logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log
+cb95b2e323ecea7f5c4b87e510ebc9214aa58cb21203b0f3ce1d2e4dcc7802c2 *logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log
 ec4e2f141997091310dd874db3f255659930033f302295156806887c536d9921 *reports/laguna-s21-strix-halo-vulkan-benchmark.md
 d59ae98ca17abc746324fa064da263db71a4b15cba4731a329d9fccc8786879a *reports/qwen35-122b-a10b-strix-halo-vulkan-benchmark.md
 80f2e3d5b041157be5821f82adb588fb25aa5646216a6f359e0d864a5c7402d3 *reports/qwen38-27b-decode-depth-q6-vs-q4.md
