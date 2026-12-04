@@ -328,6 +328,70 @@
   "wall_minutes": 703
  },
  {
+  "slug": "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi",
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "quant": "IQ2_XXS (LDLQ, 132G)",
+  "engine": "Abyss",
+  "hw": "r9700-cachyos",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 30.65,
+   "p10": 29.14,
+   "p90": 32.6,
+   "peak": 38.0,
+   "n": 478
+  },
+  "prefill": {
+   "median": 185.99,
+   "max": 1148.44,
+   "large_prompts": {
+    "min_new_tokens": 8192,
+    "median": 909.77,
+    "n": 15
+   }
+  },
+  "tokens": 511602,
+  "fixes": null,
+  "code": {
+   "dateien": 45,
+   "zeilen_quelle": 15356,
+   "dateien_test": 8,
+   "zeilen_test": 1006
+  },
+  "quality": null,
+  "quality_scale": 40,
+  "rubric": null,
+  "spec": "dspark-Drafts, Schwelle 0,6",
+  "build": "Abyss 1.3.244 (Engine Strata, HIP, ROCm 10.2.0)",
+  "ctx": 262144,
+  "kv": "0,79 GB für 262 144 Positionen",
+  "ub": null,
+  "media": null,
+  "source": "Abyss-Mitschrift (abyss-capture) auf dem Inferenzrechner, ohne Proxy: requests.jsonl mit einer Zeile je beantworteter Anfrage aus /metrics des Servers, 478 von 755 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py. Eine Testanfrage um 15:59:15 vor dem Lauf zählt nicht.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit DeepSeek-V4.1-Flash-1017 in IQ2_XXS (Variante 132G) auf der R9700 im CachyOS-Rechner mit Threadripper PRO 5955WX und 125 GiB RAM, Server Abyss 1.3.244. Die Experten liegen im VRAM, in einer RAM-Stufe von 92 GB und auf der NVMe. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. 6 h 39 min am Stück mit nur dem Auftrag, ohne „weiter“; vier Kompaktierungen bei rund 252 000 Tokens, der größte Prompt hatte 252202 Tokens. Decode fällt dabei kaum ab: 31,3 t/s im Median bis 64K, 29,8 t/s ab 192K. Eine Anfrage scheiterte im Server mit HTTP 500, pi fragte neu an. Am Ende 79 von 79 Tests grün, Lint, Typprüfung und Build sauber. Eine Qualitätsbewertung steht noch aus.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
+   "sha256": "db0cb704fa70d6e28a345582751e2976fda5afe9de322a37c65212b6b8d43851",
+   "bytes": 270823,
+   "antworten_gesamt": 755,
+   "gewertet": 478,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: output_tokens geteilt durch decode_ms; Prefill je Anfrage: neue Prompt-Tokens (prompt_tokens minus reused) geteilt durch prompt_ms; dazu der Median ab 8192 neuen Tokens. Der Lauf beginnt mit der Auftragsanfrage um 16:06:47."
+  },
+  "tokens_all": 546546,
+  "responses_all": 755,
+  "requests": 755,
+  "gpu_minutes": {
+   "decode": 292.1,
+   "prefill": 77.3
+  },
+  "largest_prompt_tokens": 169897,
+  "wall_minutes": 399,
+  "datum": "2026-12-03"
+ },
+ {
   "slug": "qwen38-flashnext-clairobscure-evox2",
   "model": "Qwen3.8-Flash-Next",
   "quant": "UD-Q4_K_XL",

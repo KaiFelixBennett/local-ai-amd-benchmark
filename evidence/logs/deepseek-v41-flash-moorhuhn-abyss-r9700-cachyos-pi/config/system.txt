@@ -1,0 +1,8 @@
+erfasst: 2026-12-03T16:26:00+01:00
+kernel: 7.3.5-2-cachyos
+cpu: AMD Ryzen Threadripper PRO 5955WX 16-Cores
+ram: 125 GiB
+gpu: 53:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Navi 48 [Radeon AI PRO R9700] (rev c0)
+pcie: 16.0 GT/s PCIe x16
+abyss: abyss 1.3.244 model=deepseek-v4.1-flash-1017 ctx=262144
+modell: --glm-pack /data/models/abyss/models/zephel01/DeepSeek-V4.1-Flash-1017-IQ2_XXS-32G96G-GGUF/132G/pack --max-context 262144 --prefill auto

@@ -19,6 +19,7 @@ vorkommen, mit verschiedenen Aufgaben, Quantisierungen oder Reasoning-Stufen.
 | [`qwen35-122b-a10b/clairobscure`](qwen35-122b-a10b/clairobscure/) | Qwen3.5-122B-A10B | UD-Q4_K_XL | Labortest | — |
 | [`laguna-s21/clairobscure`](laguna-s21/clairobscure/) | Laguna S 2.1 | Q4_K_M | Clair Obscure | — |
 | [`deepseek-v4-flash/clairobscure`](deepseek-v4-flash/clairobscure/) | DeepSeek-V4-Flash-0731 | UD-IQ3_XXS | Clair Obscure | — |
+| [`deepseek-v41-flash/moorhuhn-abyss-r9700-cachyos-pi`](deepseek-v41-flash/moorhuhn-abyss-r9700-cachyos-pi/) | DeepSeek-V4.1-Flash-1017 | IQ2_XXS (132G), Server Abyss | Moorhuhn | xhigh |
 | [`opus5/clairobscure`](opus5/clairobscure/) | Opus 5 ULTRACODE | — | Clair Obscure | — |
 | [`sonnet5/moorhuhn`](sonnet5/moorhuhn/) | Sonnet 5 | — | Moorhuhn | — |
 
@@ -51,5 +52,5 @@ npm run dev
 ```
 
 Die Aufträge, aus denen diese Projekte entstanden sind, liegen unter
-`evidence/prompts/`. Zwei Aufträge, dreizehn Läufe: derselbe Text ging an jedes
+`evidence/prompts/`. Zwei Aufträge, vierzehn Läufe: derselbe Text ging an jedes
 Modell.
