@@ -259,9 +259,9 @@ Their speed is the median over every response of 200 tokens or more in that log.
 | Qwen3.8-27B<br><sub>UD-Q4_K_XL</sub> | Moorhuhn | **33.69** | **31** ✓ | 11 | [log](evidence/logs/qwen38-27b-q4xl-moorhuhn-r9700.log) · [page](https://benchmark.securesight.ai/m/qwen38-27b/en?lauf=qwen38-27b-q4xl-moorhuhn-r9700) |
 | Qwen3.6-27B<br><sub>UD-Q6_K_XL · disqualified</sub> | Moorhuhn | **33.45** | **16** ✓ | 0 | [log](evidence/logs/qwen36-27b-q6-moorhuhn-r9700.log) · [page](https://benchmark.securesight.ai/m/qwen36-27b/en?lauf=qwen36-27b-q6-moorhuhn-r9700) |
 | Qwen3.8-27B<br><sub>UD-Q6_K_M</sub> | Clair Obscure | **26.30** | 28 | 0 | [log](evidence/logs/qwen38-27b-q6-clairobscur-r9700.log) · [page](https://benchmark.securesight.ai/m/qwen38-27b/en?lauf=qwen38-27b-q6-clairobscure-r9700) |
-| Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata · pi</sub> | Moorhuhn | **73.35** | 26 | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-r9700-pi) |
+| Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata · pi</sub> | Moorhuhn | **73.35** | **26** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-r9700-pi) |
 | **GeForce RTX 5080 · in the same PC as the R9700** | | | | | |
-| Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata</sub> | Moorhuhn | **79.54** | 29 | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-rtx5080) |
+| Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata</sub> | Moorhuhn | **79.54** | **29** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-rtx5080) |
 | **AMD AI MAX 395 (AMD Halo)** | | | | | |
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Moorhuhn | **21.76** | **34** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-evox2) |
 | Qwen3.8-Flash-Next<br><sub>W4B · Halogen</sub> | Moorhuhn | **38.28** | **32** ✓ | 11 | [log](evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2) |
@@ -320,13 +320,13 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 </picture>
 </div>
 
-<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34), with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29, a proposal). Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
+<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34), with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29). Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
 
 > [!IMPORTANT]
 > **There is no overall ranking here.** Any weighting of speed against quality is an opinion, so
 > this repository does not publish a total score. Decode t/s follows model size, memory bandwidth
 > and speculation settings, not how good a model is. Quality is a rubric scored by a person, with
-> a written reason for every point on the model pages; five scores are confirmed, the others are
+> a written reason for every point on the model pages; seven scores are confirmed, the others are
 > proposals.
 
 ## One prompt, 13 h 35 min
@@ -787,7 +787,7 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 
 | Gap | Affects | Status |
 |---|---|---|
-| **Confirmed quality scores** | ten of fifteen scored runs | Five rubric scores are confirmed, the others are proposals. |
+| **Confirmed quality scores** | eight of fifteen scored runs | Seven rubric scores are confirmed, the others are proposals. |
 | **Energy** | both machines | Not measured. Needs a wall meter or `amdsmi` sampling. |
 | **The same quant on both machines** | any hardware comparison | Without it there is no true head to head, only two lists. |
 | **Agent logs for Laguna S 2.1 and Qwen3.5-122B-A10B** | AMD AI MAX 395 | Both have builds and synthetic sweeps but no agent log, so neither can join the Pareto front. |

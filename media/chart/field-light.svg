@@ -62,10 +62,10 @@
 <text x="373.8" y="113.0" fill="#656d76" font-size="11" text-anchor="middle">Moorhuhn · confirmed</text>
 <circle cx="707.8" cy="162.2" r="7.5" fill="#8a55d0" stroke="#ffffff" stroke-width="2.5"/>
 <text x="715.8" y="132.2" fill="#1f2328" font-size="12.5" font-weight="600" text-anchor="end">Qwen3.8-Flash-Next · Strata · RTX 5080</text>
-<text x="715.8" y="145.2" fill="#656d76" font-size="11" text-anchor="end">Moorhuhn</text>
+<text x="715.8" y="145.2" fill="#656d76" font-size="11" text-anchor="end">Moorhuhn · confirmed</text>
 <circle cx="657.7" cy="194.5" r="7.5" fill="#14748c" stroke="#ffffff" stroke-width="2.5"/>
 <text x="644.7" y="199.5" fill="#1f2328" font-size="12.5" font-weight="600" text-anchor="end">Qwen3.8-Flash-Next · Strata · R9700</text>
-<text x="644.7" y="212.5" fill="#656d76" font-size="11" text-anchor="end">Moorhuhn</text>
+<text x="644.7" y="212.5" fill="#656d76" font-size="11" text-anchor="end">Moorhuhn · confirmed</text>
 <circle cx="152.5" cy="237.5" r="7.5" fill="#a35f11" stroke="#ffffff" stroke-width="2.5"/>
 <text x="152.5" y="207.5" fill="#1f2328" font-size="12.5" font-weight="600" text-anchor="middle">Qwen3.8-Flash-Next</text>
 <text x="152.5" y="220.5" fill="#656d76" font-size="11" text-anchor="middle">Clair Obscur</text>

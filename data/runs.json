@@ -367,7 +367,7 @@
    "presentation": 7,
    "code_quality": 7,
    "scope": 8,
-   "status": "proposal"
+   "status": "confirmed"
   },
   "spec": "DFlash2, spec 6, draft-conf 0.7",
   "build": "Strata 0.1.56 (CUDA 13)",
@@ -376,7 +376,7 @@
   "ub": null,
   "media": null,
   "source": "Strata engine log (Strata 0.1.56, CUDA 13), written along by scripts/strata_mitschrift.py without a proxy, 324 of 417 responses at >=200 tokens; re-derived by scripts/parse_logs.py",
-  "note": "Derselbe Auftrag wie in den Läufen mit llama.cpp und Halogen, diesmal auf der RTX 5080 im PC mit Strata 0.1.56 und den Gewichten GSQ-RCO-IQ3_S. Die Experten liegen im Arbeitsspeicher, ein Experten-Cache auf der Grafikkarte; was dort fehlt, holt die Karte über PCIe 5.0 nach. Ein Slot, Denken ohne Grenze. Ohne Proxy zählen nur beantwortete Anfragen. Die Qualitätsbewertung ist ein Vorschlag.",
+  "note": "Derselbe Auftrag wie in den Läufen mit llama.cpp und Halogen, diesmal auf der RTX 5080 im PC mit Strata 0.1.56 und den Gewichten GSQ-RCO-IQ3_S. Die Experten liegen im Arbeitsspeicher, ein Experten-Cache auf der Grafikkarte; was dort fehlt, holt die Karte über PCIe 5.0 nach. Ein Slot, Denken ohne Grenze. Ohne Proxy zählen nur beantwortete Anfragen.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log",
@@ -437,7 +437,7 @@
    "presentation": 6,
    "code_quality": 7,
    "scope": 7,
-   "status": "proposal"
+   "status": "confirmed"
   },
   "spec": "DFlash2, spec 6, draft-conf 0.35",
   "build": "Strata 0.1.57 (HIP)",
@@ -446,7 +446,7 @@
   "ub": null,
   "media": null,
   "source": "Strata engine log (Strata 0.1.57, HIP), written along by scripts/strata_mitschrift.py without a proxy, 506 of 775 responses at >=200 tokens; the capture started at 19:14:13 and misses the first 14 responses of the run; re-derived by scripts/parse_logs.py",
-  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit dem Agenten pi statt Copilot Chat, auf der R9700 im selben PC wie die RTX 5080, mit Strata 0.1.57 (HIP) und den Gewichten GSQ-RCO-IQ3_S. Ein Slot, Denken ohne Grenze, einmal „weiter“. Die Mitschrift begann erst um 19:14:13: Die ersten 14 Antworten (19:10:31 bis 19:13:58) fehlen im Protokoll und in allen Werten hier. Laut pi-Session waren es 789 Antworten und 196,9 Minuten Arbeitsfenster. Die Qualitätsbewertung ist ein Vorschlag.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, diesmal mit dem Agenten pi statt Copilot Chat, auf der R9700 im selben PC wie die RTX 5080, mit Strata 0.1.57 (HIP) und den Gewichten GSQ-RCO-IQ3_S. Ein Slot, Denken ohne Grenze, einmal „weiter“. Die Mitschrift begann erst um 19:14:13: Die ersten 14 Antworten (19:10:31 bis 19:13:58) fehlen im Protokoll und in allen Werten hier. Laut pi-Session waren es 789 Antworten und 196,9 Minuten Arbeitsfenster.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log",
