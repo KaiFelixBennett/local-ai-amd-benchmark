@@ -46,25 +46,39 @@ page on
 **[benchmark.securesight.ai](https://benchmark.securesight.ai)** with a video, the playable
 build and the launch line or server setup to copy.
 
-**My pick per machine**
+**My pick by task and hardware**
 
 <table>
 <tr>
-<th width="50%" align="left">AMD AI MAX 395 (AMD Halo)<br><sub>128 GiB unified LPDDR5X · GMKtec EVO-X2</sub></th>
-<th width="50%" align="left">Radeon AI PRO R9700<br><sub>32 GB dedicated · RDNA4</sub></th>
+<th width="33%" align="left">For demanding front ends<br><sub>32 GB VRAM, around 128 GB RAM and a fast NVMe</sub></th>
+<th width="33%" align="left">For every other task<br><sub>A GPU from 16 GB and 64 GB of RAM</sub></th>
+<th width="33%" align="left">When system RAM is short<br><sub>A GPU with 24 to 32 GB of VRAM</sub></th>
 </tr>
 <tr>
 <td valign="top">
 
-**[Qwen3.8-Flash-Next](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2)** · W4B · Halogen<br>
-<sub>halogen-flash-server 0.6.3 on Linux, MTP depth 1 plus prompt lookup</sub>
+**[DeepSeek-V4.1-Flash-1017](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi)** · IQ2_XXS · Abyss<br>
+<sub>R9700 in a Threadripper machine with 125 GiB RAM, CachyOS</sub>
 
-**38.28 t/s** decode median, 652 responses<br>
-**1,120.69 t/s** prefill median from 8,192 new tokens<br>
-917 requests · 1,177,886 tokens generated<br>
-11 test files with 1,876 lines · quality not assessed yet
+**30.65 t/s** decode median, 478 responses<br>
+**33 / 40** quality, confirmed<br>
+6 h 39 min in one go, no “continue”<br>
+8 test files with 1,006 lines
 
-<sub>[Raw log](evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) · [Every figure](#halogen-the-fastest-run) · [Play the game](https://benchmark.securesight.ai/spiel/qwen38-flashnext-moorhuhn-halogen-evox2/)</sub>
+<sub>[Raw log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [Run notes](benchmarks/deepseek-v41-flash/moorhuhn-abyss-r9700-cachyos-pi/LAUF.md) · [Play the game](https://benchmark.securesight.ai/spiel/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/)</sub>
+
+</td>
+<td valign="top">
+
+**[Qwen3.8-Flash-Next](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-rtx5080)** · IQ3_S · Strata<br>
+<sub>GeForce RTX 5080 with 16 GB, the experts in 64 GB of system RAM</sub>
+
+**79.54 t/s** decode median, 324 responses<br>
+**73.35 t/s** on the R9700 with Strata<br>
+**26 to 34 / 40** quality over its four Moorhuhn runs<br>
+On the AI MAX 395 with [Halogen](#halogen-the-fastest-run): 38.28 t/s
+
+<sub>[Raw log](evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) · [Run notes](benchmarks/qwen38-flashnext/moorhuhn-strata-rtx5080/LAUF.md) · [Play the game](https://benchmark.securesight.ai/spiel/qwen38-flashnext-moorhuhn-strata-rtx5080/)</sub>
 
 </td>
 <td valign="top">
@@ -83,18 +97,23 @@ The log covers the first of two sessions<br>
 </tr>
 </table>
 
-> With these two models I ran the longest agentic autonomous jobs, of up to 13.6 h, and at the
-> same time got very good results at a usable median speed of over 20 t/s. For me, on this
-> hardware and as of September 2026, that is the best compromise between quality and speed,
-> without paying for tokens, without depending on cloud providers and without sharing my data.
+<sub>Speed and runtime are those of the run shown. For Qwen3.8-Flash-Next the quality is the range over all its Moorhuhn runs: a single run is one sample, and the same weights deliver a stronger game one time and a weaker one the next.</sub>
+
+> For demanding front ends I recommend DeepSeek-V4.1-Flash-1017 in Q2, for example with the Abyss
+> or Maya inference engine. For every other task Qwen3.8-Flash-Next, ideally with Strata if there
+> is enough system RAM. Otherwise Qwen3.8-27B gives good quality. As of December 2026.
 >
-> **Qwen3.8-Flash-Next.** Not the highest quality, but it makes use
-> of the advantages of the AMD Strix Halo, meaning it uses the entire VRAM, already includes the
-> Qwen 4 architecture and delivers well at a steady speed.
+> **DeepSeek-V4.1-Flash-1017.** This result impressed me most: 6 h 39 min in one go without a
+> single “continue”, and the most coherent game in the whole field. Slower than Flash-Next, but
+> where the front end matters it is my first choice. Measured with Abyss; Maya is not measured in
+> this benchmark.
 >
-> **Qwen3.8-27B.** The first model I would also recommend for coding on a GPU with 24–32 GB of
-> VRAM. In Q4 it runs stably and agentically for hours, writes tests and reviews itself. If I
-> were to recommend one model in the range up to 32 GB of VRAM, it would definitely be this one.
+> **Qwen3.8-Flash-Next.** Strata keeps the experts in system RAM and holds only what is needed
+> right now on the card. That way a model that fits in no 16 GB runs faster than anything I
+> measured with llama.cpp. On the AMD AI MAX 395 the same model runs with Halogen.
+>
+> **Qwen3.8-27B.** In Q4 it runs stably and agentically for hours, writes tests and reviews
+> itself. Qwen 4 35B is still to be tested, but it is probably an even better alternative.
 >
 > **Kai Bennett**
 
@@ -268,7 +287,7 @@ Their speed is the median over every response of 200 tokens or more in that log.
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Clair Obscure | **10.93** | 22 | 0 | [log](evidence/logs/qwen38-flashnext-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-clairobscure-evox2) |
 | DeepSeek-V4-Flash-0731<br><sub>UD-IQ3_XXS</sub> | Clair Obscure | **7.02** | 16 | 0 | [log](evidence/logs/deepseek-v4-flash-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/deepseek-v4-flash-0731/en?lauf=deepseek-v4-flash-clairobscure-evox2) |
 | **Radeon AI PRO R9700 · Threadripper, CachyOS** | | | | | |
-| DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | — | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi) |
+| DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | **33** ✓ | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi) |
 
 <sub><b>Decode</b> median in t/s · <b>Quality</b> rubric of four criteria with 10 points each (game feel, presentation, code quality, scope), ✓ confirmed, — not assessed yet, the others are proposals · <b>Tests</b> files named <code>*.test.*</code> in the delivered project · <b>page</b> the model page with video, playable build and the reason behind every rubric point.<br>
 The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about 9 hours (31 Aug, 16:20 to 19:32); the rest of the first session and the second session have no server log. Qwen3.6-27B on Moorhuhn is disqualified: the prompt was sent once more together with a hint on two bugs, which the test rules do not allow. It stays as a reference, and its speed values are valid. For the Flash-Next Clair Obscure run the run notes record an older MTP version, but its log shows no draft model being loaded and no draft acceptance line, so this log cannot show what MTP contributed. The Halogen run used another server on Linux, halogen-flash-server 0.6.3 with weights in W4B, and served two requests at a time: 268 of its 652 scored responses ran next to a second one. The DeepSeek-V4.1-Flash run used a second machine with an R9700 (Threadripper PRO 5955WX, 125 GiB, CachyOS), the server Abyss 1.3.244 and the agent pi; its evidence is the server's own request log, see [`evidence/README.md`](evidence/README.md). The two Strata runs used the PC that holds the R9700, once its RTX 5080 with Strata 0.1.56 (CUDA 13) and Copilot Chat, once the R9700 with Strata 0.1.57 (HIP) and the agent pi. Both ran the weights in IQ3_S with the experts in system RAM, an expert cache on the card and DFlash2 speculative decoding. Strata writes one line per response with exact milliseconds, and [`scripts/strata_mitschrift.py`](scripts/strata_mitschrift.py) wrote it along with the wall clock, without a proxy. On the R9700 the capture started four minutes into the run and misses its first 14 responses.</sub>
@@ -316,17 +335,17 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/chart/field-dark.svg">
-  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second against quality on a rubric from 0 to 40. Filled points are agent runs, hollow points synthetic sweeps, teal for the Radeon AI PRO R9700, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next on Moorhuhn at 21.76 t/s and 34 points, its Halogen run at 38.28 t/s and 32 points and its Strata run on the RTX 5080 at 79.54 t/s and 29 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
+  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second against quality on a rubric from 0 to 40. Filled points are agent runs, hollow points synthetic sweeps, teal for the Radeon AI PRO R9700, pink for the R9700 in the CachyOS machine, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next on Moorhuhn at 21.76 t/s and 34 points, DeepSeek-V4.1-Flash-1017 at 30.65 t/s and 33 points, the Halogen run at 38.28 t/s and 32 points and the Strata run on the RTX 5080 at 79.54 t/s and 29 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
 </picture>
 </div>
 
-<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34), with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29). Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
+<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34), DeepSeek-V4.1-Flash-1017 on Abyss (30.65 t/s, 33), Qwen3.8-Flash-Next with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29). Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
 
 > [!IMPORTANT]
 > **There is no overall ranking here.** Any weighting of speed against quality is an opinion, so
 > this repository does not publish a total score. Decode t/s follows model size, memory bandwidth
 > and speculation settings, not how good a model is. Quality is a rubric scored by a person, with
-> a written reason for every point on the model pages; seven scores are confirmed, the others are
+> a written reason for every point on the model pages; eight scores are confirmed, the others are
 > proposals.
 
 ## One prompt, 13 h 35 min
@@ -787,7 +806,7 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 
 | Gap | Affects | Status |
 |---|---|---|
-| **Confirmed quality scores** | eight of fifteen scored runs | Seven rubric scores are confirmed, the others are proposals. |
+| **Confirmed quality scores** | eight of sixteen scored runs | Eight rubric scores are confirmed, the others are proposals. |
 | **Energy** | both machines | Not measured. Needs a wall meter or `amdsmi` sampling. |
 | **The same quant on both machines** | any hardware comparison | Without it there is no true head to head, only two lists. |
 | **Agent logs for Laguna S 2.1 and Qwen3.5-122B-A10B** | AMD AI MAX 395 | Both have builds and synthetic sweeps but no agent log, so neither can join the Pareto front. |
