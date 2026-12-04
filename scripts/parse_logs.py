@@ -13,7 +13,7 @@ the script is right.
     python scripts/parse_logs.py --json   emit machine-readable output
     python scripts/parse_logs.py <file>   analyse one log of your own
 
-Three log formats are read, and the script tells them apart by their lines:
+Four log formats are read, and the script tells them apart by their lines:
 
   llama.cpp  "prompt eval time" and "eval time" lines of llama-server.
   Halogen    one "serve_api: mtp" line per response from halogen-flash-server,
@@ -30,6 +30,17 @@ Three log formats are read, and the script tells them apart by their lines:
              tokens per request and the median from LARGE_PROMPT new tokens up,
              see note 4, and what its logging proxy recorded: the requests VS
              Code sent and the working window, see note 5.
+  Strata     one "strata serve: prompt" line per response, which the engine
+             writes to its own log, for example
+               strata serve: prompt 23055 tokens = 16384 reused + 6671 read in
+                 4199 ms (1588.8 tok/s), 4452 generated in 99208 ms (44.9 tok/s),
+                 drafts accepted 1236 of 2199, 2 checkpoints
+             The line gives tokens and whole milliseconds for both sides. Decode
+             is the generated tokens over the generation time and prefill the
+             tokens read over the reading time, both computed here: the rates in
+             brackets are rounded to one place. No proxy sits in the request
+             path; scripts/strata_mitschrift.py copies the engine log line by
+             line with the wall clock time in front, see note 6.
   Abyss      a directory evidence/logs/<run>/ written by the capture service on
              the inference server (abyss-capture). Its requests.jsonl holds one
              JSON line per answered request, taken from the server's /metrics,
@@ -41,7 +52,7 @@ Three log formats are read, and the script tells them apart by their lines:
              Decode is the output tokens over the decode time and prefill the
              new prompt tokens (prompt minus reused) over the prompt time, both
              computed here. Server and engine log lie next to it as evidence
-             but are not read, see note 6. Name the requests.jsonl to analyse it.
+             but are not read, see note 7. Name the requests.jsonl to analyse it.
 """
 from __future__ import print_function
 import io
@@ -86,12 +97,12 @@ EVAL = re.compile(r"(?<!prompt )eval time\s*=\s*([\d.]+) ms /\s*(\d+) (?:tokens|
 #    prompts stays as note 1 defines it, but it describes those small steps rather than
 #    how fast a large prompt is read. Next to it the script prints the median from
 #    LARGE_PROMPT new tokens up, and time and rate as medians in the bands below. The
-#    llama.cpp logs are reported as before. Abyss reports the new tokens and the time
-#    it took for every request as well, so the same figures are printed for it.
+#    llama.cpp logs are reported as before. Strata and Abyss report the new tokens and
+#    the time they took for every request as well, so the same figures are printed for them.
 MIN_TOKENS = 200
 DECODE_MIN_TOKENS = MIN_TOKENS
 PREFILL_MIN_TOKENS = 0          # see note 1: prompts are not filtered
-LARGE_PROMPT = 8192             # see note 4, Halogen and Abyss
+LARGE_PROMPT = 8192             # see note 4, Halogen, Strata and Abyss
 BANDS = (1, 32, 512, 2048, 8192, 32768)   # lower bounds of the prefill bands, note 4
 
 # 5. Halogen only: a logging proxy sits between VS Code and the server. It writes one line
@@ -100,7 +111,15 @@ BANDS = (1, 32, 512, 2048, 8192, 32768)   # lower bounds of the prefill bands, n
 #    The working window runs from the first request to the last answer, minus every pause
 #    of more than PAUSE_SECONDS in which no request was open.
 #
-# 6. Abyss only: requests.jsonl comes from the server's own request records, so it holds
+# 6. Strata only: there is no proxy. scripts/strata_mitschrift.py follows the engine log
+#    and writes every line with the wall clock time at which it appeared, so a response
+#    line carries the time its request ENDED. It started that line's reading plus
+#    generation time earlier; a request waiting for the single slot is not counted as
+#    open. The working window is then built as in note 5: first start to last end,
+#    minus every pause of more than PAUSE_SECONDS in which no request was open. Without
+#    a proxy the requests VS Code sent are not seen, only those answered.
+#
+# 7. Abyss only: requests.jsonl comes from the server's own request records, so it holds
 #    every request the server answered, not only those of the run. ABYSS_RUN_START names
 #    per run directory the start of the request that carried the task; earlier lines are
 #    left out and listed as such. For the DeepSeek-V4.1-Flash run that is one request at
@@ -188,9 +207,51 @@ HALOGEN = re.compile(
     r"(?: \| \d+ rounds, commit [\d.]+/round)?"
     r" \| prompt (\d+)(?: \((\d+) cached\))?, prefill ([\d.]+)s", re.M)
 
+# One line per response in Strata's engine log, with the wall clock time in front when
+# scripts/strata_mitschrift.py wrote the copy. Groups: 1-3 time, 4 prompt, 5 reused,
+# 6 read, 7 read ms, 8 generated, 9 generation ms, 10/11 drafts accepted of drafted.
+STRATA = re.compile(
+    r"^(?:(\d\d):(\d\d):(\d\d) )?strata serve: prompt (\d+) tokens = (\d+) reused \+ (\d+) read"
+    r" in (\d+) ms \([\d.]+ tok/s\), (\d+) generated in (\d+) ms \([\d.]+ tok/s\)"
+    r"(?:, drafts accepted (\d+) of (\d+))?", re.M)
+STRATA_HIT = re.compile(r"strata serve: decode expert cache hit rate: ([\d.]+)%")
+STRATA_VRAM = re.compile(r"strata serve: WARNING: only \d+ MiB of VRAM free at the start of this request")
+# From the server log, which strata_mitschrift.py writes as "[server]" lines: one "done"
+# per response to VS Code, and the times the thinking hit a limit. A response whose
+# thinking a budget closed is two engine lines, the thinking and then the answer.
+STRATA_DONE = re.compile(r"\[server\] \[strata\] done: ")
+STRATA_BUDGET = re.compile(r"\[server\] \[strata\] thinking budget reached")
+STRATA_NO_ANSWER = re.compile(r"\[server\] \[strata\] the reply reached max tokens while still thinking")
+
+
+def strata_window(txt, lines):
+    """Requests answered and working window of a Strata log with times, note 6."""
+    import datetime
+    start = LOG_START.search(txt)
+    if not start or not lines or lines[0].group(1) is None:
+        return None
+    day = last = datetime.datetime.strptime(start.group(1) + " " + start.group(2), "%Y-%m-%d %H:%M:%S")
+    spans = []
+    for m in lines:
+        t = day.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=int(m.group(3)))
+        while t < last - datetime.timedelta(hours=1):     # the clock passed midnight
+            t += datetime.timedelta(days=1)
+        last = t
+        busy = (int(m.group(7)) + int(m.group(9))) / 1000.0
+        spans.append((t - datetime.timedelta(seconds=busy), t))
+    spans.sort()
+    pauses, end = [], None
+    for s, e in spans:
+        if end is not None and (s - end).total_seconds() > PAUSE_SECONDS:
+            pauses.append((s - end).total_seconds() / 60.0)
+        end = e if end is None else max(end, e)
+    span = (end - spans[0][0]).total_seconds() / 60.0
+    return {"requests": len(spans), "span_minutes": round(span, 1), "pauses": len(pauses),
+            "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
+
 
 def abyss_rows(path, txt):
-    """The run's lines of an Abyss requests.jsonl and the lines before its start, note 6."""
+    """The run's lines of an Abyss requests.jsonl and the lines before its start, note 7."""
     run = os.path.basename(os.path.dirname(os.path.abspath(path)))
     rows = sorted((json.loads(line) for line in txt.splitlines() if line.strip()),
                   key=lambda r: r["time"])
@@ -201,7 +262,7 @@ def abyss_rows(path, txt):
 
 
 def abyss_window(rows):
-    """Requests answered and working window of an Abyss run, notes 5 and 6."""
+    """Requests answered and working window of an Abyss run, notes 5 and 7."""
     if not rows:
         return None
     spans = sorted((float(r["time"]), float(r["time"]) + float(r["duration_s"])) for r in rows)
@@ -216,13 +277,14 @@ def abyss_window(rows):
 
 
 def analyse(path):
-    """Return every published figure for one server log: llama.cpp, Halogen or Abyss."""
+    """Return every published figure for one server log: llama.cpp, Halogen, Strata or Abyss."""
     raw = io.open(path, "rb").read()
     txt = raw.decode("utf-8", "replace")
 
     # Both sides are lists of (rate in t/s, tokens, milliseconds).
     abyss = os.path.basename(path) == "requests.jsonl"
     halogen = [] if abyss else list(HALOGEN.finditer(txt))
+    strata = [] if (abyss or halogen) else list(STRATA.finditer(txt))
     if abyss:
         fmt = "abyss"
         run, start, rows, before = abyss_rows(path, txt)
@@ -256,6 +318,34 @@ def analyse(path):
             "window": abyss_window(rows),
         }
         prefill_ms = sum(float(r["prompt_ms"]) for r in rows)
+    elif strata:
+        fmt = "strata"
+        decode, prefill, requests = [], [], []
+        for m in strata:
+            gen, gen_ms = int(m.group(8)), int(m.group(9))
+            if gen > 0 and gen_ms > 0:
+                decode.append((gen * 1000.0 / gen_ms, gen, float(gen_ms)))
+            new, read_ms = int(m.group(6)), int(m.group(7))
+            if new > 0 and read_ms > 0:
+                prefill.append((new * 1000.0 / read_ms, new, float(read_ms)))
+                requests.append((new, read_ms / 1000.0))
+        hits = sorted(float(h) for h in STRATA_HIT.findall(txt))
+        extra = {
+            "lines": len(strata),
+            "prompt_tokens": sum(int(m.group(4)) for m in strata),
+            "new_prompt_tokens": sum(int(m.group(6)) for m in strata),
+            "reused_tokens": sum(int(m.group(5)) for m in strata),
+            "new_tokens_median": statistics.median([int(m.group(6)) for m in strata]),
+            "drafts_accepted": sum(int(m.group(10) or 0) for m in strata),
+            "drafts": sum(int(m.group(11) or 0) for m in strata),
+            "expert_cache_hit_median": r2(statistics.median(hits)) if hits else None,
+            "vram_warnings": len(STRATA_VRAM.findall(txt)),
+            "server_done": len(STRATA_DONE.findall(txt)),
+            "thinking_budget_reached": len(STRATA_BUDGET.findall(txt)),
+            "no_answer_max_tokens": len(STRATA_NO_ANSWER.findall(txt)),
+            "window": strata_window(txt, strata),
+        }
+        prefill_ms = sum(int(m.group(7)) for m in strata)
     elif halogen:
         fmt = "halogen"
         decode = [(float(m.group(3)), int(m.group(1)), float(m.group(2)) * 1000.0) for m in halogen]
@@ -430,14 +520,30 @@ def main(argv):
                       % (x["requests"], r["responses_all"]))
                 print("    window   %.1f min from the first request to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min"
                       % (x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
+        if "strata" in r:
+            s = r["strata"]
+            print("    prompts  %d tokens in total, %d of them read, %d reused from the conversation cache; %s read per request in the median"
+                  % (s["prompt_tokens"], s["new_prompt_tokens"], s["reused_tokens"], s["new_tokens_median"]))
+            print("    drafts   %d of %d accepted (%s)   expert cache hit rate median %s %%   VRAM warnings %d"
+                  % (s["drafts_accepted"], s["drafts"],
+                     ("%.1f %%" % (100.0 * s["drafts_accepted"] / s["drafts"])) if s["drafts"] else "none",
+                     s["expert_cache_hit_median"], s["vram_warnings"]))
+            print("    server   %d responses sent to the client ([server] done lines), %d engine lines; thinking budget reached %d, cut off while thinking %d"
+                  % (s["server_done"], s["lines"], s["thinking_budget_reached"], s["no_answer_max_tokens"]))
+            x = s["window"]
+            if x:
+                print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [note 6]"
+                      % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
+            else:
+                print("    window   none: the log has no times (run scripts/strata_mitschrift.py)   [note 6]")
         if "abyss" in r:
             a = r["abyss"]
             if a["start"]:
-                print("    run      starts %s; %d of %d lines before it left out: %s   [note 6]"
+                print("    run      starts %s; %d of %d lines before it left out: %s   [note 7]"
                       % (a["start"], len(a["left_out_before_start"]), a["lines"],
                          ", ".join(a["left_out_before_start"]) or "none"))
             else:
-                print("    run      no start recorded in ABYSS_RUN_START: all %d lines counted   [note 6]" % a["lines"])
+                print("    run      no start recorded in ABYSS_RUN_START: all %d lines counted   [note 7]" % a["lines"])
             print("    prompts  %d tokens in total, %d of them new, %d reused; %s new per request in the median; largest prompt %s tokens in total"
                   % (a["prompt_tokens"], a["new_prompt_tokens"], a["reused_tokens"], a["new_tokens_median"],
                      a["largest_prompt_total"]))
@@ -448,7 +554,7 @@ def main(argv):
                      ", ".join("%s %d" % kv for kv in sorted(a["finish"].items()))))
             x = a["window"]
             if x:
-                print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 6]"
+                print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 7]"
                       % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
 
     if len(results) > 1:

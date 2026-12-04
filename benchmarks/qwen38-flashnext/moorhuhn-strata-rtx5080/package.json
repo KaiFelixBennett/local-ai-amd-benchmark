@@ -1,0 +1,28 @@
+{
+  "name": "moorland-mayhem-featherstorm",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Moorland Mayhem - Featherstorm: an original Moorhuhn-inspired arcade shooter built with Vite, TypeScript and Phaser 3.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.json\" \"index.html\" \"*.css\""
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "eslint": "^9.30.0",
+    "prettier": "^3.6.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.4"
+  }
+}

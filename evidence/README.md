@@ -24,14 +24,14 @@ Both need only Python 3. `parse_logs.py` checks each log against `SHA256SUMS` as
 
 | Path | Contents |
 |---|---|
-| `logs/*.log` | Seven raw server logs, unedited, one per agent run: six from `llama.cpp`, one from Halogen written through a logging proxy. |
+| `logs/*.log` | Nine raw server logs, unedited, one per agent run: six from `llama.cpp`, one from Halogen written through a logging proxy, two from Strata written along by `scripts/strata_mitschrift.py`. |
 | `logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/` | The capture of the run on the Abyss server, unedited: `requests.jsonl`, the measurement, plus server and engine log with times, `/v1/status` snapshots and the server's configuration. |
 | `reports/*.md` | Six measurement protocols: the two Strix Halo sweeps (Laguna S 2.1, Qwen3.5-122B-A10B), the R9700 quant evaluation, the R9700 production run, the R9700 decode depth comparison and the Qwen3.8-Flash-Next depth curve. |
 | `csv/*` | Ten files behind those reports: per task rows, `llama-bench` depth sweeps and their logs. |
 | `prompts/*.txt` | The two prompts every game came from, exactly as the models received them. |
 | `chats/*.md` | The chat transcript of the one run that has no server log. |
 | `vision/*.json` | Model answers to the image recognition test. The answer keys are not published. |
-| `SHA256SUMS` | Checksums of the 33 files under `logs/`, `reports/` and `csv/`. |
+| `SHA256SUMS` | Checksums of the 35 files under `logs/`, `reports/` and `csv/`. |
 
 The logs are `llama-server` telemetry: `print_timing` slot lines, load and config output, and
 the header the start script wrote above them. They carry no prompt text and no response text.
@@ -42,6 +42,20 @@ The Halogen log looks different. A proxy between VS Code and the server writes o
 event with the wall clock time in front, the server adds one `serve_api: mtp` line per response
 with tokens, time, rate, prompt size, cached part and prefill time, and the startup messages
 stand at the top. It too carries no prompt text and no response text, only counts.
+
+The two Strata logs are Strata's own engine log, written along during the run by
+`scripts/strata_mitschrift.py` with the wall clock in front. The script only reads files and
+does not touch the server. Its header names the engine version, the full launch line, the run
+config, the GPU and the free RAM. Per response Strata writes one `strata serve: prompt` line
+with the prompt tokens, the part reused from its conversation cache, the part read, the time for
+reading and for generating in whole milliseconds, and the accepted drafts; both scripts read
+these lines and nothing else. The line's wall clock is the end of the request, its start lies
+reading plus generating time before it. Lines from the server log are marked `[server]`, among
+them one `done` line per response sent to the client. There is no proxy, so only answered
+requests appear. The capture of the R9700 run started at 19:14:13, four minutes after the task:
+its first 14 responses are missing from the log and from every figure drawn from it. The pi
+session holds them, see `benchmarks/qwen38-flashnext/moorhuhn-strata-r9700-pi/LAUF.md`. No
+prompt text and no response text, only counts, tool names and status lines.
 
 The Abyss run is a directory, written on the inference server by a capture service while
 the run went on. Its `requests.jsonl` holds one JSON line per answered request, taken from
@@ -61,15 +75,17 @@ start time. No prompt text and no response text, only counts and status lines.
 | Qwen3.8-27B UD-Q4_K_XL · R9700 · Moorhuhn | [`qwen38-27b-q4xl-moorhuhn-r9700.log`](logs/qwen38-27b-q4xl-moorhuhn-r9700.log) | 33.69 t/s | 82 | 234.86 t/s | 336,107 (first 3.2 h of about 9 h only) | 188.9 min |
 | Qwen3.6-27B UD-Q6_K_XL · R9700 · Moorhuhn | [`qwen36-27b-q6-moorhuhn-r9700.log`](logs/qwen36-27b-q6-moorhuhn-r9700.log) | 33.45 t/s | 221 | 152.71 t/s | 196,543 | 139.1 min |
 | Qwen3.8-27B UD-Q6_K_M · R9700 · Clair Obscur | [`qwen38-27b-q6-clairobscur-r9700.log`](logs/qwen38-27b-q6-clairobscur-r9700.log) | 26.30 t/s | 30 | 159.40 t/s | 119,627 | 114.5 min |
+| Qwen3.8-Flash-Next IQ3_S · Strata · R9700 · Moorhuhn | [`qwen38-flashnext-moorhuhn-strata-r9700-pi.log`](logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log) | 73.35 t/s | 506 | 210.60 t/s<br>786.64 t/s from 8,192 new tokens | 628,079 (without the first 14 responses) | 173.5 min |
+| Qwen3.8-Flash-Next IQ3_S · Strata · RTX 5080 · Moorhuhn | [`qwen38-flashnext-moorhuhn-strata-rtx5080.log`](logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) | 79.54 t/s | 324 | 154.64 t/s<br>2,594.95 t/s from 8,192 new tokens | 411,059 | 91.0 min |
 | Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-evox2.log`](logs/qwen38-flashnext-moorhuhn-evox2.log) | 21.76 t/s | 346 | 77.63 t/s | 786,506 | 798.8 min |
 | Qwen3.8-Flash-Next W4B · Halogen · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) | 38.28 t/s | 652 | 347.85 t/s<br>1,120.69 t/s from 8,192 new tokens | 1,177,886 | 634.9 min |
 | Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Clair Obscur | [`qwen38-flashnext-clairobscur-halo.log`](logs/qwen38-flashnext-clairobscur-halo.log) | 10.93 t/s | 92 | 109.74 t/s | 238,371 | 368.0 min |
 | DeepSeek-V4-Flash-0731 UD-IQ3_XXS · AI MAX 395 · Clair Obscur | [`deepseek-v4-flash-clairobscur-halo.log`](logs/deepseek-v4-flash-clairobscur-halo.log) | 7.02 t/s | 98 | 15.24 t/s | 158,469 | 500.3 min |
 | DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 30.65 t/s | 478 | 185.99 t/s<br>909.77 t/s from 8,192 new tokens | 546,546 | 369.4 min |
 
-Totals as `parse_logs.py` prints them: **1,999 responses** of 200 tokens or more,
-**3,441,074 tokens** in those responses and **3,560,055** over all responses, **51.9 h of GPU
-time** (42.2 h decode plus 9.7 h prefill).
+Totals as `parse_logs.py` prints them: **2,829 responses** of 200 tokens or more,
+**4,434,585 tokens** in those responses and **4,599,193** over all responses, **56.3 h of GPU
+time** (45.8 h decode plus 10.5 h prefill).
 
 Decode is the median over responses of **200 tokens or more**; shorter ones produce outliers of
 up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over **all**
@@ -91,7 +107,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 
 | Claim in `README.md` | Source |
 |---|---|
-| Decode medians, percentiles, tokens and GPU time of the eight agent runs | the seven logs and the Abyss `requests.jsonl`, read by `scripts/parse_logs.py` |
+| Decode medians, percentiles, tokens and GPU time of the ten agent runs | the nine logs and the Abyss `requests.jsonl`, read by `scripts/parse_logs.py` |
 | Test files and `fix_*` repair scripts per run | count `*.test.*` and `fix_*` files in [`../benchmarks/`](../benchmarks/) |
 | Finding 1: 33.69 against 33.45 t/s, 11 test files against none, 12 `fix_*` scripts | the two R9700 Moorhuhn logs; `benchmarks/qwen38-27b/moorhuhn-q4xl-xhigh/` and `benchmarks/qwen36-27b/moorhuhn-q6/` |
 | Finding 2: DFlash at 20.4, 27.9 and 8.1 t/s in the sweep; 8.56 t/s at acceptance 0.000 to 0.019 in a live agent session; on and off at `n_max 15` | [`laguna-s21-strix-halo-vulkan-benchmark.md`](reports/laguna-s21-strix-halo-vulkan-benchmark.md) §5.3, §5.8.1, §6.2b |

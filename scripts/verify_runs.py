@@ -41,7 +41,16 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    das Arbeitsfenster: erste Anfrage bis letzte Antwort, ohne die Pausen ueber
    60 Sekunden, in denen keine Anfrage offen war.
 
-5. Beim Lauf mit Abyss liegt der Beleg als Ordner unter evidence/logs/. Gelesen
+5. Beim Lauf mit Strata gibt es keinen Proxy. Die Engine schreibt je Antwort
+   selbst eine Zeile mit Tokens und ganzen Millisekunden fuer Lesen und
+   Erzeugen; Decode und Prefill werden daraus hier gerechnet (die Raten in
+   Klammern sind auf eine Stelle gerundet). scripts/strata_mitschrift.py
+   schreibt die Zeilen mit Uhrzeit mit. Die Uhrzeit ist das ENDE der Anfrage,
+   ihr Beginn liegt Lese- plus Erzeugungszeit davor. Daraus das Arbeitsfenster
+   wie in Regel 4; die Anfragen sind die beantworteten, gesendete sieht ohne
+   Proxy niemand. Der Median ab GROSS neuen Tokens gilt wie bei Halogen.
+
+6. Beim Lauf mit Abyss liegt der Beleg als Ordner unter evidence/logs/. Gelesen
    wird nur requests.jsonl: je beantwortete Anfrage eine JSON-Zeile aus /metrics
    des Servers. Decode sind output_tokens durch decode_ms, Prefill die neuen
    Prompt-Tokens (prompt_tokens minus reused) durch prompt_ms. "time" ist der
@@ -80,11 +89,20 @@ HALOGEN = re.compile(
     r"(?: \| \d+ rounds, commit [\d.]+/round)?"
     r" \| prompt (\d+)(?: \((\d+) cached\))?, prefill ([\d.]+)s", re.M)
 
+# Strata schreibt je Antwort eine Zeile in sein Engine-Protokoll, mit Uhrzeit
+# davor, wenn scripts/strata_mitschrift.py sie mitgeschrieben hat (Regel 5).
+# Gruppen: 1-3 Uhrzeit, 4 Prompt, 5 wiederverwendet, 6 gelesen, 7 Lese-ms,
+# 8 erzeugt, 9 Erzeugungs-ms. Gleichlautend mit STRATA in scripts/parse_logs.py.
+STRATA = re.compile(
+    r"^(?:(\d\d):(\d\d):(\d\d) )?strata serve: prompt (\d+) tokens = (\d+) reused \+ (\d+) read"
+    r" in (\d+) ms \([\d.]+ tok/s\), (\d+) generated in (\d+) ms \([\d.]+ tok/s\)"
+    r"(?:, drafts accepted (\d+) of (\d+))?", re.M)
+
 MINDEST = 200
-GROSS = 8192        # Regel 3, Halogen und Abyss
+GROSS = 8192        # Regel 3, Halogen, Strata und Abyss
 PAUSE = 60          # Regel 4, Sekunden
 
-# Regel 5: Beginn des Laufs je Abyss-Belegordner (Uhrzeit "ts" der Auftragsanfrage).
+# Regel 6: Beginn des Laufs je Abyss-Belegordner (Uhrzeit "ts" der Auftragsanfrage).
 # Unabhaengig von ABYSS_RUN_START in scripts/parse_logs.py gefuehrt.
 ABYSS_LAUFBEGINN = {
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-03T16:06:47",
@@ -129,8 +147,33 @@ def proxy(text):
     return {"anfragen": len(anfragen),
             "arbeitsfenster_min": (marken[-1][0] - anfragen[0][0] - pausen) / 60.0}
 
+def strata_fenster(text, zeilen):
+    """Regel 5: beantwortete Anfragen und Arbeitsfenster aus den Uhrzeiten der Mitschrift."""
+    s = STARTZEILE.search(text)
+    if not s or not zeilen or zeilen[0].group(1) is None:
+        return None
+    vorher = int(s.group(1)) * 3600 + int(s.group(2)) * 60 + int(s.group(3))
+    tage = 0
+    spannen = []
+    for m in zeilen:
+        sek = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) + tage * 86400
+        if sek < vorher - 3600:          # Mitternacht
+            tage += 1
+            sek += 86400
+        vorher = sek
+        spannen.append((sek - (int(m.group(7)) + int(m.group(9))) / 1000.0, sek))
+    spannen.sort()
+    pausen, ende = 0.0, None
+    for anfang, schluss in spannen:
+        if ende is not None and anfang - ende > PAUSE:
+            pausen += anfang - ende
+        ende = schluss if ende is None else max(ende, schluss)
+    return {"anfragen": len(spannen),
+            "arbeitsfenster_min": (ende - spannen[0][0] - pausen) / 60.0}
+
+
 def abyss_anfragen(pfad):
-    """Regel 5: die Anfragen des Laufs aus requests.jsonl, ab ABYSS_LAUFBEGINN."""
+    """Regel 6: die Anfragen des Laufs aus requests.jsonl, ab ABYSS_LAUFBEGINN."""
     ordner = os.path.basename(os.path.dirname(pfad))
     beginn = ABYSS_LAUFBEGINN.get(ordner, "")
     anfragen = []
@@ -145,7 +188,7 @@ def abyss_anfragen(pfad):
 
 
 def abyss_fenster(anfragen):
-    """Regel 5: offen von time bis time + duration_s; Pausen wie in Regel 4."""
+    """Regel 6: offen von time bis time + duration_s; Pausen wie in Regel 4."""
     if not anfragen:
         return None
     spannen = sorted((a["time"], a["time"] + a["duration_s"]) for a in anfragen)
@@ -165,6 +208,8 @@ BELEGE = {
     "qwen38-27b-q6-clairobscure-r9700":     "evidence/logs/qwen38-27b-q6-clairobscur-r9700.log",
     "qwen38-flashnext-moorhuhn-evox2":      "evidence/logs/qwen38-flashnext-moorhuhn-evox2.log",
     "qwen38-flashnext-moorhuhn-halogen-evox2": "evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log",
+    "qwen38-flashnext-moorhuhn-strata-rtx5080": "evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log",
+    "qwen38-flashnext-moorhuhn-strata-r9700-pi": "evidence/logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log",
     "qwen38-flashnext-clairobscure-evox2":  "evidence/logs/qwen38-flashnext-clairobscur-halo.log",
     "deepseek-v4-flash-clairobscure-evox2": "evidence/logs/deepseek-v4-flash-clairobscur-halo.log",
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi":
@@ -212,7 +257,7 @@ def aus_tabelle(pfad):
 
 
 def messwerte(pfad):
-    halogen, abyss = [], []
+    halogen, strata, abyss = [], [], []
     if pfad.lower().endswith(".csv"):
         dec, pre = aus_tabelle(pfad)
     elif os.path.basename(pfad) == "requests.jsonl":
@@ -227,7 +272,13 @@ def messwerte(pfad):
     else:
         text = io.open(pfad, encoding="utf-8", errors="replace").read()
         halogen = list(HALOGEN.finditer(text))
-        if halogen:
+        strata = [] if halogen else list(STRATA.finditer(text))
+        if strata:
+            dec = [(int(m.group(8)), int(m.group(8)) * 1000.0 / int(m.group(9)))
+                   for m in strata if int(m.group(8)) > 0 and int(m.group(9)) > 0]
+            pre = [(int(m.group(6)), int(m.group(6)) * 1000.0 / int(m.group(7)))
+                   for m in strata if int(m.group(6)) > 0 and int(m.group(7)) > 0]
+        elif halogen:
             dec = [(int(m.group(1)), float(m.group(2))) for m in halogen]
             pre = []
             for m in halogen:
@@ -243,8 +294,8 @@ def messwerte(pfad):
     pg = sorted(v for _, v in pre)
     if not dg:
         return None
-    # Regel 3: bei Halogen und Abyss zaehlt pre die NEUEN Tokens je Anfrage.
-    gross = sorted(v for n, v in pre if n >= GROSS) if (halogen or abyss) else None
+    # Regel 3: bei Halogen, Strata und Abyss zaehlt pre die NEUEN Tokens je Anfrage.
+    gross = sorted(v for n, v in pre if n >= GROSS) if (halogen or strata or abyss) else None
 
     ergebnis = {
         "decode": {
@@ -265,6 +316,8 @@ def messwerte(pfad):
     }
     if halogen:
         ergebnis["proxy"] = proxy(text)
+    elif strata:
+        ergebnis["proxy"] = strata_fenster(text, strata)
     elif abyss:
         ergebnis["proxy"] = abyss_fenster(abyss)
     return ergebnis

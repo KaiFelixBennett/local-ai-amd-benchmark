@@ -102,6 +102,56 @@
   "price": "nach Verbrauch",
   "specs": []
  },
+ "rtx5080": {
+  "id": "rtx5080",
+  "name": "NVIDIA GeForce RTX 5080",
+  "short": "RTX 5080",
+  "color": "#6f9a2c",
+  "arch": "Blackwell · GB203 · CUDA 13",
+  "memory": "16 GB GDDR7 + 64 GiB DDR5",
+  "alloc": "16.303 MiB",
+  "price": null,
+  "specs": [
+   [
+    "VRAM",
+    "16.303 MiB GDDR7"
+   ],
+   [
+    "Anbindung",
+    "PCIe 5.0 x16, von Strata gemessen 56,0 GB/s Host → GPU"
+   ],
+   [
+    "CPU",
+    "Intel Core Ultra 7 265KF"
+   ],
+   [
+    "RAM",
+    "64 GiB DDR5-6000, 2 × 32 GiB G.Skill F5-6000J3040G32G"
+   ],
+   [
+    "Mainboard",
+    "ASUS PRIME Z890-P WIFI, BIOS 3212"
+   ],
+   [
+    "Treiber",
+    "NVIDIA 616.92"
+   ],
+   [
+    "Leistungsgrenze",
+    "360 W"
+   ],
+   [
+    "System",
+    "Windows 11 Pro 26200"
+   ],
+   [
+    "Besonderheit",
+    "treibt den Desktop; derselbe Rechner wie die R9700"
+   ]
+  ],
+  "aka": "der R9700-Rechner, diesmal mit der NVIDIA-Karte",
+  "evidence": null
+ },
  "r9700-cachyos": {
   "id": "r9700-cachyos",
   "name": "Radeon AI PRO R9700 im CachyOS-Rechner",

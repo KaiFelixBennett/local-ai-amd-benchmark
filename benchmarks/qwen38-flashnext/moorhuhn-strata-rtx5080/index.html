@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moorland Mayhem – Featherstorm</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231f7a4d'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23f7e7b2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d4442e'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <div id="phaser-host"></div>
+      <div id="menu-bg" aria-hidden="true"></div>
+
+      <!-- HUD (nur während der Runde sichtbar) -->
+      <div id="hud" class="hidden" aria-hidden="true">
+        <div class="hud-top">
+          <div class="hud-phase" id="hud-phase"></div>
+          <div class="hud-score">
+            <span id="hud-score">0</span>
+            <small id="hud-score-label">Punkte</small>
+          </div>
+          <div class="hud-time" id="hud-time">120</div>
+        </div>
+        <div class="hud-combo hidden" id="hud-combo">
+          <span class="combo-x" id="hud-combo-x">×1.0</span>
+          <span class="combo-n" id="hud-combo-n"></span>
+          <div class="combo-window"><i id="hud-combo-bar"></i></div>
+        </div>
+        <div class="hud-ammo">
+          <div id="hud-ammo-pips"></div>
+          <div class="ammo-state hidden" id="hud-ammo-state"></div>
+        </div>
+        <div class="hud-miss hidden" id="hud-miss"></div>
+        <div class="hud-challenge hidden" id="hud-challenge"></div>
+        <div id="hud-banner" class="hidden"></div>
+        <div id="hud-coach" class="hidden"></div>
+        <div id="hud-countdown" class="hidden"></div>
+        <pre id="debug-panel" class="hidden"></pre>
+      </div>
+
+      <!-- Overlay für Menüs -->
+      <div id="overlay">
+        <div id="screen" tabindex="-1"></div>
+      </div>
+
+      <div id="toasts" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
