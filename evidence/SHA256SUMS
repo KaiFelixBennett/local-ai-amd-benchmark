@@ -26,3 +26,13 @@ d39f183b36102e655133bc047d52a16af7688664f15047747e9e0a80426824e3 *csv/20260831-1
 c11e017b24abe9a2a67c5b202b0eb72ba915ec79adf7588e97af5cabfb12361d *csv/qwen38-flashnext-m4-depth-135018.csv
 2e90f054c0d2d5ff2bbbb230a017363f9ce15691095a8d84dc37f7ec8cd8ee21 *csv/qwen38-flashnext-m4-depth-141149.csv
 e94724f0fe025622e741079ac01c76b164d6d49fe37a18a341e48b7656ba83a9 *csv/qwen38-flashnext-mtp-prefill-curve.csv
+1a6abb6962e3a5e733393ce4f65eab6c30f455568300eb67a6bac8122e514e80 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/capture.log
+b21a9fbbbb21a85ee75a71a63fe406ed6956040174d4873bbc7d8b5e2448443d *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/abyss-dsv41-132g.json
+d0e94cb571b96fb8828b9b36d7ec260890f1feea5431926bbd6c41664cab7bf4 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/run-abyss-dsv41-132g.sh
+0e525e78162df1389f531a129f1aa65443b1d1d6299ac206d63657a2ab0f56a7 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/system.txt
+dca485bd5d512a717af2afc8f7801a96721662070bca8959a7b4096664aa6761 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/engine.log
+60c170bfbe56a7ed43310691e829bdd944be8488df8f1583ced56f5581ede55b *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/metrics-at-start.jsonl
+db0cb704fa70d6e28a345582751e2976fda5afe9de322a37c65212b6b8d43851 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl
+6a6463097d7b00346999c12aec96c8d815822cb93cbdbcc3549d71e5a8fc5d24 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl.vor-bereinigung
+70d1598a1770df58962d9790ca7d40bea12ad14c05fa68a52c93aafae378a3c4 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/server.log
+19919c6e949b4094b32b2b26cd8ae7a9c31f9b72433dd0aaca74aaa3ac58bcb0 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/status.jsonl

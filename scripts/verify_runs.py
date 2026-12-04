@@ -40,6 +40,17 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    Anfrage mit Uhrzeit ins Protokoll. Daraus kommen die gesendeten Anfragen und
    das Arbeitsfenster: erste Anfrage bis letzte Antwort, ohne die Pausen ueber
    60 Sekunden, in denen keine Anfrage offen war.
+
+5. Beim Lauf mit Abyss liegt der Beleg als Ordner unter evidence/logs/. Gelesen
+   wird nur requests.jsonl: je beantwortete Anfrage eine JSON-Zeile aus /metrics
+   des Servers. Decode sind output_tokens durch decode_ms, Prefill die neuen
+   Prompt-Tokens (prompt_tokens minus reused) durch prompt_ms. "time" ist der
+   BEGINN der Anfrage, duration_s ihre Dauer; offen ist sie also von time bis
+   time + duration_s, das Arbeitsfenster folgt daraus wie in Regel 4. Die Datei
+   enthaelt alle Anfragen des Servers, auch solche vor dem Lauf. Wo der Lauf
+   beginnt, steht in ABYSS_LAUFBEGINN - beim DeepSeek-V4.1-Flash-Lauf mit der
+   Auftragsanfrage um 16:06:47; die Anfrage um 15:59:15 war ein Test beim
+   Einrichten und zaehlt nicht. Der Median ab GROSS neuen Tokens gilt auch hier.
 """
 import io
 import os
@@ -70,8 +81,14 @@ HALOGEN = re.compile(
     r" \| prompt (\d+)(?: \((\d+) cached\))?, prefill ([\d.]+)s", re.M)
 
 MINDEST = 200
-GROSS = 8192        # Regel 3, nur Halogen
+GROSS = 8192        # Regel 3, Halogen und Abyss
 PAUSE = 60          # Regel 4, Sekunden
+
+# Regel 5: Beginn des Laufs je Abyss-Belegordner (Uhrzeit "ts" der Auftragsanfrage).
+# Unabhaengig von ABYSS_RUN_START in scripts/parse_logs.py gefuehrt.
+ABYSS_LAUFBEGINN = {
+    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-03T16:06:47",
+}
 
 STARTZEILE = re.compile(r"^===== Start \d{4}-\d\d-\d\d (\d\d):(\d\d):(\d\d) =====", re.M)
 PROXYZEILE = re.compile(r"^(\d\d):(\d\d):(\d\d) (?:\[#(\d+)\] )?(.*)$", re.M)
@@ -112,6 +129,35 @@ def proxy(text):
     return {"anfragen": len(anfragen),
             "arbeitsfenster_min": (marken[-1][0] - anfragen[0][0] - pausen) / 60.0}
 
+def abyss_anfragen(pfad):
+    """Regel 5: die Anfragen des Laufs aus requests.jsonl, ab ABYSS_LAUFBEGINN."""
+    ordner = os.path.basename(os.path.dirname(pfad))
+    beginn = ABYSS_LAUFBEGINN.get(ordner, "")
+    anfragen = []
+    with io.open(pfad, encoding="utf-8") as f:
+        for zeile in f:
+            if not zeile.strip():
+                continue
+            a = json.loads(zeile)
+            if a["ts"] >= beginn:
+                anfragen.append(a)
+    return anfragen
+
+
+def abyss_fenster(anfragen):
+    """Regel 5: offen von time bis time + duration_s; Pausen wie in Regel 4."""
+    if not anfragen:
+        return None
+    spannen = sorted((a["time"], a["time"] + a["duration_s"]) for a in anfragen)
+    pausen, ende = 0.0, None
+    for anfang, schluss in spannen:
+        if ende is not None and anfang - ende > PAUSE:
+            pausen += anfang - ende
+        ende = schluss if ende is None else max(ende, schluss)
+    return {"anfragen": len(spannen),
+            "arbeitsfenster_min": (ende - spannen[0][0] - pausen) / 60.0}
+
+
 # Welcher Lauf haengt an welchem Rohprotokoll
 BELEGE = {
     "qwen36-27b-q6-moorhuhn-r9700":         "evidence/logs/qwen36-27b-q6-moorhuhn-r9700.log",
@@ -121,6 +167,8 @@ BELEGE = {
     "qwen38-flashnext-moorhuhn-halogen-evox2": "evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log",
     "qwen38-flashnext-clairobscure-evox2":  "evidence/logs/qwen38-flashnext-clairobscur-halo.log",
     "deepseek-v4-flash-clairobscure-evox2": "evidence/logs/deepseek-v4-flash-clairobscur-halo.log",
+    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi":
+        "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
 }
 
 # Laeufe aus llama-bench: eine Kennzahl je Einstellung, keine Verteilung. Die
@@ -164,9 +212,18 @@ def aus_tabelle(pfad):
 
 
 def messwerte(pfad):
-    halogen = []
+    halogen, abyss = [], []
     if pfad.lower().endswith(".csv"):
         dec, pre = aus_tabelle(pfad)
+    elif os.path.basename(pfad) == "requests.jsonl":
+        abyss = abyss_anfragen(pfad)
+        dec = [(a["output_tokens"], a["output_tokens"] * 1000.0 / a["decode_ms"])
+               for a in abyss if a["output_tokens"] > 0 and a["decode_ms"] > 0]
+        pre = []
+        for a in abyss:
+            neu = a["prompt_tokens"] - a["reused"]
+            if neu > 0 and a["prompt_ms"] > 0:
+                pre.append((neu, neu * 1000.0 / a["prompt_ms"]))
     else:
         text = io.open(pfad, encoding="utf-8", errors="replace").read()
         halogen = list(HALOGEN.finditer(text))
@@ -186,8 +243,8 @@ def messwerte(pfad):
     pg = sorted(v for _, v in pre)
     if not dg:
         return None
-    # Regel 3: bei Halogen zaehlt pre die NEUEN Tokens je Anfrage.
-    gross = sorted(v for n, v in pre if n >= GROSS) if halogen else None
+    # Regel 3: bei Halogen und Abyss zaehlt pre die NEUEN Tokens je Anfrage.
+    gross = sorted(v for n, v in pre if n >= GROSS) if (halogen or abyss) else None
 
     ergebnis = {
         "decode": {
@@ -208,6 +265,8 @@ def messwerte(pfad):
     }
     if halogen:
         ergebnis["proxy"] = proxy(text)
+    elif abyss:
+        ergebnis["proxy"] = abyss_fenster(abyss)
     return ergebnis
 
 

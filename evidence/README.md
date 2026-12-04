@@ -25,12 +25,13 @@ Both need only Python 3. `parse_logs.py` checks each log against `SHA256SUMS` as
 | Path | Contents |
 |---|---|
 | `logs/*.log` | Seven raw server logs, unedited, one per agent run: six from `llama.cpp`, one from Halogen written through a logging proxy. |
+| `logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/` | The capture of the run on the Abyss server, unedited: `requests.jsonl`, the measurement, plus server and engine log with times, `/v1/status` snapshots and the server's configuration. |
 | `reports/*.md` | Six measurement protocols: the two Strix Halo sweeps (Laguna S 2.1, Qwen3.5-122B-A10B), the R9700 quant evaluation, the R9700 production run, the R9700 decode depth comparison and the Qwen3.8-Flash-Next depth curve. |
 | `csv/*` | Ten files behind those reports: per task rows, `llama-bench` depth sweeps and their logs. |
 | `prompts/*.txt` | The two prompts every game came from, exactly as the models received them. |
 | `chats/*.md` | The chat transcript of the one run that has no server log. |
 | `vision/*.json` | Model answers to the image recognition test. The answer keys are not published. |
-| `SHA256SUMS` | Checksums of the 23 files under `logs/`, `reports/` and `csv/`. |
+| `SHA256SUMS` | Checksums of the 33 files under `logs/`, `reports/` and `csv/`. |
 
 The logs are `llama-server` telemetry: `print_timing` slot lines, load and config output, and
 the header the start script wrote above them. They carry no prompt text and no response text.
@@ -41,6 +42,17 @@ The Halogen log looks different. A proxy between VS Code and the server writes o
 event with the wall clock time in front, the server adds one `serve_api: mtp` line per response
 with tokens, time, rate, prompt size, cached part and prefill time, and the startup messages
 stand at the top. It too carries no prompt text and no response text, only counts.
+
+The Abyss run is a directory, written on the inference server by a capture service while
+the run went on. Its `requests.jsonl` holds one JSON line per answered request, taken from
+the server's `/metrics`: start time, wall time, prompt tokens and the part reused from the
+cache, output tokens, prompt and decode milliseconds, drafts and expert cache hit rate. That
+file is the measurement; both scripts read it and nothing else. It lists every request the
+server answered, including one test request before the run began, so both scripts start
+the run at the request that carried the task (`ABYSS_RUN_START` in `parse_logs.py`,
+`ABYSS_LAUFBEGINN` in `verify_runs.py`). Server and engine log lie next to it with the
+capture's wall clock in front; lines written before the capture started all carry its
+start time. No prompt text and no response text, only counts and status lines.
 
 ## Agent runs: figure to log
 
@@ -53,10 +65,11 @@ stand at the top. It too carries no prompt text and no response text, only count
 | Qwen3.8-Flash-Next W4B · Halogen · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) | 38.28 t/s | 652 | 347.85 t/s<br>1,120.69 t/s from 8,192 new tokens | 1,177,886 | 634.9 min |
 | Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Clair Obscur | [`qwen38-flashnext-clairobscur-halo.log`](logs/qwen38-flashnext-clairobscur-halo.log) | 10.93 t/s | 92 | 109.74 t/s | 238,371 | 368.0 min |
 | DeepSeek-V4-Flash-0731 UD-IQ3_XXS · AI MAX 395 · Clair Obscur | [`deepseek-v4-flash-clairobscur-halo.log`](logs/deepseek-v4-flash-clairobscur-halo.log) | 7.02 t/s | 98 | 15.24 t/s | 158,469 | 500.3 min |
+| DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 30.65 t/s | 478 | 185.99 t/s<br>909.77 t/s from 8,192 new tokens | 546,546 | 369.4 min |
 
-Totals as `parse_logs.py` prints them: **1,521 responses** of 200 tokens or more,
-**2,929,472 tokens** in those responses and **3,013,509** over all responses, **45.7 h of GPU
-time** (37.3 h decode plus 8.4 h prefill).
+Totals as `parse_logs.py` prints them: **1,999 responses** of 200 tokens or more,
+**3,441,074 tokens** in those responses and **3,560,055** over all responses, **51.9 h of GPU
+time** (42.2 h decode plus 9.7 h prefill).
 
 Decode is the median over responses of **200 tokens or more**; shorter ones produce outliers of
 up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over **all**
@@ -78,7 +91,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 
 | Claim in `README.md` | Source |
 |---|---|
-| Decode medians, percentiles, tokens and GPU time of the seven agent runs | the seven logs, read by `scripts/parse_logs.py` |
+| Decode medians, percentiles, tokens and GPU time of the eight agent runs | the seven logs and the Abyss `requests.jsonl`, read by `scripts/parse_logs.py` |
 | Test files and `fix_*` repair scripts per run | count `*.test.*` and `fix_*` files in [`../benchmarks/`](../benchmarks/) |
 | Finding 1: 33.69 against 33.45 t/s, 11 test files against none, 12 `fix_*` scripts | the two R9700 Moorhuhn logs; `benchmarks/qwen38-27b/moorhuhn-q4xl-xhigh/` and `benchmarks/qwen36-27b/moorhuhn-q6/` |
 | Finding 2: DFlash at 20.4, 27.9 and 8.1 t/s in the sweep; 8.56 t/s at acceptance 0.000 to 0.019 in a live agent session; on and off at `n_max 15` | [`laguna-s21-strix-halo-vulkan-benchmark.md`](reports/laguna-s21-strix-halo-vulkan-benchmark.md) §5.3, §5.8.1, §6.2b |

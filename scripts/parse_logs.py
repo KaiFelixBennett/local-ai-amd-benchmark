@@ -13,7 +13,7 @@ the script is right.
     python scripts/parse_logs.py --json   emit machine-readable output
     python scripts/parse_logs.py <file>   analyse one log of your own
 
-Two log formats are read, and the script tells them apart by their lines:
+Three log formats are read, and the script tells them apart by their lines:
 
   llama.cpp  "prompt eval time" and "eval time" lines of llama-server.
   Halogen    one "serve_api: mtp" line per response from halogen-flash-server,
@@ -30,6 +30,18 @@ Two log formats are read, and the script tells them apart by their lines:
              tokens per request and the median from LARGE_PROMPT new tokens up,
              see note 4, and what its logging proxy recorded: the requests VS
              Code sent and the working window, see note 5.
+  Abyss      a directory evidence/logs/<run>/ written by the capture service on
+             the inference server (abyss-capture). Its requests.jsonl holds one
+             JSON line per answered request, taken from the server's /metrics,
+             for example
+               {"ts": "2026-12-03T21:48:34", "time": 1796330914.49,
+                "duration_s": 20.3, "finish": "stop", "prompt_tokens": 252202,
+                "reused": 251173, "output_tokens": 416, "prompt_ms": 5961.3,
+                "decode_ms": 13906.0, "drafts_accepted": 31, ...}
+             Decode is the output tokens over the decode time and prefill the
+             new prompt tokens (prompt minus reused) over the prompt time, both
+             computed here. Server and engine log lie next to it as evidence
+             but are not read, see note 6. Name the requests.jsonl to analyse it.
 """
 from __future__ import print_function
 import io
@@ -74,11 +86,12 @@ EVAL = re.compile(r"(?<!prompt )eval time\s*=\s*([\d.]+) ms /\s*(\d+) (?:tokens|
 #    prompts stays as note 1 defines it, but it describes those small steps rather than
 #    how fast a large prompt is read. Next to it the script prints the median from
 #    LARGE_PROMPT new tokens up, and time and rate as medians in the bands below. The
-#    llama.cpp logs are reported as before.
+#    llama.cpp logs are reported as before. Abyss reports the new tokens and the time
+#    it took for every request as well, so the same figures are printed for it.
 MIN_TOKENS = 200
 DECODE_MIN_TOKENS = MIN_TOKENS
 PREFILL_MIN_TOKENS = 0          # see note 1: prompts are not filtered
-LARGE_PROMPT = 8192             # see note 4, Halogen only
+LARGE_PROMPT = 8192             # see note 4, Halogen and Abyss
 BANDS = (1, 32, 512, 2048, 8192, 32768)   # lower bounds of the prefill bands, note 4
 
 # 5. Halogen only: a logging proxy sits between VS Code and the server. It writes one line
@@ -86,7 +99,21 @@ BANDS = (1, 32, 512, 2048, 8192, 32768)   # lower bounds of the prefill bands, n
 #    "Anfrage" lines are the requests VS Code sent, including those that got no answer.
 #    The working window runs from the first request to the last answer, minus every pause
 #    of more than PAUSE_SECONDS in which no request was open.
+#
+# 6. Abyss only: requests.jsonl comes from the server's own request records, so it holds
+#    every request the server answered, not only those of the run. ABYSS_RUN_START names
+#    per run directory the start of the request that carried the task; earlier lines are
+#    left out and listed as such. For the DeepSeek-V4.1-Flash run that is one request at
+#    15:59:15, a test while the harness was set up (see the run's LAUF.md). "time" is the
+#    START of a request -- time plus duration_s meets the server log's "done" line -- and
+#    duration_s its wall time, so a request counts as open from time to time + duration_s.
+#    The working window is then built as in note 5. The server and engine logs in the same
+#    directory are not read: lines written before the capture started all carry its start
+#    time.
 PAUSE_SECONDS = 60
+ABYSS_RUN_START = {
+    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-03T16:06:47",
+}
 LOG_START = re.compile(r"^===== Start (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) =====", re.M)
 PROXY_LINE = re.compile(r"^(\d\d):(\d\d):(\d\d) (?:\[#(\d+)\] )?(.*)$")
 
@@ -162,14 +189,74 @@ HALOGEN = re.compile(
     r" \| prompt (\d+)(?: \((\d+) cached\))?, prefill ([\d.]+)s", re.M)
 
 
+def abyss_rows(path, txt):
+    """The run's lines of an Abyss requests.jsonl and the lines before its start, note 6."""
+    run = os.path.basename(os.path.dirname(os.path.abspath(path)))
+    rows = sorted((json.loads(line) for line in txt.splitlines() if line.strip()),
+                  key=lambda r: r["time"])
+    start = ABYSS_RUN_START.get(run)
+    if start is None:
+        return run, None, rows, []
+    return run, start, [r for r in rows if r["ts"] >= start], [r for r in rows if r["ts"] < start]
+
+
+def abyss_window(rows):
+    """Requests answered and working window of an Abyss run, notes 5 and 6."""
+    if not rows:
+        return None
+    spans = sorted((float(r["time"]), float(r["time"]) + float(r["duration_s"])) for r in rows)
+    pauses, end = [], None
+    for s, e in spans:
+        if end is not None and s - end > PAUSE_SECONDS:
+            pauses.append((s - end) / 60.0)
+        end = e if end is None else max(end, e)
+    span = (end - spans[0][0]) / 60.0
+    return {"requests": len(spans), "span_minutes": round(span, 1), "pauses": len(pauses),
+            "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
+
+
 def analyse(path):
-    """Return every published figure for one server log, llama.cpp or Halogen."""
+    """Return every published figure for one server log: llama.cpp, Halogen or Abyss."""
     raw = io.open(path, "rb").read()
     txt = raw.decode("utf-8", "replace")
 
     # Both sides are lists of (rate in t/s, tokens, milliseconds).
-    halogen = list(HALOGEN.finditer(txt))
-    if halogen:
+    abyss = os.path.basename(path) == "requests.jsonl"
+    halogen = [] if abyss else list(HALOGEN.finditer(txt))
+    if abyss:
+        fmt = "abyss"
+        run, start, rows, before = abyss_rows(path, txt)
+        decode, prefill, requests = [], [], []
+        for r in rows:
+            out, dec_ms = int(r["output_tokens"]), float(r["decode_ms"])
+            if out > 0 and dec_ms > 0:
+                decode.append((out * 1000.0 / dec_ms, out, dec_ms))
+            new, pr_ms = int(r["prompt_tokens"]) - int(r["reused"]), float(r["prompt_ms"])
+            if new > 0 and pr_ms > 0:
+                prefill.append((new * 1000.0 / pr_ms, new, pr_ms))
+                requests.append((new, pr_ms / 1000.0))
+        hits = sorted(100.0 * float(r["hit_rate"]) for r in rows if r.get("hit_rate") is not None)
+        finish = {}
+        for r in rows:
+            finish[r["finish"]] = finish.get(r["finish"], 0) + 1
+        extra = {
+            "run": run,
+            "start": start,
+            "lines": len(rows) + len(before),
+            "left_out_before_start": [r["ts"] for r in before],
+            "prompt_tokens": sum(int(r["prompt_tokens"]) for r in rows),
+            "new_prompt_tokens": sum(int(r["prompt_tokens"]) - int(r["reused"]) for r in rows),
+            "reused_tokens": sum(int(r["reused"]) for r in rows),
+            "largest_prompt_total": max(int(r["prompt_tokens"]) for r in rows) if rows else None,
+            "new_tokens_median": statistics.median([int(r["prompt_tokens"]) - int(r["reused"]) for r in rows]) if rows else None,
+            "drafts_accepted": sum(int(r.get("drafts_accepted") or 0) for r in rows),
+            "drafts": sum(int(r.get("drafts_offered") or 0) for r in rows),
+            "expert_cache_hit_median": r2(statistics.median(hits)) if hits else None,
+            "finish": finish,
+            "window": abyss_window(rows),
+        }
+        prefill_ms = sum(float(r["prompt_ms"]) for r in rows)
+    elif halogen:
         fmt = "halogen"
         decode = [(float(m.group(3)), int(m.group(1)), float(m.group(2)) * 1000.0) for m in halogen]
         prefill = []
@@ -221,7 +308,8 @@ def analyse(path):
                           "median_rate": r2(statistics.median([n / s for n, s in b])) if b else None})
 
     result = {
-        "log": os.path.basename(path),
+        # An Abyss run is a directory; its requests.jsonl is named by run, see expected_sums().
+        "log": (extra["run"] + "/requests.jsonl") if abyss else os.path.basename(path),
         "format": fmt,
         "sha256": hashlib.sha256(raw).hexdigest(),
         "bytes": len(raw),
@@ -249,12 +337,13 @@ def analyse(path):
         result["prefill"]["large_prompts"] = large
         result["prefill"]["bands"] = bands
     if extra is not None:
-        result["halogen"] = extra
+        result[fmt] = extra
     return result
 
 
 def expected_sums():
-    """The checksums recorded in evidence/SHA256SUMS, keyed by basename."""
+    """The checksums recorded in evidence/SHA256SUMS, keyed by basename and, for files
+    in a run directory under logs/ (Abyss), also by the path below logs/."""
     out = {}
     if not os.path.exists(SUMS):
         return out
@@ -264,7 +353,10 @@ def expected_sums():
             continue
         parts = line.split(None, 1)
         if len(parts) == 2:
-            out[os.path.basename(parts[1].strip().lstrip("*"))] = parts[0]
+            name = parts[1].strip().lstrip("*")
+            out[os.path.basename(name)] = parts[0]
+            if name.startswith("logs/"):
+                out[name[len("logs/"):]] = parts[0]
     return out
 
 
@@ -276,7 +368,8 @@ def main(argv):
         paths = argv
         sums = {}
     else:
-        paths = sorted(glob.glob(os.path.join(LOG_DIR, "*.log")))
+        paths = sorted(glob.glob(os.path.join(LOG_DIR, "*.log"))
+                       + glob.glob(os.path.join(LOG_DIR, "*", "requests.jsonl")))
         sums = expected_sums()
         if not paths:
             print("No logs in %s" % LOG_DIR)
@@ -316,8 +409,11 @@ def main(argv):
             print("    prefill by new tokens per request, medians   [note 4]")
             for b in p["bands"]:
                 span = ("%d to %d" % (b["from"], b["to"])) if b["to"] is not None else ("%d and more" % b["from"])
-                print("             %-16s n=%-4d %6.2f s  %8.2f t/s"
-                      % (span, b["n"], b["median_seconds"], b["median_rate"]))
+                if b["n"]:
+                    print("             %-16s n=%-4d %6.2f s  %8.2f t/s"
+                          % (span, b["n"], b["median_seconds"], b["median_rate"]))
+                else:
+                    print("             %-16s n=0" % span)
         print("    tokens   %d in the filter, %d over all %d responses"
               % (r["tokens_filtered"], r["tokens_all"], r["responses_all"]))
         print("    GPU time %.1f min decoding + %.1f min prefill = %.1f min"
@@ -334,6 +430,26 @@ def main(argv):
                       % (x["requests"], r["responses_all"]))
                 print("    window   %.1f min from the first request to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min"
                       % (x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
+        if "abyss" in r:
+            a = r["abyss"]
+            if a["start"]:
+                print("    run      starts %s; %d of %d lines before it left out: %s   [note 6]"
+                      % (a["start"], len(a["left_out_before_start"]), a["lines"],
+                         ", ".join(a["left_out_before_start"]) or "none"))
+            else:
+                print("    run      no start recorded in ABYSS_RUN_START: all %d lines counted   [note 6]" % a["lines"])
+            print("    prompts  %d tokens in total, %d of them new, %d reused; %s new per request in the median; largest prompt %s tokens in total"
+                  % (a["prompt_tokens"], a["new_prompt_tokens"], a["reused_tokens"], a["new_tokens_median"],
+                     a["largest_prompt_total"]))
+            print("    drafts   %d of %d accepted (%s)   expert cache hit rate median %s %%   finish %s"
+                  % (a["drafts_accepted"], a["drafts"],
+                     ("%.1f %%" % (100.0 * a["drafts_accepted"] / a["drafts"])) if a["drafts"] else "none",
+                     a["expert_cache_hit_median"],
+                     ", ".join("%s %d" % kv for kv in sorted(a["finish"].items()))))
+            x = a["window"]
+            if x:
+                print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 6]"
+                      % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
 
     if len(results) > 1:
         gpu = sum(r["decode_minutes"] + r["prefill_minutes"] for r in results)
