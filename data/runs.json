@@ -568,7 +568,7 @@
    "presentation": 8,
    "code_quality": 6,
    "scope": 9,
-   "status": "proposal"
+   "status": "confirmed"
   },
   "spec": "dspark-Drafts, Schwelle 0,6",
   "build": "Abyss 1.3.268 (Engine Strata, HIP)",
