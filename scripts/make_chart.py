@@ -3,7 +3,7 @@
 
     python scripts/make_chart.py
 
-Speed on x, quality on y, colour by machine, with the Pareto front over the agent
+Speed on x (logarithmic), quality on y, colour by machine, with the Pareto front over the agent
 runs. Quality is the rubric used on benchmark.securesight.ai: four criteria of
 10 points each (game feel, presentation, code quality, scope), 40 in total. Each
 run's rubric carries a status, "confirmed" or "proposal". Two files are written,
@@ -17,6 +17,7 @@ axes -- and leaves the trade-off visible.
 """
 from __future__ import print_function
 import io
+import math
 import os
 import json
 
@@ -26,7 +27,10 @@ OUT = os.path.join(ROOT, "media", "chart")
 W, H = 900, 562
 X0, X1 = 64, 752            # plot area
 Y0, Y1 = 44, 474
-XMAX = 85.0                 # t/s; the Strata run on the RTX 5080 reaches 79.54
+# Logarithmic: the field runs from 7 to 200 t/s, and on a linear axis that reaches 200 the
+# nine runs between 20 and 40 t/s fall on top of each other.
+XMIN, XMAX = 5.0, 260.0     # t/s
+XTICKS = (5, 10, 20, 30, 50, 100, 200)
 QMIN, QMAX = 0.0, 40.0      # rubric, four criteria of 10 points each
 QSTEP = 5
 
@@ -43,27 +47,28 @@ THEMES = {
 
 # Where each point's label sits, so nothing collides. dx/dy in px, anchor for text.
 LABELS = {
-    # Below and right of its point, under the Sonnet 5 reference line; left of it sits Qwen3.8-27B Q6.
+    # Below and right of its point, under the Sonnet 5 reference line.
     "qwen38-27b-q4xl-moorhuhn-r9700":       ( 10,  26, "start",  "Qwen3.8-27B Q4_XL"),
     # Right of its point: DeepSeek-V4-Flash-0731 sits at the same quality to the left.
     "qwen36-27b-q6-moorhuhn-r9700":         ( 12,   5, "start",  "Qwen3.6-27B Q6 · disqualified"),
     "qwen38-27b-q6-clairobscure-r9700":     (-12,   5, "end",    "Qwen3.8-27B Q6"),
+    # Left of its point; the two labels above it belong to 1017 and Halogen.
+    "qwen38-flashnext-moorhuhn-evox2":      (-12,   5, "end",    "Qwen3.8-Flash-Next"),
+    "qwen38-flashnext-moorhuhn-halogen-evox2": (12, -20, "start", "Qwen3.8-Flash-Next · Halogen"),
     # High enough that the second line clears the point.
-    "qwen38-flashnext-moorhuhn-evox2":      (  0, -30, "middle", "Qwen3.8-Flash-Next"),
-    "qwen38-flashnext-moorhuhn-halogen-evox2": (0, -30, "middle", "Qwen3.8-Flash-Next · Halogen"),
     "qwen38-flashnext-clairobscure-evox2":  (  0, -30, "middle", "Qwen3.8-Flash-Next"),
     "deepseek-v4-flash-clairobscure-evox2": ( 12,   5, "start",  "DeepSeek-V4-Flash-0731"),
     "qwen35-122b-a10b-evox2":               (-12,   5, "end",    "Qwen3.5-122B-A10B"),
-    "laguna-s21-evox2":                     ( 13,   5, "start",  "Laguna S 2.1"),
-    # Left of their points: the right edge holds the cloud labels. The RTX 5080 label sits
-    # above the Sonnet 5 line, where the Pareto front runs below the text.
-    "qwen38-flashnext-moorhuhn-strata-rtx5080": (8, -30, "end",  "Qwen3.8-Flash-Next · Strata · RTX 5080"),
-    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (-13, 5, "end", "Qwen3.8-Flash-Next · Strata · R9700"),
-    # Left of its point and a little lower: above it run the Pareto front and the Halogen label.
-    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (-13, 9, "end", "DeepSeek-V4.1-Flash-1017"),
-    # Its point sits between Qwen3.8-27B Q4_XL and 1017 with no room beside it: the label goes
-    # into the free area below and a thin line joins the two, see LEADERS.
-    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (4, 74, "start", "DeepSeek-V4.1-Flash-1214"),
+    "laguna-s21-evox2":                     (-13,   5, "end",    "Laguna S 2.1"),
+    # The RTX 5080 label sits above the Sonnet 5 line, the R9700 label below its point.
+    "qwen38-flashnext-moorhuhn-strata-rtx5080": (4, -32, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
+    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (0, 25, "middle", "Qwen3.8-Flash-Next · Strata · R9700"),
+    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (0, 25, "middle", "Qwen4-35B-A3B · Paiton"),
+    # High above its point, over the Halogen label.
+    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (4, -45, "middle", "DeepSeek-V4.1-Flash-1017"),
+    # Its point touches Qwen3.8-27B Q4_XL and has no room beside it: the label goes into the
+    # free area below and a thin line joins the two, see LEADERS.
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (-4, 118, "start", "DeepSeek-V4.1-Flash-1214"),
 }
 LEADERS = {"deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi"}
 
@@ -75,7 +80,7 @@ TASK_SHORT = {"Moorhuhn": "Moorhuhn", "Clair Obscure": "Clair Obscur"}
 
 
 def px(v):
-    return X0 + (float(v) / XMAX) * (X1 - X0)
+    return X0 + math.log(float(v) / XMIN) / math.log(XMAX / XMIN) * (X1 - X0)
 
 
 def py(q):
@@ -138,7 +143,7 @@ def draw(theme_name, agent, synth, cloud):
           % (X0, y, X1, y, c["grid"]))
         a('<text x="%.1f" y="%.1f" fill="%s" font-size="12" text-anchor="end">%d</text>'
           % (X0 - 10, y + 4, c["mute"], q))
-    for v in range(0, int(XMAX) + 1, 10):
+    for v in XTICKS:
         x = px(v)
         a('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>'
           % (x, Y0, x, Y1, c["grid"]))
@@ -151,7 +156,7 @@ def draw(theme_name, agent, synth, cloud):
 
     # axis titles
     a('<text x="%.1f" y="%.1f" fill="%s" font-size="13" text-anchor="middle">'
-      'Decode · t/s</text>' % ((X0 + X1) / 2, Y1 + 44, c["ink"]))
+      'Decode · t/s, logarithmic</text>' % ((X0 + X1) / 2, Y1 + 44, c["ink"]))
     a('<text x="%.1f" y="%.1f" fill="%s" font-size="11.5" text-anchor="middle">'
       'filled: agent run, median over responses of 200 tokens or more   ·   '
       'hollow: synthetic llama-bench sweep, a different measurement</text>'

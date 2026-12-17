@@ -600,6 +600,73 @@
   "datum": "2026-12-16"
  },
  {
+  "slug": "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi",
+  "model": "Qwen4-35B-A3B",
+  "quant": "W4A8 (4 Bit)",
+  "engine": "Paiton",
+  "hw": "r9700-cachyos",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 200.34,
+   "p10": 165.68,
+   "p90": 298.7,
+   "peak": 392.49,
+   "n": 218
+  },
+  "prefill": {
+   "median": 9771.58,
+   "max": 10165.46,
+   "n": 5,
+   "min_new_tokens": 8000
+  },
+  "tokens": 290788,
+  "fixes": null,
+  "code": {
+   "dateien": 58,
+   "zeilen_quelle": 12080,
+   "dateien_test": 10,
+   "zeilen_test": 1183
+  },
+  "quality": 28,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 7,
+   "presentation": 6,
+   "code_quality": 7,
+   "scope": 8,
+   "status": "proposal"
+  },
+  "spec": "Paiton-Q4-35B-Draft, 7 Tokens Vorgriff",
+  "build": "Paiton r2.3 (vLLM 0.29.0, ROCm 10)",
+  "ctx": 262144,
+  "kv": "fp8",
+  "ub": null,
+  "media": null,
+  "source": "Mitschrift von llm-meter, einem Messpunkt auf dem Inferenzrechner direkt vor vLLM: requests.jsonl mit einer Zeile je Anfrage, 218 von 294 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py. Acht vom Server abgelehnte Anfragen und eine Testanfrage des Betreibers stehen in der Datei, zählen aber nicht.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen auf dem Rechner der beiden DeepSeek-V4.1-Läufe, diesmal mit Qwen4-35B-A3B in 4 Bit und Paiton (vLLM). Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. Eine Sitzung am 17.12.2026, fertig gemeldet nach 25,5 Minuten Arbeit. Vier weitere Eingaben: zweimal „weiter“, weil eine zu hoch eingestellte Ausgabegrenze das Zusammenfassen des Kontexts scheitern ließ, einmal „npm run dev“, und nach der Fertigmeldung die Bitte, den Auftrag noch einmal zu prüfen. In dieser Nachprüfung schloss das Modell in weiteren 3,9 Minuten sieben selbst gefundene Lücken. Am Ende 117 von 117 Tests grün, Lint, Typprüfung und Build sauber.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl",
+   "sha256": "6d6f4cab745f6eb051e8e33d9083df828e11cc5a9bb82e2fe62bdff7f0dbb150",
+   "bytes": 99724,
+   "antworten_gesamt": 294,
+   "gewertet": 218,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: Tokens nach dem ersten (output minus 1) geteilt durch decodeS; Prefill je Anfrage: neue Prompt-Tokens (prompt minus reused) geteilt durch ttftS, die Zeit bis zum ersten Token; gewertet ab 8000 neuen Tokens je Anfrage. Gemessen am Messpunkt vor dem Server, nicht in der Engine. Abgelehnte Anfragen (Status ungleich 200) und die Testanfrage um 13:35:36 zählen nicht."
+  },
+  "tokens_all": 301083,
+  "responses_all": 294,
+  "requests": 294,
+  "gpu_minutes": {
+   "decode": 21.4,
+   "prefill": 3.2
+  },
+  "largest_prompt_tokens": 54640,
+  "wall_minutes": 29,
+  "datum": "2026-12-17"
+ },
+ {
   "slug": "qwen38-flashnext-clairobscure-evox2",
   "model": "Qwen3.8-Flash-Next",
   "quant": "UD-Q4_K_XL",

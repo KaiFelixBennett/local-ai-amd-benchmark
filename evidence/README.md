@@ -27,12 +27,13 @@ Both need only Python 3. `parse_logs.py` checks each log against `SHA256SUMS` as
 | `logs/*.log` | Nine raw server logs, unedited, one per agent run: six from `llama.cpp`, one from Halogen written through a logging proxy, two from Strata written along by `scripts/strata_mitschrift.py`. |
 | `logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/` | The second run on the Abyss server: `requests.jsonl`, the measurement, the gateway's request log, the watchdog's log, server and engine log, `/v1/status` snapshots and the configuration. |
 | `logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/` | The capture of the run on the Abyss server, unedited: `requests.jsonl`, the measurement, plus server and engine log with times, `/v1/status` snapshots and the server's configuration. |
+| `logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/` | The run on vLLM with Paiton: `requests.jsonl`, the measurement, written by a gateway in front of the server, the engine log with times, the times of the watchdog, and in `config/` the start script, the gateway's source and the checksums of the weights. |
 | `reports/*.md` | Six measurement protocols: the two Strix Halo sweeps (Laguna S 2.1, Qwen3.5-122B-A10B), the R9700 quant evaluation, the R9700 production run, the R9700 decode depth comparison and the Qwen3.8-Flash-Next depth curve. |
 | `csv/*` | Ten files behind those reports: per task rows, `llama-bench` depth sweeps and their logs. |
 | `prompts/*.txt` | The two prompts every game came from, exactly as the models received them. |
 | `chats/*.md` | The chat transcript of the one run that has no server log. |
 | `vision/*.json` | Model answers to the image recognition test. The answer keys are not published. |
-| `SHA256SUMS` | Checksums of the 44 files under `logs/`, `reports/` and `csv/`. |
+| `SHA256SUMS` | Checksums of the 51 files under `logs/`, `reports/` and `csv/`. |
 
 The logs are `llama-server` telemetry: `print_timing` slot lines, load and config output, and
 the header the start script wrote above them. They carry no prompt text and no response text.
@@ -85,6 +86,21 @@ and restarted the server. It was repaired at 16:22:17. `parse_logs.py` lists the
 the restart and what they cost, 35.7 minutes; the operator takes 35 minutes off the working window
 for them (`OPERATOR_DEDUCTION`, in `verify_runs.py` `ABZUG`).
 
+The Paiton run, Qwen4-35B-A3B on 17 December, is a directory as well, with another kind of
+measurement. vLLM prints averages every ten seconds and no times per request, so a small gateway on
+the same machine took them: `config/llm-meter.mjs` passes every request through unchanged and writes
+one line to `requests.jsonl` with its start in UTC, the token counts the server reported, the time to
+the first token and the time from there to the end. The time to the first token holds reading the
+prompt and one generation step, so the prefill rate is a lower bound, and decode counts the tokens
+after the first. Eight lines have status 400: the server refused them because pi asked for more
+output than the context had room for, and they carry no tokens. Two lines at 13:35 local time are a
+replay of one of those requests by the operator, to test the corrected limit; the one that was
+answered is left out by name (`METER_LEFT_OUT` in `parse_logs.py`, `METER_FREMD` in
+`verify_runs.py`). The watchdog asked 16 times during this run too, but with a limit of one token,
+which the gateway does not record, and the prompt cache survived each time. `engine.log` shows these
+requests and that never more than one was running. The start script is unchanged except for the home
+directory, which reads `$HOME`.
+
 ## Agent runs: figure to log
 
 | Run | Log | Decode median | n | Prefill median (requests) | Tokens, all responses | GPU time |
@@ -100,17 +116,18 @@ for them (`OPERATOR_DEDUCTION`, in `verify_runs.py` `ABZUG`).
 | DeepSeek-V4-Flash-0731 UD-IQ3_XXS · AI MAX 395 · Clair Obscur | [`deepseek-v4-flash-clairobscur-halo.log`](logs/deepseek-v4-flash-clairobscur-halo.log) | 7.02 t/s | 98 | 37.94 t/s (5) | 158,469 | 500.3 min |
 | DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 30.65 t/s | 478 | 909.77 t/s (15) | 546,546 | 369.4 min |
 | DeepSeek-V4.1-Flash-1214 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 31.14 t/s | 368 | 1,056.42 t/s (60) | 682,305 | 465.3 min |
+| Qwen4-35B-A3B W4A8 · Paiton · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) | 200.34 t/s | 218 | 9,771.58 t/s (5) | 301,083 | 24.6 min |
 
-Totals as `parse_logs.py` prints them: **3,197 responses** of 200 tokens or more,
-**5,107,441 tokens** in those responses and **5,281,498** over all responses, **64.1 h of GPU
-time** (51.8 h decode plus 12.2 h prefill, each rounded on its own).
+Totals as `parse_logs.py` prints them: **3,415 responses** of 200 tokens or more,
+**5,398,229 tokens** in those responses and **5,582,581** over all responses, **64.5 h of GPU
+time** (52.2 h decode plus 12.3 h prefill, each rounded on its own).
 
 Decode is the median over responses of **200 tokens or more**; shorter ones produce outliers of
 up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over
 requests with **8,000 new tokens or more**; the number of those requests stands in brackets. Percentiles are **nearest rank**, without interpolation. GPU time
-is decode plus prefill as timed by the server. Halogen logs no prefill rate; for its run the
+is decode plus prefill as timed by the server, for the Paiton run as timed by the gateway. Halogen logs no prefill rate; for its run the
 prefill rate is the new prompt tokens (prompt minus cached) divided by the prefill time it
-reports. For Halogen, Strata and Abyss `parse_logs.py` also prints the prefill in six bands of
+reports. For every format but llama.cpp `parse_logs.py` also prints the prefill in six bands of
 new tokens per request, small requests included. On Halogen a request brings 654 new tokens in
 the median, and requests with 32 to 511 new tokens took 1.46 s in the median; a median over all
 requests would describe those small steps. That is why the floor exists. Until 17 December 2026
@@ -125,7 +142,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 
 | Claim in `README.md` | Source |
 |---|---|
-| Decode medians, percentiles, tokens and GPU time of the eleven agent runs | the nine logs and the two Abyss `requests.jsonl`, read by `scripts/parse_logs.py` |
+| Decode medians, percentiles, tokens and GPU time of the twelve agent runs | the nine logs, the two Abyss `requests.jsonl` and the one of the Paiton run, read by `scripts/parse_logs.py` |
 | Test files and `fix_*` repair scripts per run | count `*.test.*` and `fix_*` files in [`../benchmarks/`](../benchmarks/) |
 | Finding 1: 33.69 against 33.45 t/s, 11 test files against none, 12 `fix_*` scripts | the two R9700 Moorhuhn logs; `benchmarks/qwen38-27b/moorhuhn-q4xl-xhigh/` and `benchmarks/qwen36-27b/moorhuhn-q6/` |
 | Finding 2: DFlash at 20.4, 27.9 and 8.1 t/s in the sweep; 8.56 t/s at acceptance 0.000 to 0.019 in a live agent session; on and off at `n_max 15` | [`laguna-s21-strix-halo-vulkan-benchmark.md`](reports/laguna-s21-strix-halo-vulkan-benchmark.md) §5.3, §5.8.1, §6.2b |
