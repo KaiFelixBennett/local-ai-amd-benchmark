@@ -28,6 +28,15 @@ d39f183b36102e655133bc047d52a16af7688664f15047747e9e0a80426824e3 *csv/20260831-1
 c11e017b24abe9a2a67c5b202b0eb72ba915ec79adf7588e97af5cabfb12361d *csv/qwen38-flashnext-m4-depth-135018.csv
 2e90f054c0d2d5ff2bbbb230a017363f9ce15691095a8d84dc37f7ec8cd8ee21 *csv/qwen38-flashnext-m4-depth-141149.csv
 e94724f0fe025622e741079ac01c76b164d6d49fe37a18a341e48b7656ba83a9 *csv/qwen38-flashnext-mtp-prefill-curve.csv
+18eb588734d7eaf18c2130494e47a94a461f73c877b50e7fd83d4043c6869502 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/config/abyss-dsv41-1214-ldlq-132g.json
+101470ce138f7ef3f46bc1655c3f7ba0ac8ae9b07028b578fccc60e738ed1c03 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/config/run-abyss-dsv41-1214-ldlq-132g.sh
+1ef8c29a69fe3459cce0294e0b4ba15e9e45322b4f5b7d1a823bd4b7ab04ce64 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/config/system.txt
+79b651d24a526cfef2b35272fa01b82dea0fc3f9c92ec85792400fc1121663b6 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/engine.log
+4dcea896801edb05ced5289aac312931a5a3b2f87a27df2ea13b75cc918edd64 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/gateway-requests.jsonl
+d820e3789d46f24d88f4063de33130d0c15c23cde4fe3674a60a5ad3f32034a4 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl
+07c5cd728ea7566cdcc02adf98f7afa52313c46014e1bfbeb7a89665fa3ffbe2 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/server.log
+48ad5a752584c57b6892f9fc4edd448497463525662a10f6cde054e3fa29e7a3 *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/status.jsonl
+7f0fef0991adb2ef83889c33a2104a3939def4746e8d5cd325c1e8a416a6c9af *logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/watchdog.log
 1a6abb6962e3a5e733393ce4f65eab6c30f455568300eb67a6bac8122e514e80 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/capture.log
 b21a9fbbbb21a85ee75a71a63fe406ed6956040174d4873bbc7d8b5e2448443d *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/abyss-dsv41-132g.json
 d0e94cb571b96fb8828b9b36d7ec260890f1feea5431926bbd6c41664cab7bf4 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/run-abyss-dsv41-132g.sh

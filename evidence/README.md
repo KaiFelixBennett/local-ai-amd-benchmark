@@ -25,13 +25,14 @@ Both need only Python 3. `parse_logs.py` checks each log against `SHA256SUMS` as
 | Path | Contents |
 |---|---|
 | `logs/*.log` | Nine raw server logs, unedited, one per agent run: six from `llama.cpp`, one from Halogen written through a logging proxy, two from Strata written along by `scripts/strata_mitschrift.py`. |
+| `logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/` | The second run on the Abyss server: `requests.jsonl`, the measurement, the gateway's request log, the watchdog's log, server and engine log, `/v1/status` snapshots and the configuration. |
 | `logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/` | The capture of the run on the Abyss server, unedited: `requests.jsonl`, the measurement, plus server and engine log with times, `/v1/status` snapshots and the server's configuration. |
 | `reports/*.md` | Six measurement protocols: the two Strix Halo sweeps (Laguna S 2.1, Qwen3.5-122B-A10B), the R9700 quant evaluation, the R9700 production run, the R9700 decode depth comparison and the Qwen3.8-Flash-Next depth curve. |
 | `csv/*` | Ten files behind those reports: per task rows, `llama-bench` depth sweeps and their logs. |
 | `prompts/*.txt` | The two prompts every game came from, exactly as the models received them. |
 | `chats/*.md` | The chat transcript of the one run that has no server log. |
 | `vision/*.json` | Model answers to the image recognition test. The answer keys are not published. |
-| `SHA256SUMS` | Checksums of the 35 files under `logs/`, `reports/` and `csv/`. |
+| `SHA256SUMS` | Checksums of the 44 files under `logs/`, `reports/` and `csv/`. |
 
 The logs are `llama-server` telemetry: `print_timing` slot lines, load and config output, and
 the header the start script wrote above them. They carry no prompt text and no response text.
@@ -68,35 +69,51 @@ the run at the request that carried the task (`ABYSS_RUN_START` in `parse_logs.p
 capture's wall clock in front; lines written before the capture started all carry its
 start time. No prompt text and no response text, only counts and status lines.
 
+The second Abyss run, DeepSeek-V4.1-Flash-1214 on 16 December, has the same layout with three
+differences. The capture service had been running since 3 December, so the files are the lines of
+the run's own hours, copied unchanged. Server and engine log carry no times, because the service
+still followed the files of the older model, and they also cover starts before the run. And two
+files are new: `gateway-requests.jsonl`, written by a small gateway in front of the server, names
+for every request the model that answered and the model the client asked for. The client showed
+`qwen3.8-flash-next-iq3_s` all the way, the answers came from `deepseek-v4.1-flash-1214`.
+`watchdog.log` is the log of a service that checked the server every two minutes by sending it a
+request of its own. Those 132 probes are in `requests.jsonl` and left out of every figure. Each
+one also replaced the single conversation the server keeps in its prompt cache, so the agent's next
+request had to read everything again, and at 16:10:36 the watchdog took a long answer for a hang
+and restarted the server. It was repaired at 16:22:17. `parse_logs.py` lists the 24 rereads before
+the restart and what they cost, 35.7 minutes; the operator takes 35 minutes off the working window
+for them (`OPERATOR_DEDUCTION`, in `verify_runs.py` `ABZUG`).
+
 ## Agent runs: figure to log
 
-| Run | Log | Decode median | n | Prefill median | Tokens, all responses | GPU time |
+| Run | Log | Decode median | n | Prefill median (requests) | Tokens, all responses | GPU time |
 |---|---|--:|--:|--:|--:|--:|
-| Qwen3.8-27B UD-Q4_K_XL · R9700 · Moorhuhn | [`qwen38-27b-q4xl-moorhuhn-r9700.log`](logs/qwen38-27b-q4xl-moorhuhn-r9700.log) | 33.69 t/s | 82 | 234.86 t/s | 336,107 (first 3.2 h of about 9 h only) | 188.9 min |
-| Qwen3.6-27B UD-Q6_K_XL · R9700 · Moorhuhn | [`qwen36-27b-q6-moorhuhn-r9700.log`](logs/qwen36-27b-q6-moorhuhn-r9700.log) | 33.45 t/s | 221 | 152.71 t/s | 196,543 | 139.1 min |
-| Qwen3.8-27B UD-Q6_K_M · R9700 · Clair Obscur | [`qwen38-27b-q6-clairobscur-r9700.log`](logs/qwen38-27b-q6-clairobscur-r9700.log) | 26.30 t/s | 30 | 159.40 t/s | 119,627 | 114.5 min |
-| Qwen3.8-Flash-Next IQ3_S · Strata · R9700 · Moorhuhn | [`qwen38-flashnext-moorhuhn-strata-r9700-pi.log`](logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log) | 73.35 t/s | 506 | 210.60 t/s<br>786.64 t/s from 8,192 new tokens | 628,079 (without the first 14 responses) | 173.5 min |
-| Qwen3.8-Flash-Next IQ3_S · Strata · RTX 5080 · Moorhuhn | [`qwen38-flashnext-moorhuhn-strata-rtx5080.log`](logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) | 79.54 t/s | 324 | 154.64 t/s<br>2,594.95 t/s from 8,192 new tokens | 411,059 | 91.0 min |
-| Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-evox2.log`](logs/qwen38-flashnext-moorhuhn-evox2.log) | 21.76 t/s | 346 | 77.63 t/s | 786,506 | 798.8 min |
-| Qwen3.8-Flash-Next W4B · Halogen · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) | 38.28 t/s | 652 | 347.85 t/s<br>1,120.69 t/s from 8,192 new tokens | 1,177,886 | 634.9 min |
-| Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Clair Obscur | [`qwen38-flashnext-clairobscur-halo.log`](logs/qwen38-flashnext-clairobscur-halo.log) | 10.93 t/s | 92 | 109.74 t/s | 238,371 | 368.0 min |
-| DeepSeek-V4-Flash-0731 UD-IQ3_XXS · AI MAX 395 · Clair Obscur | [`deepseek-v4-flash-clairobscur-halo.log`](logs/deepseek-v4-flash-clairobscur-halo.log) | 7.02 t/s | 98 | 15.24 t/s | 158,469 | 500.3 min |
-| DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 30.65 t/s | 478 | 185.99 t/s<br>909.77 t/s from 8,192 new tokens | 546,546 | 369.4 min |
+| Qwen3.8-27B UD-Q4_K_XL · R9700 · Moorhuhn | [`qwen38-27b-q4xl-moorhuhn-r9700.log`](logs/qwen38-27b-q4xl-moorhuhn-r9700.log) | 33.69 t/s | 82 | 309.32 t/s (12) | 336,107 (first 3.2 h of about 9 h only) | 188.9 min |
+| Qwen3.6-27B UD-Q6_K_XL · R9700 · Moorhuhn | [`qwen36-27b-q6-moorhuhn-r9700.log`](logs/qwen36-27b-q6-moorhuhn-r9700.log) | 33.45 t/s | 221 | 406.15 t/s (9) | 196,543 | 139.1 min |
+| Qwen3.8-27B UD-Q6_K_M · R9700 · Clair Obscur | [`qwen38-27b-q6-clairobscur-r9700.log`](logs/qwen38-27b-q6-clairobscur-r9700.log) | 26.30 t/s | 30 | 187.30 t/s (4) | 119,627 | 114.5 min |
+| Qwen3.8-Flash-Next IQ3_S · Strata · R9700 · Moorhuhn | [`qwen38-flashnext-moorhuhn-strata-r9700-pi.log`](logs/qwen38-flashnext-moorhuhn-strata-r9700-pi.log) | 73.35 t/s | 506 | 786.64 t/s (17) | 628,079 (without the first 14 responses) | 173.5 min |
+| Qwen3.8-Flash-Next IQ3_S · Strata · RTX 5080 · Moorhuhn | [`qwen38-flashnext-moorhuhn-strata-rtx5080.log`](logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) | 79.54 t/s | 324 | 2,592.85 t/s (13) | 411,059 | 91.0 min |
+| Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-evox2.log`](logs/qwen38-flashnext-moorhuhn-evox2.log) | 21.76 t/s | 346 | 181.97 t/s (20) | 786,506 | 798.8 min |
+| Qwen3.8-Flash-Next W4B · Halogen · AI MAX 395 · Moorhuhn | [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) | 38.28 t/s | 652 | 1,120.69 t/s (39) | 1,177,886 | 634.9 min |
+| Qwen3.8-Flash-Next UD-Q4_K_XL · AI MAX 395 · Clair Obscur | [`qwen38-flashnext-clairobscur-halo.log`](logs/qwen38-flashnext-clairobscur-halo.log) | 10.93 t/s | 92 | 191.82 t/s (4) | 238,371 | 368.0 min |
+| DeepSeek-V4-Flash-0731 UD-IQ3_XXS · AI MAX 395 · Clair Obscur | [`deepseek-v4-flash-clairobscur-halo.log`](logs/deepseek-v4-flash-clairobscur-halo.log) | 7.02 t/s | 98 | 37.94 t/s (5) | 158,469 | 500.3 min |
+| DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 30.65 t/s | 478 | 909.77 t/s (15) | 546,546 | 369.4 min |
+| DeepSeek-V4.1-Flash-1214 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 31.14 t/s | 368 | 1,056.42 t/s (60) | 682,305 | 465.3 min |
 
-Totals as `parse_logs.py` prints them: **2,829 responses** of 200 tokens or more,
-**4,434,585 tokens** in those responses and **4,599,193** over all responses, **56.3 h of GPU
-time** (45.8 h decode plus 10.5 h prefill).
+Totals as `parse_logs.py` prints them: **3,197 responses** of 200 tokens or more,
+**5,107,441 tokens** in those responses and **5,281,498** over all responses, **64.1 h of GPU
+time** (51.8 h decode plus 12.2 h prefill, each rounded on its own).
 
 Decode is the median over responses of **200 tokens or more**; shorter ones produce outliers of
-up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over **all**
-prompts, without that floor. Percentiles are **nearest rank**, without interpolation. GPU time
+up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over
+requests with **8,000 new tokens or more**; the number of those requests stands in brackets. Percentiles are **nearest rank**, without interpolation. GPU time
 is decode plus prefill as timed by the server. Halogen logs no prefill rate; for its run the
 prefill rate is the new prompt tokens (prompt minus cached) divided by the prefill time it
-reports. Its requests bring 654 new tokens in the median, and requests with 32 to 511 new
-tokens took 1.46 s in the median, so its median over all 891 prompts, 347.85 t/s, describes
-those small steps. `parse_logs.py` therefore also prints its prefill in six bands of new tokens
-per request and the median from 8,192 new tokens up, **1,120.69 t/s** over 39 requests, 35 of
-them above 1,000 t/s; `verify_runs.py` checks that median in `data/runs.json`.
+reports. For Halogen, Strata and Abyss `parse_logs.py` also prints the prefill in six bands of
+new tokens per request, small requests included. On Halogen a request brings 654 new tokens in
+the median, and requests with 32 to 511 new tokens took 1.46 s in the median; a median over all
+requests would describe those small steps. That is why the floor exists. Until 17 December 2026
+the figures here were medians over all requests.
 `parse_logs.py` and `verify_runs.py` are written independently and must agree.
 
 Log names end in `-halo` or `-evox2` for the AMD AI MAX 395 (AMD Halo); `data/runs.json` keys
@@ -107,7 +124,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 
 | Claim in `README.md` | Source |
 |---|---|
-| Decode medians, percentiles, tokens and GPU time of the ten agent runs | the nine logs and the Abyss `requests.jsonl`, read by `scripts/parse_logs.py` |
+| Decode medians, percentiles, tokens and GPU time of the eleven agent runs | the nine logs and the two Abyss `requests.jsonl`, read by `scripts/parse_logs.py` |
 | Test files and `fix_*` repair scripts per run | count `*.test.*` and `fix_*` files in [`../benchmarks/`](../benchmarks/) |
 | Finding 1: 33.69 against 33.45 t/s, 11 test files against none, 12 `fix_*` scripts | the two R9700 Moorhuhn logs; `benchmarks/qwen38-27b/moorhuhn-q4xl-xhigh/` and `benchmarks/qwen36-27b/moorhuhn-q6/` |
 | Finding 2: DFlash at 20.4, 27.9 and 8.1 t/s in the sweep; 8.56 t/s at acceptance 0.000 to 0.019 in a live agent session; on and off at `n_max 15` | [`laguna-s21-strix-halo-vulkan-benchmark.md`](reports/laguna-s21-strix-halo-vulkan-benchmark.md) §5.3, §5.8.1, §6.2b |
@@ -122,7 +139,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 | Finding 8: image recognition scores | model answers in [`vision/`](vision/) and on the model pages; the scoring keys stay unpublished |
 | Finding 9: 21.76 against 38.28 t/s; 268 of 652 scored responses next to a second request; 15 requests with HTTP 400, three silent engine stops, 25 drops in the message count | the two Flash-Next Moorhuhn logs; in [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) the `beside other streams`, `fertig: HTTP 400`, `engine went silent` and `Anfrage` lines |
 | Finding 9: 2.0 GiB reserved for the iGPU, W4B with quality overlay, halogen-flash-server 0.6.3 | the startup messages at the top of the Halogen log |
-| Halogen prefill: 1,120.69 t/s from 8,192 new tokens up over 39 requests; 654 new tokens per request in the median; 1.46 s for 32 to 511 new tokens | the `serve_api` lines in [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log), read by `scripts/parse_logs.py` and checked by `scripts/verify_runs.py` |
+| Halogen prefill: 1,120.69 t/s from 8,000 new tokens up over 39 requests; 654 new tokens per request in the median; 1.46 s for 32 to 511 new tokens | the `serve_api` lines in [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log), read by `scripts/parse_logs.py` and checked by `scripts/verify_runs.py` |
 | Halogen section at the top of `README.md`: 917 requests, working window 703.3 min, 50,510,287 prompt tokens with 2,862,509 new, 268 of 652 scored responses next to a second request | the proxy lines and the `serve_api` lines of [`qwen38-flashnext-moorhuhn-halogen-evox2.log`](logs/qwen38-flashnext-moorhuhn-halogen-evox2.log), printed by `scripts/parse_logs.py` (note 5); requests and working window checked by `scripts/verify_runs.py` |
 | Both Flash-Next Moorhuhn runs had the same prompt, byte for byte | `sha256sum evidence/prompts/qwen38-flashnext-moorhuhn-evox2.txt benchmarks/qwen38-flashnext/moorhuhn-halogen/prompt.md` prints the same hash twice |
 | Prefill from 498.3 to 118.0 t/s between 8K and 164K; 16.6 min for a prompt of 180,396 tokens | production run §4; the largest `prompt eval time` in [`qwen38-27b-q6-clairobscur-r9700.log`](logs/qwen38-27b-q6-clairobscur-r9700.log) |
@@ -135,7 +152,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 Stated here so it cannot be mistaken for measurement:
 
 - **Quality rubric scores.** Four criteria of 10 points each, assigned by a person, with a
-  written reason per criterion on each model page. Two scores are confirmed, the others are
+  written reason per criterion on each model page. Eight scores are confirmed, the others are
   proposals. An informed opinion, not a measurement.
 - **Self-corrections.** Only the 12 `fix_*` scripts of the Qwen3.6-27B Moorhuhn run can be
   counted in `benchmarks/`. The other counts in `data/runs.json` are the operator's record.

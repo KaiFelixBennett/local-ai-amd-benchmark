@@ -61,7 +61,11 @@ LABELS = {
     "qwen38-flashnext-moorhuhn-strata-r9700-pi": (-13, 5, "end", "Qwen3.8-Flash-Next · Strata · R9700"),
     # Left of its point and a little lower: above it run the Pareto front and the Halogen label.
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (-13, 9, "end", "DeepSeek-V4.1-Flash-1017"),
+    # Its point sits between Qwen3.8-27B Q4_XL and 1017 with no room beside it: the label goes
+    # into the free area below and a thin line joins the two, see LEADERS.
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (4, 74, "start", "DeepSeek-V4.1-Flash-1214"),
 }
+LEADERS = {"deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi"}
 
 # Cloud rows are drawn as a horizontal reference line, never as a point: they have no
 # local decode rate, and inventing an x position for them would be a lie.
@@ -183,6 +187,9 @@ def draw(theme_name, agent, synth, cloud):
             a('<circle cx="%.1f" cy="%.1f" r="7" fill="%s" stroke="%s" stroke-width="2.5"/>'
               % (x, y, c["bg"], col))
         dx, dy, anchor, name = LABELS.get(p["slug"], (11, 5, "start", p["slug"]))
+        if p["slug"] in LEADERS:
+            a('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>'
+              % (x, y + 7, x, y + dy - 13, c["mute"]))
         a('<text x="%.1f" y="%.1f" fill="%s" font-size="12.5" font-weight="600" '
           'text-anchor="%s">%s</text>' % (x + dx, y + dy, c["ink"], anchor, esc(name)))
         sub = p["task"] if filled else ""

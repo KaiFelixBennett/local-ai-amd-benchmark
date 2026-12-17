@@ -14,8 +14,10 @@
    "n": 82
   },
   "prefill": {
-   "median": 234.86,
-   "max": 499.49
+   "median": 309.32,
+   "max": 499.49,
+   "n": 12,
+   "min_new_tokens": 8000
   },
   "tokens": 332405,
   "fixes": 4,
@@ -52,7 +54,7 @@
    "bytes": 531494,
    "antworten_gesamt": 108,
    "gewertet": 82,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill: Anfragen ab 8000 neuen Tokens"
   },
   "tokens_all": 336107,
   "tokens_complete": false,
@@ -80,8 +82,10 @@
    "n": 221
   },
   "prefill": {
-   "median": 152.71,
-   "max": 423.64
+   "median": 406.15,
+   "max": 423.64,
+   "n": 9,
+   "min_new_tokens": 8000
   },
   "tokens": 175743,
   "fixes": 12,
@@ -119,7 +123,7 @@
    "bytes": 691613,
    "antworten_gesamt": 409,
    "gewertet": 221,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill: Anfragen ab 8000 neuen Tokens"
   },
   "tokens_all": 196543,
   "disqualified": "The prompt was sent once more together with a hint on two bugs, and the test rules allow no hints. The run stays as a reference. Its speed values are valid.",
@@ -146,8 +150,10 @@
    "n": 346
   },
   "prefill": {
-   "median": 77.63,
-   "max": 184.76
+   "median": 181.97,
+   "max": 184.76,
+   "n": 20,
+   "min_new_tokens": 8000
   },
   "tokens": 770428,
   "fixes": null,
@@ -233,7 +239,7 @@
    "bytes": 1967907,
    "antworten_gesamt": 459,
    "gewertet": 346,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill: Anfragen ab 8000 neuen Tokens"
   },
   "tokens_all": 786506,
   "responses_all": 459,
@@ -271,13 +277,10 @@
    "n": 652
   },
   "prefill": {
-   "median": 347.85,
+   "median": 1120.69,
    "max": 1241.74,
-   "large_prompts": {
-    "min_new_tokens": 8192,
-    "median": 1120.69,
-    "n": 39
-   }
+   "n": 39,
+   "min_new_tokens": 8000
   },
   "tokens": 1144717,
   "fixes": null,
@@ -315,7 +318,7 @@
    "bytes": 1440071,
    "antworten_gesamt": 891,
    "gewertet": 652,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill je Anfrage: neue Tokens im Prompt geteilt durch die gemeldete Zeit für den Prefill; dazu der Median ab 8192 neuen Tokens"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill je Anfrage: neue Tokens im Prompt geteilt durch die gemeldete Zeit für den Prefill; gewertet ab 8000 neuen Tokens je Anfrage"
   },
   "tokens_all": 1177886,
   "responses_all": 891,
@@ -344,13 +347,10 @@
    "n": 324
   },
   "prefill": {
-   "median": 154.64,
+   "median": 2592.85,
    "max": 3196.43,
-   "large_prompts": {
-    "min_new_tokens": 8192,
-    "median": 2594.95,
-    "n": 12
-   }
+   "n": 13,
+   "min_new_tokens": 8000
   },
   "tokens": 398118,
   "fixes": null,
@@ -384,7 +384,7 @@
    "bytes": 905124,
    "antworten_gesamt": 417,
    "gewertet": 324,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: erzeugte Tokens geteilt durch die gemeldete Zeit fürs Erzeugen; Prefill je Anfrage: neu gelesene Tokens geteilt durch die gemeldete Zeit fürs Lesen; dazu der Median ab 8192 neuen Tokens"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: erzeugte Tokens geteilt durch die gemeldete Zeit fürs Erzeugen; Prefill je Anfrage: neu gelesene Tokens geteilt durch die gemeldete Zeit fürs Lesen; gewertet ab 8000 neuen Tokens je Anfrage"
   },
   "tokens_all": 411059,
   "responses_all": 417,
@@ -414,13 +414,10 @@
    "n": 506
   },
   "prefill": {
-   "median": 210.6,
+   "median": 786.64,
    "max": 838.95,
-   "large_prompts": {
-    "min_new_tokens": 8192,
-    "median": 786.64,
-    "n": 17
-   }
+   "n": 17,
+   "min_new_tokens": 8000
   },
   "tokens": 595393,
   "fixes": null,
@@ -454,7 +451,7 @@
    "bytes": 1571332,
    "antworten_gesamt": 775,
    "gewertet": 506,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: erzeugte Tokens geteilt durch die gemeldete Zeit fürs Erzeugen; Prefill je Anfrage: neu gelesene Tokens geteilt durch die gemeldete Zeit fürs Lesen; dazu der Median ab 8192 neuen Tokens"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: erzeugte Tokens geteilt durch die gemeldete Zeit fürs Erzeugen; Prefill je Anfrage: neu gelesene Tokens geteilt durch die gemeldete Zeit fürs Lesen; gewertet ab 8000 neuen Tokens je Anfrage"
   },
   "tokens_all": 628079,
   "responses_all": 775,
@@ -484,13 +481,10 @@
    "n": 478
   },
   "prefill": {
-   "median": 185.99,
+   "median": 909.77,
    "max": 1148.44,
-   "large_prompts": {
-    "min_new_tokens": 8192,
-    "median": 909.77,
-    "n": 15
-   }
+   "n": 15,
+   "min_new_tokens": 8000
   },
   "tokens": 511602,
   "fixes": null,
@@ -524,7 +518,7 @@
    "bytes": 270823,
    "antworten_gesamt": 755,
    "gewertet": 478,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: output_tokens geteilt durch decode_ms; Prefill je Anfrage: neue Prompt-Tokens (prompt_tokens minus reused) geteilt durch prompt_ms; dazu der Median ab 8192 neuen Tokens. Der Lauf beginnt mit der Auftragsanfrage um 16:06:47."
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: output_tokens geteilt durch decode_ms; Prefill je Anfrage: neue Prompt-Tokens (prompt_tokens minus reused) geteilt durch prompt_ms; gewertet ab 8000 neuen Tokens je Anfrage. Der Lauf beginnt mit der Auftragsanfrage um 16:06:47."
   },
   "tokens_all": 546546,
   "responses_all": 755,
@@ -536,6 +530,74 @@
   "largest_prompt_tokens": 169897,
   "wall_minutes": 399,
   "datum": "2026-12-03"
+ },
+ {
+  "slug": "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "quant": "IQ2_XXS (LDLQ, 132G)",
+  "engine": "Abyss",
+  "hw": "r9700-cachyos",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 31.14,
+   "p10": 29.37,
+   "p90": 33.66,
+   "peak": 39.99,
+   "n": 368
+  },
+  "prefill": {
+   "median": 1056.42,
+   "max": 1448.57,
+   "n": 60,
+   "min_new_tokens": 8000
+  },
+  "tokens": 672856,
+  "fixes": null,
+  "code": {
+   "dateien": 46,
+   "zeilen_quelle": 21059,
+   "dateien_test": 9,
+   "zeilen_test": 704
+  },
+  "quality": 31,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 8,
+   "presentation": 8,
+   "code_quality": 6,
+   "scope": 9,
+   "status": "proposal"
+  },
+  "spec": "dspark-Drafts, Schwelle 0,6",
+  "build": "Abyss 1.3.268 (Engine Strata, HIP)",
+  "ctx": 262144,
+  "kv": null,
+  "ub": null,
+  "media": null,
+  "source": "Abyss-Mitschrift (abyss-capture) auf dem Inferenzrechner: requests.jsonl mit einer Zeile je beantworteter Anfrage aus /metrics des Servers, 368 von 438 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py. 132 Proben einer Wache auf dem Server stehen in der Datei, zählen aber nicht.",
+  "note": "Derselbe Auftrag auf demselben Rechner wie beim Lauf mit DeepSeek-V4.1-Flash-1017, diesmal mit dem Nachfolger 1214 in derselben Quantisierung und Abyss 1.3.268. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. Zwei Sitzungen am 16.12.2026 mit einer Pause von 114 Minuten dazwischen; zwei kurze Eingaben zum Weitermachen, eine nach einem Serverneustart und eine zum Beginn der zweiten Sitzung. Arbeitszeit 450,5 Minuten: 485,5 laut Protokoll, abzüglich 35 Minuten, weil eine fehlerhafte Wache auf dem Server alle zwei Minuten eine Probe schickte und damit den Prompt-Cache leerte. Nachgerechnet kostete das 35,7 Minuten. Am Ende 45 von 45 Tests grün, Lint, Typprüfung und Build sauber.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
+   "sha256": "d820e3789d46f24d88f4063de33130d0c15c23cde4fe3674a60a5ad3f32034a4",
+   "bytes": 202109,
+   "antworten_gesamt": 438,
+   "gewertet": 368,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: output_tokens geteilt durch decode_ms; Prefill je Anfrage: neue Prompt-Tokens (prompt_tokens minus reused) geteilt durch prompt_ms; gewertet ab 8000 neuen Tokens je Anfrage. Der Lauf beginnt mit der Auftragsanfrage um 13:44:46. Proben der Wache (unter 100 Prompt-Tokens, höchstens ein Ausgabetoken) zählen nicht. Vom Arbeitsfenster sind 35 Minuten abgezogen."
+  },
+  "tokens_all": 682305,
+  "responses_all": 438,
+  "requests": 438,
+  "gpu_minutes": {
+   "decode": 363.2,
+   "prefill": 102.1
+  },
+  "largest_prompt_tokens": 224028,
+  "wall_minutes": 450,
+  "wall_deducted_minutes": 35,
+  "datum": "2026-12-16"
  },
  {
   "slug": "qwen38-flashnext-clairobscure-evox2",
@@ -552,8 +614,10 @@
    "n": 92
   },
   "prefill": {
-   "median": 109.74,
-   "max": 197.12
+   "median": 191.82,
+   "max": 197.12,
+   "n": 4,
+   "min_new_tokens": 8000
   },
   "tokens": 236460,
   "fixes": null,
@@ -589,7 +653,7 @@
    "bytes": 831682,
    "antworten_gesamt": 106,
    "gewertet": 92,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill: Anfragen ab 8000 neuen Tokens"
   },
   "tokens_all": 238371,
   "responses_all": 106,
@@ -615,8 +679,10 @@
    "n": 30
   },
   "prefill": {
-   "median": 159.4,
-   "max": 350.83
+   "median": 187.3,
+   "max": 350.83,
+   "n": 4,
+   "min_new_tokens": 8000
   },
   "tokens": 118919,
   "fixes": 6,
@@ -688,7 +754,7 @@
    "bytes": 255050,
    "antworten_gesamt": 35,
    "gewertet": 30,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill: Anfragen ab 8000 neuen Tokens"
   },
   "tokens_all": 119627,
   "responses_all": 35,
@@ -905,8 +971,10 @@
    "n": 98
   },
   "prefill": {
-   "median": 15.24,
-   "max": 40.91
+   "median": 37.94,
+   "max": 40.91,
+   "n": 5,
+   "min_new_tokens": 8000
   },
   "tokens": 150800,
   "fixes": 12,
@@ -941,7 +1009,7 @@
    "bytes": 738270,
    "antworten_gesamt": 152,
    "gewertet": 98,
-   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz"
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill: Anfragen ab 8000 neuen Tokens"
   },
   "tokens_all": 158469,
   "responses_all": 152,

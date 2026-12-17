@@ -14,11 +14,7 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    Ausreisser bis zu 1 000 000 t/s (ein Token in nahezu null Millisekunden).
    Solche Zeilen sind keine Messung, sondern ein Rundungsartefakt.
 
-   Die Schwelle gilt fuer ANTWORTEN, nicht fuer Prompts. Ein kurzer Prompt
-   erzeugt kein solches Artefakt, seine Rate ist eine gueltige Messung. Die
-   Schwelle wurde frueher auch auf den Prefill angewandt und hat dessen Median
-   in jedem Lauf zu hoch ausgewiesen - beim Moorhuhn-Lauf von Qwen3.6-27B um
-   22 t/s.
+   Fuer Prompts gilt eine eigene Schwelle, siehe Regel 3.
 
 2. Perzentile nach Rangplatz (nearest-rank) auf der sortierten Liste, nicht
    interpoliert. p10 ist der ceil(0,10 * n)-te Wert, einsbasiert gezaehlt.
@@ -29,12 +25,14 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    Clair-Obscure-Lauf von Qwen3.8-27B: p10 stand bei 18,03 statt 15,55, p90
    bei 35,31 statt 34,22.
 
-3. Beim Lauf mit Halogen steht neben dem Median des Prefill ueber alle
-   Anfragen der Median ab GROSS neuen Tokens. Im Agentenbetrieb bringt eine
-   Anfrage meist nur wenige hundert neue Tokens mit, und Anfragen mit 32 bis
-   511 neuen Tokens brauchten dort im Median 1,46 s; der Median ueber alle
-   beschreibt diese kleinen Schritte. Geprueft werden hier ausserdem Median
-   und Maximum des Prefill jedes Laufs.
+3. Beim Prefill zaehlen nur Anfragen mit mindestens GROSS NEUEN Tokens, in
+   jedem Lauf und jedem Protokollformat. Neu heisst: vom Server wirklich
+   gelesen, ohne den Teil aus dem Prompt-Cache. Im Agentenbetrieb bringt eine
+   Anfrage meist nur wenige hundert neue Tokens mit; ein Median ueber alle
+   beschreibt diese kleinen Schritte und nicht, wie schnell ein Prompt gelesen
+   wird. Bis zum 17.12.2026 stand hier der Median ueber alle Anfragen und bei
+   vier Laeufen daneben der ab 8192 neuen Tokens. Beides ersetzt die Grenze
+   von 8000. Geprueft werden Median, Maximum, Anzahl und die Grenze selbst.
 
 4. Beim Lauf mit Halogen schreibt ein Proxy zwischen VS Code und Server jede
    Anfrage mit Uhrzeit ins Protokoll. Daraus kommen die gesendeten Anfragen und
@@ -48,7 +46,7 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    schreibt die Zeilen mit Uhrzeit mit. Die Uhrzeit ist das ENDE der Anfrage,
    ihr Beginn liegt Lese- plus Erzeugungszeit davor. Daraus das Arbeitsfenster
    wie in Regel 4; die Anfragen sind die beantworteten, gesendete sieht ohne
-   Proxy niemand. Der Median ab GROSS neuen Tokens gilt wie bei Halogen.
+   Proxy niemand.
 
 6. Beim Lauf mit Abyss liegt der Beleg als Ordner unter evidence/logs/. Gelesen
    wird nur requests.jsonl: je beantwortete Anfrage eine JSON-Zeile aus /metrics
@@ -59,7 +57,15 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    enthaelt alle Anfragen des Servers, auch solche vor dem Lauf. Wo der Lauf
    beginnt, steht in ABYSS_LAUFBEGINN - beim DeepSeek-V4.1-Flash-Lauf mit der
    Auftragsanfrage um 16:06:47; die Anfrage um 15:59:15 war ein Test beim
-   Einrichten und zaehlt nicht. Der Median ab GROSS neuen Tokens gilt auch hier.
+   Einrichten und zaehlt nicht.
+
+7. Beim Abyss-Lauf vom 16.12.2026 schickte eine Wache auf dem Server alle zwei
+   Minuten eine Probe: rund 30 Prompt-Tokens, ein Ausgabetoken. Sie stehen in
+   requests.jsonl, weil die Datei nicht bearbeitet ist, zaehlen aber nirgends
+   mit. Jede Probe warf ausserdem den Prompt-Cache des Agenten hinaus, und der
+   musste sein Gespraech neu einlesen. Dafuer zieht der Betreiber ABZUG Minuten
+   vom Arbeitsfenster ab. Was das Neueinlesen wirklich gekostet hat, rechnet
+   scripts/parse_logs.py nach (Note 8): 35,7 Minuten.
 """
 import io
 import os
@@ -99,13 +105,19 @@ STRATA = re.compile(
     r"(?:, drafts accepted (\d+) of (\d+))?", re.M)
 
 MINDEST = 200
-GROSS = 8192        # Regel 3, Halogen, Strata und Abyss
+GROSS = 8000        # Regel 3, neue Tokens je Anfrage, alle Formate
 PAUSE = 60          # Regel 4, Sekunden
 
 # Regel 6: Beginn des Laufs je Abyss-Belegordner (Uhrzeit "ts" der Auftragsanfrage).
 # Unabhaengig von ABYSS_RUN_START in scripts/parse_logs.py gefuehrt.
 ABYSS_LAUFBEGINN = {
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-03T16:06:47",
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-16T13:44:46",
+}
+
+# Regel 7: Minuten, die der Betreiber vom Arbeitsfenster abzieht.
+ABZUG = {
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": 35,
 }
 
 STARTZEILE = re.compile(r"^===== Start \d{4}-\d\d-\d\d (\d\d):(\d\d):(\d\d) =====", re.M)
@@ -182,7 +194,8 @@ def abyss_anfragen(pfad):
             if not zeile.strip():
                 continue
             a = json.loads(zeile)
-            if a["ts"] >= beginn:
+            probe = a["prompt_tokens"] < 100 and a["output_tokens"] <= 1      # Regel 7
+            if a["ts"] >= beginn and not probe:
                 anfragen.append(a)
     return anfragen
 
@@ -214,6 +227,8 @@ BELEGE = {
     "deepseek-v4-flash-clairobscure-evox2": "evidence/logs/deepseek-v4-flash-clairobscur-halo.log",
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi":
         "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi":
+        "evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
 }
 
 # Laeufe aus llama-bench: eine Kennzahl je Einstellung, keine Verteilung. Die
@@ -290,12 +305,11 @@ def messwerte(pfad):
             pre = [(int(m.group(1)), float(m.group(2))) for m in PREFILL.finditer(text)]
 
     dg = sorted(v for n, v in dec if n >= MINDEST)
-    # Kein MINDEST beim Prefill - siehe Regel 1 im Kopf dieser Datei.
-    pg = sorted(v for _, v in pre)
+    # Regel 3: pre zaehlt in jedem Format die NEUEN Tokens je Anfrage. Auch
+    # llama.cpp nennt in "prompt eval time" nur die wirklich gelesenen.
+    pg = sorted(v for n, v in pre if n >= GROSS)
     if not dg:
         return None
-    # Regel 3: bei Halogen, Strata und Abyss zaehlt pre die NEUEN Tokens je Anfrage.
-    gross = sorted(v for n, v in pre if n >= GROSS) if (halogen or strata or abyss) else None
 
     ergebnis = {
         "decode": {
@@ -305,11 +319,12 @@ def messwerte(pfad):
             "peak": r2(dg[-1]),
             "n": len(dg),
         },
-        "prefill": dict({
+        "prefill": {
             "median": r2(st.median(pg)) if pg else None,
             "max": r2(pg[-1]) if pg else None,
-        }, **({"large_prompts": {"min_new_tokens": GROSS, "median": r2(st.median(gross)),
-                                 "n": len(gross)}} if gross else {})),
+            "n": len(pg),
+            "min_new_tokens": GROSS,
+        },
         # Tokens nur aus den gewerteten Antworten - dieselbe Grundmenge wie oben
         "tokens": sum(n for n, _ in dec if n >= MINDEST),
         "antworten_gesamt": len(dec),
@@ -366,25 +381,16 @@ def main():
             abweichungen += 1
         print("    %-15s %-10s %s %s" % ("tokens", r.get("tokens"), m["tokens"],
                                          "ok" if gleich else "<- neu"))
-        for feld in ("median", "max"):
+        for feld in ("median", "max", "n", "min_new_tokens"):
             alt, neu = (r.get("prefill") or {}).get(feld), m["prefill"][feld]
             gleich = alt == neu
             if not gleich:
                 abweichungen += 1
-            print("    prefill.%-6s %-10s %s %s" % (feld, alt, neu, "ok" if gleich else "<- neu"))
-        # Regel 3: steht ein Wert ab GROSS neuen Tokens in runs.json oder ergibt ihn
-        # das Protokoll, muessen beide uebereinstimmen.
-        alt = (r.get("prefill") or {}).get("large_prompts")
-        neu = m["prefill"].get("large_prompts")
-        if alt is not None or neu is not None:
-            gleich = alt == neu
-            if not gleich:
-                abweichungen += 1
-            print("    prefill ab %d  %s  %s %s" % (GROSS, json.dumps(alt), json.dumps(neu),
-                                                    "ok" if gleich else "<- neu"))
+            print("    prefill.%-14s %-10s %s %s" % (feld, alt, neu, "ok" if gleich else "<- neu"))
         # Regel 4: Anfragen und Arbeitsfenster, soweit das Protokoll einen Proxy hat.
         px = m.get("proxy")
         if px:
+            px["arbeitsfenster_min"] -= ABZUG.get(r["slug"], 0)      # Regel 7
             for feld, neu in (("requests", px["anfragen"]), ("wall_minutes", int(round(px["arbeitsfenster_min"])))):
                 alt = r.get(feld)
                 gleich = alt == neu

@@ -27,9 +27,9 @@ Four log formats are read, and the script tells them apart by their lines:
              computes its own figure too.
 
              For Halogen the script also prints the prefill in bands of new
-             tokens per request and the median from LARGE_PROMPT new tokens up,
-             see note 4, and what its logging proxy recorded: the requests VS
-             Code sent and the working window, see note 5.
+             tokens per request, see note 4, and what its logging proxy
+             recorded: the requests VS Code sent and the working window, see
+             note 5.
   Strata     one "strata serve: prompt" line per response, which the engine
              writes to its own log, for example
                strata serve: prompt 23055 tokens = 16384 reused + 6671 read in
@@ -76,11 +76,7 @@ EVAL = re.compile(r"(?<!prompt )eval time\s*=\s*([\d.]+) ms /\s*(\d+) (?:tokens|
 #    1,000,000 t/s in the log (one token in near-zero milliseconds); those lines are
 #    a rounding artefact, not a measurement.
 #
-#    The floor does NOT apply to prompts. A short prompt has no such artefact -- its
-#    rate is a perfectly good measurement -- and filtering prompts biased the prefill
-#    median upward in every single run: 241.47 instead of 234.86 t/s on the Qwen3.8-27B
-#    Moorhuhn log, 174.92 instead of 152.71 on Qwen3.6-27B, 87.22 instead of 77.63 on
-#    Flash-Next. The filter used to be shared with the decode side; that was the bug.
+#    Prompts have their own floor, see note 4.
 # 2. Percentiles are nearest-rank on the sorted list, not interpolated: p10 is the
 #    ceil(0.10 * n)-th value, counting from 1.
 #
@@ -91,19 +87,22 @@ EVAL = re.compile(r"(?<!prompt )eval time\s*=\s*([\d.]+) ms /\s*(\d+) (?:tokens|
 # 3. Halves round up. Python's round() rounds to even (21.755 -> 21.75) while the
 #    JavaScript side of the project rounds up (21.76). Without a fixed rule the two
 #    disagree on the same data, which is how you lose an afternoon.
-# 4. Halogen reports a prefill time for every request, and an agent run is mostly small
-#    requests: on the published log a request brings 654 new tokens in the median, and
-#    requests with 32 to 511 new tokens took 1.46 s in the median. Its median over all
-#    prompts stays as note 1 defines it, but it describes those small steps rather than
-#    how fast a large prompt is read. Next to it the script prints the median from
-#    LARGE_PROMPT new tokens up, and time and rate as medians in the bands below. The
-#    llama.cpp logs are reported as before. Strata and Abyss report the new tokens and
-#    the time they took for every request as well, so the same figures are printed for them.
+# 4. Prefill counts only requests that brought PREFILL_MIN_TOKENS NEW tokens or more,
+#    in every run and every log format. New tokens are those the server had to read; the
+#    part served from its prompt cache does not count. An agent run is mostly small
+#    steps: on the Halogen log a request brings 654 new tokens in the median, and
+#    requests with 32 to 511 new tokens took 1.46 s in the median. A median over all
+#    requests describes those small steps and the fixed cost per request, not how fast a
+#    prompt is read. Until 17 December 2026 this repository published the median over all
+#    requests and, for four runs, the median from 8,192 new tokens up next to it. The
+#    floor of 8,000 replaces both. Every log has at least four such requests; n is
+#    printed and stored, because a median over four is weaker than one over sixty.
+#    For Halogen, Strata and Abyss the script also prints time and rate as medians in the
+#    bands below, small requests included.
 MIN_TOKENS = 200
 DECODE_MIN_TOKENS = MIN_TOKENS
-PREFILL_MIN_TOKENS = 0          # see note 1: prompts are not filtered
-LARGE_PROMPT = 8192             # see note 4, Halogen, Strata and Abyss
-BANDS = (1, 32, 512, 2048, 8192, 32768)   # lower bounds of the prefill bands, note 4
+PREFILL_MIN_TOKENS = 8000       # see note 4: new tokens per request, all formats
+BANDS = (1, 32, 512, 2048, 8000, 32768)   # lower bounds of the prefill bands, note 4
 
 # 5. Halogen only: a logging proxy sits between VS Code and the server. It writes one line
 #    per event with the wall clock time in front, and the log starts with the date. Its
@@ -129,9 +128,29 @@ BANDS = (1, 32, 512, 2048, 8192, 32768)   # lower bounds of the prefill bands, n
 #    The working window is then built as in note 5. The server and engine logs in the same
 #    directory are not read: lines written before the capture started all carry its start
 #    time.
+#
+# 8. Abyss only: during the run of 16 December a watchdog on the server sent a probe every
+#    two minutes, one request with about 30 prompt tokens and max_tokens 1. They are in
+#    requests.jsonl, because the file is not edited, but they are not work of the agent:
+#    is_probe() leaves them out of every figure. The server keeps one conversation in its
+#    prompt cache, so each probe also threw out the agent's, and the next request had to
+#    read the whole conversation again. "reread" lists those requests: the prompt
+#    continues the previous one, yet less than half of it came from the cache. Their
+#    prefill rates are real measurements and stay in the median; the script prints the
+#    median without them as well. The time they cost is the fault of the setup, not of the
+#    model or the engine. OPERATOR_DEDUCTION names the minutes the operator takes off the
+#    working window for it: 35, against 35.7 computed here up to the watchdog's restart of
+#    the server at 16:10:36. Two more rereads followed, one after that restart and one
+#    after a last probe at 16:21; the watchdog was repaired at 16:22:17. They are not
+#    deducted, but "without the rereads" leaves them out too.
 PAUSE_SECONDS = 60
 ABYSS_RUN_START = {
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-03T16:06:47",
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-16T13:44:46",
+}
+OPERATOR_DEDUCTION = {      # run: (minutes, rereads counted up to, last forced reread before, reason)
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi":
+        (35, "2026-12-16T16:10:36", "2026-12-16T16:30:00", "watchdog probes emptied the prompt cache"),
 }
 LOG_START = re.compile(r"^===== Start (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) =====", re.M)
 PROXY_LINE = re.compile(r"^(\d\d):(\d\d):(\d\d) (?:\[#(\d+)\] )?(.*)$")
@@ -261,6 +280,26 @@ def abyss_rows(path, txt):
     return run, start, [r for r in rows if r["ts"] >= start], [r for r in rows if r["ts"] < start]
 
 
+def is_probe(r):
+    """A watchdog probe, note 8: a ping of a few tokens answered with one token."""
+    return int(r["output_tokens"]) <= 1 and int(r["prompt_tokens"]) < 100
+
+
+def abyss_rereads(rows):
+    """Requests that read a known conversation again, with the minutes lost, note 8."""
+    out, prev = [], None
+    for r in rows:
+        total, reused = int(r["prompt_tokens"]), int(r["reused"])
+        if prev is not None:
+            known = int(prev["prompt_tokens"])
+            if reused < 0.5 * known and total >= 0.9 * known:
+                need = max(0, total - known - int(prev["output_tokens"]))
+                minutes = float(r["prompt_ms"]) / 60000.0
+                out.append((r, minutes * (1.0 - need / float(total - reused))))
+        prev = r
+    return out
+
+
 def abyss_window(rows):
     """Requests answered and working window of an Abyss run, notes 5 and 7."""
     if not rows:
@@ -288,6 +327,10 @@ def analyse(path):
     if abyss:
         fmt = "abyss"
         run, start, rows, before = abyss_rows(path, txt)
+        probes = [r for r in rows if is_probe(r)]
+        rows = [r for r in rows if not is_probe(r)]
+        rereads = abyss_rereads(rows)
+        deduction = OPERATOR_DEDUCTION.get(run)
         decode, prefill, requests = [], [], []
         for r in rows:
             out, dec_ms = int(r["output_tokens"]), float(r["decode_ms"])
@@ -304,8 +347,9 @@ def analyse(path):
         extra = {
             "run": run,
             "start": start,
-            "lines": len(rows) + len(before),
+            "lines": len(rows) + len(before) + len(probes),
             "left_out_before_start": [r["ts"] for r in before],
+            "probes_left_out": len(probes),
             "prompt_tokens": sum(int(r["prompt_tokens"]) for r in rows),
             "new_prompt_tokens": sum(int(r["prompt_tokens"]) - int(r["reused"]) for r in rows),
             "reused_tokens": sum(int(r["reused"]) for r in rows),
@@ -317,6 +361,19 @@ def analyse(path):
             "finish": finish,
             "window": abyss_window(rows),
         }
+        if deduction:
+            minutes, until, forced_until, reason = deduction
+            known = [(r, lost) for r, lost in rereads if r["ts"] < until]
+            skip = set(id(r) for r, _ in rereads if r["ts"] < forced_until)
+            rest = [(int(r["prompt_tokens"]) - int(r["reused"])) * 1000.0 / float(r["prompt_ms"])
+                    for r in rows if id(r) not in skip and float(r["prompt_ms"]) > 0
+                    and int(r["prompt_tokens"]) - int(r["reused"]) >= PREFILL_MIN_TOKENS]
+            extra["deduction"] = {
+                "minutes": minutes, "reason": reason, "until": until,
+                "rereads": len(known), "computed_minutes": round(sum(lost for _, lost in known), 1),
+                "working_minutes": round(extra["window"]["working_minutes"] - minutes, 1),
+                "prefill_without_rereads": {"n": len(rest), "median": r2(statistics.median(rest))},
+            }
         prefill_ms = sum(float(r["prompt_ms"]) for r in rows)
     elif strata:
         fmt = "strata"
@@ -380,15 +437,11 @@ def analyse(path):
     rates = sorted(d[0] for d in dc)
     pf_rates = sorted(p[0] for p in pf)
 
-    # Note 4, Halogen only: the median from LARGE_PROMPT new tokens up, and time and
-    # rate as medians in bands of new tokens per request. Seconds are taken as the log
-    # prints them, so the medians round exactly like the website's own derivation.
-    large = bands = None
+    # Note 4, Halogen, Strata and Abyss: time and rate as medians in bands of new tokens
+    # per request. Seconds are taken as the log prints them, so the medians round exactly
+    # like the website's own derivation.
+    bands = None
     if requests is not None:
-        big = sorted(new / secs for new, secs in requests if new >= LARGE_PROMPT)
-        large = {"min_new_tokens": LARGE_PROMPT, "n": len(big),
-                 "median": r2(statistics.median(big)) if big else None,
-                 "above_1000": sum(1 for v in big if v > 1000)}
         bands = []
         for i, lo in enumerate(BANDS):
             hi = BANDS[i + 1] - 1 if i + 1 < len(BANDS) else None
@@ -415,6 +468,9 @@ def analyse(path):
             "n": len(pf),
             "median": r2(statistics.median(pf_rates)) if pf_rates else None,
             "max": r2(pf_rates[-1]) if pf_rates else None,
+            "min_new_tokens": PREFILL_MIN_TOKENS,
+            "above_1000": sum(1 for v in pf_rates if v > 1000),
+            "requests_all": len(prefill),
             "largest_prompt_tokens": max([p[1] for p in prefill]) if prefill else None,
         },
         "tokens_filtered": sum(d[1] for d in dc),
@@ -423,8 +479,7 @@ def analyse(path):
         "decode_minutes": round(sum(d[2] for d in decode) / 60000.0, 1),
         "prefill_minutes": round(prefill_ms / 60000.0, 1),
     }
-    if large is not None:
-        result["prefill"]["large_prompts"] = large
+    if bands is not None:
         result["prefill"]["bands"] = bands
     if extra is not None:
         result[fmt] = extra
@@ -488,14 +543,9 @@ def main(argv):
         print("    %d KB   sha256 %s   (%s)" % (r["bytes"] / 1024, r["sha256"][:16], mark))
         print("    decode   n=%-4d median %-7s p10 %-7s p90 %-7s min %-7s peak %s   [>=%d tokens]"
               % (d["n"], d["median"], d["p10"], d["p90"], d["min"], d["peak"], DECODE_MIN_TOKENS))
-        print("    prefill  n=%-4d median %-7s max %-7s   largest prompt %s tokens   [%s]"
-              % (p["n"], p["median"], p["max"], p["largest_prompt_tokens"],
-                 "all prompts" if PREFILL_MIN_TOKENS <= 0
-                 else ">=%d tokens" % PREFILL_MIN_TOKENS))
-        if "large_prompts" in p:
-            g = p["large_prompts"]
-            print("    prefill  n=%-4d median %-7s %d of them above 1000 t/s   [>=%d new tokens, note 4]"
-                  % (g["n"], g["median"], g["above_1000"], g["min_new_tokens"]))
+        print("    prefill  n=%-4d median %-7s max %-7s   %d of them above 1000 t/s; largest prompt %s tokens   [>=%d new tokens, note 4]"
+              % (p["n"], p["median"], p["max"], p["above_1000"], p["largest_prompt_tokens"], p["min_new_tokens"]))
+        if "bands" in p:
             print("    prefill by new tokens per request, medians   [note 4]")
             for b in p["bands"]:
                 span = ("%d to %d" % (b["from"], b["to"])) if b["to"] is not None else ("%d and more" % b["from"])
@@ -544,6 +594,8 @@ def main(argv):
                          ", ".join(a["left_out_before_start"]) or "none"))
             else:
                 print("    run      no start recorded in ABYSS_RUN_START: all %d lines counted   [note 7]" % a["lines"])
+            if a["probes_left_out"]:
+                print("    probes   %d watchdog probes left out   [note 8]" % a["probes_left_out"])
             print("    prompts  %d tokens in total, %d of them new, %d reused; %s new per request in the median; largest prompt %s tokens in total"
                   % (a["prompt_tokens"], a["new_prompt_tokens"], a["reused_tokens"], a["new_tokens_median"],
                      a["largest_prompt_total"]))
@@ -556,6 +608,12 @@ def main(argv):
             if x:
                 print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 7]"
                       % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
+            y = a.get("deduction")
+            if y:
+                print("    deducted %d min by the operator, %s: %d rereads before %s cost %.1f min; published window %.1f min   [note 8]"
+                      % (y["minutes"], y["reason"], y["rereads"], y["until"], y["computed_minutes"], y["working_minutes"]))
+                print("    prefill  n=%-4d median %-7s without the rereads the probes forced   [note 8]"
+                      % (y["prefill_without_rereads"]["n"], y["prefill_without_rereads"]["median"]))
 
     if len(results) > 1:
         gpu = sum(r["decode_minutes"] + r["prefill_minutes"] for r in results)
