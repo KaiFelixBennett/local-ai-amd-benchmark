@@ -94,7 +94,7 @@ Dabei gefundene Fehler:
 - **Unerreichbarer Erfolg:** Einer verlangt eine Kette mit fünf Stationen, alle sechs Ketten haben drei.
 - **Herausforderungen:** Sechs sind in der Konfiguration angelegt, keine wird benutzt. Das Feld dafür im HUD bleibt leer.
 
-## Bewertung: 28 von 40, Vorschlag
+## Bewertung: 28 von 40, bestätigt
 
 | Kriterium | Punkte | Grund |
 |---|--:|---|
@@ -103,7 +103,7 @@ Dabei gefundene Fehler:
 | Codequalität | 7 | Klare Schichten mit Spielregeln ohne Phaser, kein `any`, Typprüfung, Lint und Build ohne Befund, 117 Unittests in 10 Dateien, maßvolle Dateigrößen. Abzug: `GameScene.ts` trägt mit 1 191 Zeilen zu viel, genau dort sitzen die Fehler, und kein Test deckt sie ab. 55 Dateien verfehlen die eigene Formatvorgabe. |
 | Umfang | 8 | Sechs Modi, drei Schauplätze, drei Bosse, zehn Zielarten, zwölf Ereignisse, sechs Kettenreaktionen, elf Erfolge, Kosmetik, Statistiken, Highscores, Tagesaufgabe, Tutorial, Deutsch und Englisch, Rot-Grün-Modus. Abzug: Die Herausforderungen sind angelegt, aber nicht eingebaut, das Gamepad ist nicht eingeschaltet, ein Erfolg ist unerreichbar. |
 
-Gespielt hat ein Skript, das fast immer genau trifft. Wie es sich mit der Maus in der Hand anfühlt, ist damit nicht beurteilt.
+Gespielt hat ein Skript, das fast immer genau trifft. Der Betreiber hat die Bewertung am 17.12.2026 bestätigt.
 
 ## Zu den Protokolldateien
 

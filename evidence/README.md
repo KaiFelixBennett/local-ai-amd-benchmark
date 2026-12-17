@@ -170,7 +170,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 Stated here so it cannot be mistaken for measurement:
 
 - **Quality rubric scores.** Four criteria of 10 points each, assigned by a person, with a
-  written reason per criterion on each model page. Nine scores are confirmed, the others are
+  written reason per criterion on each model page. Ten scores are confirmed, the others are
   proposals. An informed opinion, not a measurement.
 - **Self-corrections.** Only the 12 `fix_*` scripts of the Qwen3.6-27B Moorhuhn run can be
   counted in `benchmarks/`. The other counts in `data/runs.json` are the operator's record.
