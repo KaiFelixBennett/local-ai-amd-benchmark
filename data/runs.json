@@ -636,7 +636,7 @@
    "presentation": 6,
    "code_quality": 7,
    "scope": 8,
-   "status": "proposal"
+   "status": "confirmed"
   },
   "spec": "Paiton-Q4-35B-Draft, 7 Tokens Vorgriff",
   "build": "Paiton r2.3 (vLLM 0.29.0, ROCm 10)",
