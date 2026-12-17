@@ -1,0 +1,13 @@
+erfasst: 2026-12-17T14:53:37+01:00 vom noch laufenden Server
+kernel: 7.3.5-2-cachyos
+cpu: AMD Ryzen Threadripper PRO 5955WX 16-Cores
+ram: 125 GiB
+gpu: Radeon AI PRO R9700, Leistungsgrenze 300 W
+vram: 33122414592 von 34208743424 Byte belegt
+container: ghcr.io/eliovp/paiton-vllm-plugin:qwen4-35b-a3b-rocm10-vllm029-20261211-r2.3
+digest: sha256:b2546799380b254547b0abdec47e877b67c4e8202d0c598f79b6cd1d36a7c95f
+gestartet: 2026-12-17T12:03:11Z
+container-ram: 26.1 GiB
+vllm: 0.29.0   torch: 2.12.0+rocm10.0.0   hip: 7.15.26333
+gewichte: EliovpAI/Qwen4-35B-A3B-W4A8-Paiton-RDNA4 @ fcad171c (Pruefsummen in weights.sha256)
+hinweis: run-paiton-qwen4.sh ist das Startskript, nur der Benutzerordner ist durch $HOME ersetzt

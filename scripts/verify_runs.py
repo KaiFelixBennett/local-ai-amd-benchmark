@@ -66,6 +66,16 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    musste sein Gespraech neu einlesen. Dafuer zieht der Betreiber ABZUG Minuten
    vom Arbeitsfenster ab. Was das Neueinlesen wirklich gekostet hat, rechnet
    scripts/parse_logs.py nach (Note 8): 35,7 Minuten.
+
+8. Beim Lauf mit Paiton (vLLM) nennt der Server keine Zeiten je Anfrage. Gemessen
+   hat sie ein kleiner Messpunkt auf demselben Rechner, config/llm-meter.mjs im
+   Belegordner. requests.jsonl hat je Anfrage eine Zeile: "at" ist der Beginn in
+   UTC, ttftS die Zeit bis zum ersten Token, decodeS die Zeit von da bis zum
+   Ende, totalS die ganze Dauer. Decode sind die Tokens NACH dem ersten durch
+   decodeS, Prefill die neuen Prompt-Tokens (prompt minus reused) durch ttftS.
+   Darin steckt auch der erste Erzeugungsschritt, die Prefill-Rate ist also
+   eher zu niedrig. Nicht gezaehlt werden vom Server abgelehnte Anfragen (Status
+   ungleich 200) und die in METER_FREMD genannten, die nicht vom Agenten kamen.
 """
 import io
 import os
@@ -118,6 +128,12 @@ ABYSS_LAUFBEGINN = {
 # Regel 7: Minuten, die der Betreiber vom Arbeitsfenster abzieht.
 ABZUG = {
     "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": 35,
+}
+
+# Regel 8: beantwortete Anfragen, die nicht vom Agenten kamen. Beim Lauf vom
+# 17.12.2026 der Nachbau der gescheiterten Zusammenfassung um 13:35:36.
+METER_FREMD = {
+    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": {"chatcmpl-9d51f94994c26157"},
 }
 
 STARTZEILE = re.compile(r"^===== Start \d{4}-\d\d-\d\d (\d\d):(\d\d):(\d\d) =====", re.M)
@@ -214,6 +230,34 @@ def abyss_fenster(anfragen):
             "arbeitsfenster_min": (ende - spannen[0][0] - pausen) / 60.0}
 
 
+def meter_anfragen(pfad):
+    """Regel 8: beantwortete Anfragen des Agenten; None, wenn die Datei kein llm-meter ist."""
+    ordner = os.path.basename(os.path.dirname(pfad))
+    with io.open(pfad, encoding="utf-8") as f:
+        zeilen = [json.loads(z) for z in f if z.strip()]
+    if not zeilen or "ttftS" not in zeilen[0]:
+        return None
+    fremd = METER_FREMD.get(ordner, set())
+    return [z for z in zeilen if z["status"] == 200 and z["id"] not in fremd]
+
+
+def meter_fenster(anfragen):
+    """Regel 8: offen von at bis at + totalS; Pausen wie in Regel 4."""
+    from datetime import datetime
+    spannen = []
+    for a in anfragen:
+        t = datetime.fromisoformat(a["at"].replace("Z", "+00:00")).timestamp()
+        spannen.append((t, t + a["totalS"]))
+    spannen.sort()
+    pausen, ende = 0.0, None
+    for anfang, schluss in spannen:
+        if ende is not None and anfang - ende > PAUSE:
+            pausen += anfang - ende
+        ende = schluss if ende is None else max(ende, schluss)
+    return {"anfragen": len(spannen),
+            "arbeitsfenster_min": (ende - spannen[0][0] - pausen) / 60.0}
+
+
 # Welcher Lauf haengt an welchem Rohprotokoll
 BELEGE = {
     "qwen36-27b-q6-moorhuhn-r9700":         "evidence/logs/qwen36-27b-q6-moorhuhn-r9700.log",
@@ -229,6 +273,8 @@ BELEGE = {
         "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
     "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi":
         "evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
+    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi":
+        "evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl",
 }
 
 # Laeufe aus llama-bench: eine Kennzahl je Einstellung, keine Verteilung. Die
@@ -273,8 +319,14 @@ def aus_tabelle(pfad):
 
 def messwerte(pfad):
     halogen, strata, abyss = [], [], []
+    meter = meter_anfragen(pfad) if os.path.basename(pfad) == "requests.jsonl" else None
     if pfad.lower().endswith(".csv"):
         dec, pre = aus_tabelle(pfad)
+    elif meter:
+        dec = [(a["output"], (a["output"] - 1) / a["decodeS"])
+               for a in meter if a["output"] > 1 and a["decodeS"] > 0]
+        pre = [(a["prompt"] - a["reused"], (a["prompt"] - a["reused"]) / a["ttftS"])
+               for a in meter if a["prompt"] > a["reused"] and a["ttftS"] > 0]
     elif os.path.basename(pfad) == "requests.jsonl":
         abyss = abyss_anfragen(pfad)
         dec = [(a["output_tokens"], a["output_tokens"] * 1000.0 / a["decode_ms"])
@@ -333,6 +385,8 @@ def messwerte(pfad):
         ergebnis["proxy"] = proxy(text)
     elif strata:
         ergebnis["proxy"] = strata_fenster(text, strata)
+    elif meter:
+        ergebnis["proxy"] = meter_fenster(meter)
     elif abyss:
         ergebnis["proxy"] = abyss_fenster(abyss)
     return ergebnis

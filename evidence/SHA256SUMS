@@ -47,3 +47,10 @@ db0cb704fa70d6e28a345582751e2976fda5afe9de322a37c65212b6b8d43851 *logs/deepseek-
 6a6463097d7b00346999c12aec96c8d815822cb93cbdbcc3549d71e5a8fc5d24 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl.vor-bereinigung
 70d1598a1770df58962d9790ca7d40bea12ad14c05fa68a52c93aafae378a3c4 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/server.log
 19919c6e949b4094b32b2b26cd8ae7a9c31f9b72433dd0aaca74aaa3ac58bcb0 *logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/status.jsonl
+7873b8e97149614a3a0ce058dda2aa1a096ff9ab007a7717ce68dd5989fee693 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/config/llm-meter.mjs
+f67240c61241779ad679fb85f12c5a36d3aeaddb775e0d6a60de8777020e9700 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/config/run-paiton-qwen4.sh
+1022cb49b92e92bd7c83c157e25a7c4bc625265b001bc484c547091fb6e79fa1 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/config/system.txt
+1c59857c48566262e6a8a35e7351e258e72a2902b4b00cd9537b5ab1cff2a4b6 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/config/weights.sha256
+ec28f1ec459c60a343418ad1db8fac9f769fb3158a683e47e9f60199170dc09c *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/engine.log
+6d6f4cab745f6eb051e8e33d9083df828e11cc5a9bb82e2fe62bdff7f0dbb150 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl
+91cfe3328d69711b293fdf5c6808fbf6b042277a064828dff2c66a3b7a94ad12 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/watchdog.log

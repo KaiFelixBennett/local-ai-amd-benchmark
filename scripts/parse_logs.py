@@ -13,7 +13,7 @@ the script is right.
     python scripts/parse_logs.py --json   emit machine-readable output
     python scripts/parse_logs.py <file>   analyse one log of your own
 
-Four log formats are read, and the script tells them apart by their lines:
+Five log formats are read, and the script tells them apart by their lines:
 
   llama.cpp  "prompt eval time" and "eval time" lines of llama-server.
   Halogen    one "serve_api: mtp" line per response from halogen-flash-server,
@@ -53,6 +53,17 @@ Four log formats are read, and the script tells them apart by their lines:
              new prompt tokens (prompt minus reused) over the prompt time, both
              computed here. Server and engine log lie next to it as evidence
              but are not read, see note 7. Name the requests.jsonl to analyse it.
+  llm-meter  a directory evidence/logs/<run>/ as well, but its requests.jsonl was
+             written by llm-meter.mjs, a small gateway in front of a vLLM server,
+             which reports no times per request itself. One JSON line per request:
+               {"id": "chatcmpl-...", "at": "2026-12-17T12:16:42.915Z",
+                "status": 200, "prompt": 16834, "reused": 0, "output": 78,
+                "ttftS": 1.656, "decodeS": 0.4, "totalS": 2.056, ...}
+             Token counts are the server's own, the times are the gateway's, on
+             the same machine. Decode is the tokens after the first one over the
+             time from the first token to the end, prefill the new prompt tokens
+             over the time to the first token, see note 9. The gateway's source
+             lies in the run's config/ directory.
 """
 from __future__ import print_function
 import io
@@ -97,7 +108,7 @@ EVAL = re.compile(r"(?<!prompt )eval time\s*=\s*([\d.]+) ms /\s*(\d+) (?:tokens|
 #    requests and, for four runs, the median from 8,192 new tokens up next to it. The
 #    floor of 8,000 replaces both. Every log has at least four such requests; n is
 #    printed and stored, because a median over four is weaker than one over sixty.
-#    For Halogen, Strata and Abyss the script also prints time and rate as medians in the
+#    For every format but llama.cpp the script also prints time and rate as medians in the
 #    bands below, small requests included.
 MIN_TOKENS = 200
 DECODE_MIN_TOKENS = MIN_TOKENS
@@ -143,7 +154,22 @@ BANDS = (1, 32, 512, 2048, 8000, 32768)   # lower bounds of the prefill bands, n
 #    the server at 16:10:36. Two more rereads followed, one after that restart and one
 #    after a last probe at 16:21; the watchdog was repaired at 16:22:17. They are not
 #    deducted, but "without the rereads" leaves them out too.
+#
+# 9. llm-meter only: vLLM prints throughput averages, not times per request, so a gateway on
+#    the same machine took them. Three things follow. The time to the first token holds the
+#    prefill plus one decoding step and any waiting, so the prefill rate is a lower bound
+#    (in this run no request ever waited: the engine log shows one running, none waiting).
+#    The first token falls into that time, so decode counts the tokens after it. And the
+#    file holds every request the gateway passed on: those the server refused (status 400,
+#    no tokens) are not answers and left out, and METER_LEFT_OUT names requests that were
+#    answered but not sent by the agent. In the run of 17 December that is one: a replay of
+#    the failed compaction, sent by hand at 13:35:36 to test the corrected limit (see the
+#    run's LAUF.md). Requests with max_tokens 1, the watchdog's probes among them, are not
+#    recorded by the gateway at all.
 PAUSE_SECONDS = 60
+METER_LEFT_OUT = {
+    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": ("chatcmpl-9d51f94994c26157",),
+}
 ABYSS_RUN_START = {
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-03T16:06:47",
     "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": "2026-12-16T13:44:46",
@@ -315,16 +341,80 @@ def abyss_window(rows):
             "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
 
 
+def is_meter(path, txt):
+    """True for a requests.jsonl written by llm-meter.mjs, note 9."""
+    return os.path.basename(path) == "requests.jsonl" and '"ttftS"' in txt[:2000]
+
+
+def meter_rows(path, txt):
+    """The agent's answered requests, those refused and those left out by name, note 9."""
+    run = os.path.basename(os.path.dirname(os.path.abspath(path)))
+    rows = sorted((json.loads(line) for line in txt.splitlines() if line.strip()),
+                  key=lambda r: r["at"])
+    foreign = METER_LEFT_OUT.get(run, ())
+    refused = [r for r in rows if r["status"] != 200]
+    left_out = [r for r in rows if r["id"] in foreign]
+    return run, [r for r in rows if r["status"] == 200 and r["id"] not in foreign], refused, left_out
+
+
+def meter_window(rows):
+    """Requests answered and working window, notes 5 and 9; "at" is the start in UTC."""
+    import datetime
+    if not rows:
+        return None
+    spans = []
+    for r in rows:
+        s = datetime.datetime.strptime(r["at"], "%Y-%m-%dT%H:%M:%S.%fZ")
+        spans.append((s, s + datetime.timedelta(seconds=float(r["totalS"]))))
+    spans.sort()
+    pauses, end = [], None
+    for s, e in spans:
+        if end is not None and (s - end).total_seconds() > PAUSE_SECONDS:
+            pauses.append((s - end).total_seconds() / 60.0)
+        end = e if end is None else max(end, e)
+    span = (end - spans[0][0]).total_seconds() / 60.0
+    return {"requests": len(spans), "span_minutes": round(span, 1), "pauses": len(pauses),
+            "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
+
+
 def analyse(path):
-    """Return every published figure for one server log: llama.cpp, Halogen, Strata or Abyss."""
+    """Return every published figure for one server log, whatever its format."""
     raw = io.open(path, "rb").read()
     txt = raw.decode("utf-8", "replace")
 
     # Both sides are lists of (rate in t/s, tokens, milliseconds).
-    abyss = os.path.basename(path) == "requests.jsonl"
-    halogen = [] if abyss else list(HALOGEN.finditer(txt))
-    strata = [] if (abyss or halogen) else list(STRATA.finditer(txt))
-    if abyss:
+    meter = is_meter(path, txt)
+    abyss = os.path.basename(path) == "requests.jsonl" and not meter
+    halogen = [] if (abyss or meter) else list(HALOGEN.finditer(txt))
+    strata = [] if (abyss or meter or halogen) else list(STRATA.finditer(txt))
+    if meter:
+        fmt = "llm-meter"
+        run, rows, refused, left_out = meter_rows(path, txt)
+        decode, prefill, requests, finish = [], [], [], {}
+        for r in rows:
+            out, dec_s = int(r["output"]), float(r["decodeS"])
+            if out > 1 and dec_s > 0:
+                decode.append(((out - 1) / dec_s, out, dec_s * 1000.0))
+            new, first_s = int(r["prompt"]) - int(r["reused"]), float(r["ttftS"])
+            if new > 0 and first_s > 0:
+                prefill.append((new / first_s, new, first_s * 1000.0))
+                requests.append((new, first_s))
+            finish[r["finish"]] = finish.get(r["finish"], 0) + 1
+        extra = {
+            "run": run,
+            "lines": len(rows) + len(refused) + len(left_out),
+            "refused": len(refused),
+            "left_out": [r["id"] for r in left_out],
+            "prompt_tokens": sum(int(r["prompt"]) for r in rows),
+            "new_prompt_tokens": sum(int(r["prompt"]) - int(r["reused"]) for r in rows),
+            "reused_tokens": sum(int(r["reused"]) for r in rows),
+            "largest_prompt_total": max(int(r["prompt"]) for r in rows) if rows else None,
+            "new_tokens_median": statistics.median([int(r["prompt"]) - int(r["reused"]) for r in rows]) if rows else None,
+            "finish": finish,
+            "window": meter_window(rows),
+        }
+        prefill_ms = sum(float(r["ttftS"]) * 1000.0 for r in rows)
+    elif abyss:
         fmt = "abyss"
         run, start, rows, before = abyss_rows(path, txt)
         probes = [r for r in rows if is_probe(r)]
@@ -437,7 +527,7 @@ def analyse(path):
     rates = sorted(d[0] for d in dc)
     pf_rates = sorted(p[0] for p in pf)
 
-    # Note 4, Halogen, Strata and Abyss: time and rate as medians in bands of new tokens
+    # Note 4, all formats but llama.cpp: time and rate as medians in bands of new tokens
     # per request. Seconds are taken as the log prints them, so the medians round exactly
     # like the website's own derivation.
     bands = None
@@ -451,8 +541,8 @@ def analyse(path):
                           "median_rate": r2(statistics.median([n / s for n, s in b])) if b else None})
 
     result = {
-        # An Abyss run is a directory; its requests.jsonl is named by run, see expected_sums().
-        "log": (extra["run"] + "/requests.jsonl") if abyss else os.path.basename(path),
+        # Abyss and llm-meter runs are directories; their requests.jsonl is named by run, see expected_sums().
+        "log": (extra["run"] + "/requests.jsonl") if (abyss or meter) else os.path.basename(path),
         "format": fmt,
         "sha256": hashlib.sha256(raw).hexdigest(),
         "bytes": len(raw),
@@ -488,7 +578,7 @@ def analyse(path):
 
 def expected_sums():
     """The checksums recorded in evidence/SHA256SUMS, keyed by basename and, for files
-    in a run directory under logs/ (Abyss), also by the path below logs/."""
+    in a run directory under logs/ (Abyss, llm-meter), also by the path below logs/."""
     out = {}
     if not os.path.exists(SUMS):
         return out
@@ -586,6 +676,18 @@ def main(argv):
                       % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
             else:
                 print("    window   none: the log has no times (run scripts/strata_mitschrift.py)   [note 6]")
+        if "llm-meter" in r:
+            a = r["llm-meter"]
+            print("    run      %d lines; left out %d refused by the server and %d not sent by the agent   [note 9]"
+                  % (a["lines"], a["refused"], len(a["left_out"])))
+            print("    prompts  %d tokens in total, %d of them new, %d reused; %s new per request in the median; largest prompt %s tokens in total"
+                  % (a["prompt_tokens"], a["new_prompt_tokens"], a["reused_tokens"], a["new_tokens_median"],
+                     a["largest_prompt_total"]))
+            print("    finish   %s" % ", ".join("%s %d" % kv for kv in sorted(a["finish"].items())))
+            x = a["window"]
+            if x:
+                print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 9]"
+                      % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
         if "abyss" in r:
             a = r["abyss"]
             if a["start"]:
