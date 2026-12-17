@@ -23,7 +23,7 @@ Derselbe Rechner und dieselbe Quantisierung wie beim Lauf mit der Version 1017 (
 - **Gateway:** Vor Abyss sitzt ein kleiner Messpunkt. Er hält je Anfrage fest, welches Modell geantwortet hat und welches der Client verlangte (`gateway-requests.jsonl`).
 - **Wache:** Ein Dienst auf dem Server prüfte alle zwei Minuten mit einer eigenen Anfrage, ob das Modell antwortet.
 
-**Zum Modellnamen:** pi zeigte den ganzen Lauf über `qwen3.8-flash-next-iq3_s` an, weil dieser Eintrag eingestellt war. Geantwortet hat laut Gateway immer `deepseek-v4.1-flash-1214`.
+**Zum Modellnamen:** pi zeigte den ganzen Lauf über `qwen3.8-flash-next-iq3_s` an, weil dieser Eintrag eingestellt war. Geantwortet hat laut Gateway immer `deepseek-v4.1-flash-1214`. Mitgeschickt hat pi aber die Einstellungen des Qwen-Eintrags: `top_k 20`, `min_p 0`, `presence_penalty 0`, `repeat_penalty 1`. Beim Lauf mit 1017 war es `top_k 0`. Beide Läufe sind im Sampling also nicht ganz gleich.
 
 ## Ablauf
 

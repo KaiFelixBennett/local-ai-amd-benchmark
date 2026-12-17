@@ -75,7 +75,8 @@ the run's own hours, copied unchanged. Server and engine log carry no times, bec
 still followed the files of the older model, and they also cover starts before the run. And two
 files are new: `gateway-requests.jsonl`, written by a small gateway in front of the server, names
 for every request the model that answered and the model the client asked for. The client showed
-`qwen3.8-flash-next-iq3_s` all the way, the answers came from `deepseek-v4.1-flash-1214`.
+`qwen3.8-flash-next-iq3_s` all the way, the answers came from `deepseek-v4.1-flash-1214`. The
+client also sent that entry's sampling values, `top_k 20` where the 1017 run had `top_k 0`.
 `watchdog.log` is the log of a service that checked the server every two minutes by sending it a
 request of its own. Those 132 probes are in `requests.jsonl` and left out of every figure. Each
 one also replaced the single conversation the server keeps in its prompt cache, so the agent's next
