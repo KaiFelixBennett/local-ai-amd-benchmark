@@ -87,7 +87,7 @@ Geprüft am 17.12.2026 in einer frischen Kopie mit `npm ci`:
 
 Im Browser gespielt mit einem Skript: Blitz, Classic Hunt und Featherstorm bis zur Wertung, zwei Mini-Bosse, Tutorial, Pause, Lautstärkeregler, Sprachwechsel und Speicherstand. Keine Laufzeitfehler.
 
-## Bewertung, Vorschlag: 31 von 40
+## Bewertung: 31 von 40, bestätigt
 
 | Kriterium | Punkte | Grund |
 |---|--:|---|
@@ -96,7 +96,7 @@ Im Browser gespielt mit einem Skript: Blitz, Classic Hunt und Featherstorm bis z
 | Codequalität | 6 | Saubere Aufteilung in config, core, game und ui, kein `any`, Typprüfung, Lint, Formatprüfung und Build ohne Befund. Abzug: nur 45 Unittests, und vier Dateien sind viel zu groß: `styles.css` mit 3 487 Zeilen, `GameScene.ts` mit 2 761, `artCore.ts` mit 2 342, `gameUI.ts` mit 2 085. |
 | Umfang | 9 | Sieben Modi, vier Schauplätze, drei Bosse, 15 Zielarten, zwölf Ereignisse, acht Kettenreaktionen, 13 Erfolge, Kosmetik, Statistiken, Highscores, Tages-Challenge, Tutorial, Deutsch und Englisch, Rot-Grün-Modus, frei belegbare Tasten. Gamepad fehlt, war im Auftrag aber optional. |
 
-Gespielt hat ein Skript, das immer genau trifft. Wie es sich mit der Maus in der Hand anfühlt, ist damit nicht beurteilt. Bis zur Bestätigung durch den Betreiber ist das ein Vorschlag.
+Gespielt hat ein Skript, das immer genau trifft. Wie es sich mit der Maus in der Hand anfühlt, ist damit nicht beurteilt. Der Betreiber hat die Bewertung am 17.12.2026 bestätigt.
 
 ## Zu den Protokolldateien
 
