@@ -33,6 +33,19 @@ tried out first hand on local, affordable AMD hardware.</p>
   <a href="#license-and-citation"><img alt="Code MIT, measurement data CC BY 4.0" src="https://img.shields.io/badge/license-MIT_%C2%B7_data_CC_BY_4.0-3fb950?style=flat-square"></a>
 </p>
 
+<a href="https://benchmark.securesight.ai/spiel/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/gif/moorhuhn-deepseek-v41-1017-still.webp">
+    <img src="media/gif/moorhuhn-deepseek-v41-1017.webp" width="720" alt="Eight seconds of a Blitz round in Moorland Mayhem, Featherstorm, built by DeepSeek-V4.1-Flash-1017: a windmill and a scarecrow in front of a red evening sky, birds crossing the scene, and the crowned iron crow as the boss in its second phase. Played by a script.">
+  </picture>
+</a>
+
+<p><b>One prompt, one finished game.</b> DeepSeek-V4.1-Flash-1017 built this on one Radeon AI PRO R9700 with 125 GiB of RAM,<br>
+in 6 h 39 min without a single “continue”: 30.65 t/s, quality 33 of 40.<br>
+<a href="https://benchmark.securesight.ai/spiel/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/"><b>Play it</b></a> ·
+<a href="https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi">Watch the uncut video</a> ·
+<a href="benchmarks/deepseek-v41-flash/moorhuhn-abyss-r9700-cachyos-pi/">Read the source</a></p>
+
 </div>
 
 ## At a glance
