@@ -1,0 +1,49 @@
+{
+ "exe": "/data/abyss/engine-new/build-hip/abyss",
+ "args": [
+  "--glm-pack",
+  "/data/abyss/Abyss-data/models/zephel01/DeepSeek-V4.1-Flash-1214-IQ2_XXS-32G96G-GGUF/132G/pack",
+  "--max-context",
+  "262144",
+  "--prefill",
+  "auto"
+ ],
+ "cwd": "/data/abyss/engine-new",
+ "tokenizer": "/data/abyss/Abyss-data/models/zephel01/DeepSeek-V4.1-Flash-1214-IQ2_XXS-32G96G-GGUF/132G/pack/tokenizer",
+ "model_name": "deepseek-v4.1-flash-1214",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "port": 8091,
+ "log": "/data/abyss/engine-new/abyss-dsv41-1214-ldlq-132g.log",
+ "backend": "hip",
+ "gpu": [
+  0
+ ],
+ "lib_dirs": [
+  "/data/abyss/rocm-root/opt/rocm/lib"
+ ],
+ "env": {
+  "STRATA_GLM_DISK_READERS": "8",
+  "STRATA_GLM_TAIL_SKIP": "4",
+  "STRATA_GLM_TAIL_SKIP_DISK": "1",
+  "STRATA_GLM_ROUTE_AFFINITY_RAM": "0.08",
+  "STRATA_GLM_RAM_HEADROOM_GB": "16",
+  "GPU_MAX_HW_QUEUES": "2",
+  "STRATA_GLM_SPLIT": "0",
+  "STRATA_GLM_PREFILL_SUB": "1024",
+  "STRATA_GLM_PREFILL_MB": "4096",
+  "STRATA_GLM_RAM_GB": "92"
+ },
+ "gpu_pci": [
+  "0000:53:00.0"
+ ],
+ "vision": {
+  "exe": "/data/abyss/engine/build-vision-b12950/bin/strata-vision",
+  "mmproj": "/data/models/vision/1214/mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+  "model": "/data/abyss/Abyss-data/models/zephel01/DeepSeek-V4.1-Flash-1214-IQ2_XXS-32G96G-GGUF/132G/DeepSeek-V4.1-Flash-1214-LDLQ-132G-00001-of-00008.gguf",
+  "gpu": false,
+  "threads": 24
+ }
+}

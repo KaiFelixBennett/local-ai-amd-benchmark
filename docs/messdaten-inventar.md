@@ -51,6 +51,10 @@ Zusammen **852.574 erzeugte Tokens** und rund **15,3 Stunden** reine Generierzei
 > Agentenlauf liegt bei **6,32 t/s**, also 5,6-fach niedriger. Lehre daraus: Werte aus
 > Skript-Kommentaren nie ohne Prüfung übernehmen; nur Logs und Messprotokolle zählen.
 
+> **Stand 03.09.2026.** Seit dem 17.12.2026 zählt beim Prefill in jedem Lauf nur, was
+> mindestens 8 000 neue Tokens mitbrachte. Die aktuellen Werte stehen in `evidence/README.md`
+> und `data/runs.json`, nicht in dieser Tabelle.
+
 ### Der Unterschied zwischen den Messarten
 
 | Modell | synthetisch (tg128) | Agentenlauf | Verhältnis |
