@@ -13,7 +13,7 @@ the script is right.
     python scripts/parse_logs.py --json   emit machine-readable output
     python scripts/parse_logs.py <file>   analyse one log of your own
 
-Five log formats are read, and the script tells them apart by their lines:
+Six log formats are read, and the script tells them apart by their lines:
 
   llama.cpp  "prompt eval time" and "eval time" lines of llama-server.
   Halogen    one "serve_api: mtp" line per response from halogen-flash-server,
@@ -64,6 +64,13 @@ Five log formats are read, and the script tells them apart by their lines:
              time from the first token to the end, prefill the new prompt tokens
              over the time to the first token, see note 9. The gateway's source
              lies in the run's config/ directory.
+  Kapitsa    a directory evidence/logs/<run>/ with kapitsa.log, the engine's own
+             log, and a requests.jsonl in the format of llm-meter, built by
+             scripts/kapitsa_timeline.py from that log and the agent's Claude Code
+             session: token counts and prefill and decode times from Kapitsa, the
+             wall clock times from the session. Each line also carries "thread"
+             and "time". Read like llm-meter, but rates are summed over requests
+             that ran at the same time, see note 10.
 """
 from __future__ import print_function
 import io
@@ -168,6 +175,16 @@ BANDS = (1, 32, 512, 2048, 8000, 32768)   # lower bounds of the prefill bands, n
 #    recorded by the gateway at all. The run on radiance of 18 December went through the same
 #    gateway and is read by the same rule; radiance prints rounded rates per response of its
 #    own, which serve as a cross-check only.
+#
+# 10. Kapitsa only: the engine prints no wall clock time, so requests.jsonl takes it from the
+#    Claude Code session (scripts/kapitsa_timeline.py). In the run of 18 December three
+#    subagents worked next to the main thread, and up to three requests ran on the server's
+#    slots at once. A single response's rate then shows only its share of the machine. The
+#    published decode is therefore the summed rate: a response's own rate plus the rates of
+#    all responses decoding at the same time, each weighted by the share of its decode time
+#    they overlap. Prefill is summed the same way over requests reading at the same time. A
+#    run without overlap keeps its own rates. Lines the session does not record, side requests
+#    of Claude Code, carry an estimated end ("time": "estimated") between their neighbours.
 PAUSE_SECONDS = 60
 METER_LEFT_OUT = {
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": ("chatcmpl-9d51f94994c26157",),
@@ -379,6 +396,34 @@ def meter_window(rows):
             "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
 
 
+def summed_rates(rows):
+    """Note 10: per request id, the summed prefill and decode rate."""
+    import datetime
+    epoch = datetime.datetime(1970, 1, 1)
+    spans = []
+    for r in rows:
+        s = (datetime.datetime.strptime(r["at"], "%Y-%m-%dT%H:%M:%S.%fZ") - epoch).total_seconds()
+        t, d = float(r["ttftS"]), float(r["decodeS"])
+        out, new = int(r["output"]), int(r["prompt"]) - int(r["reused"])
+        spans.append((r["id"], (s, s + t, new / t if new > 0 and t > 0 else None),
+                      (s + t, s + t + d, (out - 1) / d if out > 1 and d > 0 else None)))
+
+    def add_up(k):
+        res = {}
+        for rid, *own in spans:
+            a, b, rate = own[k]
+            if rate is None:
+                continue
+            total = rate
+            for other, *theirs in spans:
+                a2, b2, rate2 = theirs[k]
+                if other != rid and rate2 is not None and min(b, b2) > max(a, a2):
+                    total += rate2 * (min(b, b2) - max(a, a2)) / (b - a)
+            res[rid] = total
+        return res
+    return add_up(0), add_up(1)
+
+
 def analyse(path):
     """Return every published figure for one server log, whatever its format."""
     raw = io.open(path, "rb").read()
@@ -390,16 +435,21 @@ def analyse(path):
     halogen = [] if (abyss or meter) else list(HALOGEN.finditer(txt))
     strata = [] if (abyss or meter or halogen) else list(STRATA.finditer(txt))
     if meter:
-        fmt = "llm-meter"
+        kapitsa = '"thread"' in txt[:2000]
+        fmt = "kapitsa" if kapitsa else "llm-meter"
         run, rows, refused, left_out = meter_rows(path, txt)
+        pre_sum, dec_sum = summed_rates(rows) if kapitsa else ({}, {})
         decode, prefill, requests, finish = [], [], [], {}
+        own_dec, own_pre = [], []
         for r in rows:
             out, dec_s = int(r["output"]), float(r["decodeS"])
             if out > 1 and dec_s > 0:
-                decode.append(((out - 1) / dec_s, out, dec_s * 1000.0))
+                decode.append((dec_sum.get(r["id"], (out - 1) / dec_s), out, dec_s * 1000.0))
+                own_dec.append(((out - 1) / dec_s, out))
             new, first_s = int(r["prompt"]) - int(r["reused"]), float(r["ttftS"])
             if new > 0 and first_s > 0:
-                prefill.append((new / first_s, new, first_s * 1000.0))
+                prefill.append((pre_sum.get(r["id"], new / first_s), new, first_s * 1000.0))
+                own_pre.append((new / first_s, new))
                 requests.append((new, first_s))
             finish[r["finish"]] = finish.get(r["finish"], 0) + 1
         extra = {
@@ -415,6 +465,24 @@ def analyse(path):
             "finish": finish,
             "window": meter_window(rows),
         }
+        if kapitsa:
+            own_d = sorted(v for v, n in own_dec if n >= DECODE_MIN_TOKENS)
+            own_p = sorted(v for v, n in own_pre if n >= PREFILL_MIN_TOKENS)
+            extra["own_decode_median"] = r2(statistics.median(own_d)) if own_d else None
+            extra["own_prefill_median"] = r2(statistics.median(own_p)) if own_p else None
+            extra["estimated_times"] = sum(1 for r in rows if r.get("time") == "estimated")
+            # The time the server computed at all: with parallel requests, less than the sum.
+            import datetime
+            iv = sorted((datetime.datetime.strptime(r["at"], "%Y-%m-%dT%H:%M:%S.%fZ"), float(r["totalS"])) for r in rows)
+            busy, start, end = 0.0, None, None
+            for s, d in iv:
+                e = s + datetime.timedelta(seconds=d)
+                if end is None or s > end:
+                    busy += (end - start).total_seconds() if end else 0.0
+                    start, end = s, e
+                else:
+                    end = max(end, e)
+            extra["busy_minutes"] = round((busy + (end - start).total_seconds()) / 60.0, 1) if end else None
         prefill_ms = sum(float(r["ttftS"]) * 1000.0 for r in rows)
     elif abyss:
         fmt = "abyss"
@@ -678,8 +746,12 @@ def main(argv):
                       % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
             else:
                 print("    window   none: the log has no times (run scripts/strata_mitschrift.py)   [note 6]")
-        if "llm-meter" in r:
-            a = r["llm-meter"]
+        if "kapitsa" in r:
+            a = r["kapitsa"]
+            print("    summed   rates summed over requests running at the same time; on their own: decode median %s, prefill median %s; %d ends estimated; the server computed for %s min   [note 10]"
+                  % (a["own_decode_median"], a["own_prefill_median"], a["estimated_times"], a["busy_minutes"]))
+        if "llm-meter" in r or "kapitsa" in r:
+            a = r.get("llm-meter") or r["kapitsa"]
             print("    run      %d lines; left out %d refused by the server and %d not sent by the agent   [note 9]"
                   % (a["lines"], a["refused"], len(a["left_out"])))
             print("    prompts  %d tokens in total, %d of them new, %d reused; %s new per request in the median; largest prompt %s tokens in total"

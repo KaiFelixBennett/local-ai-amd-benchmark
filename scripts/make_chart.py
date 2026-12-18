@@ -24,9 +24,9 @@ import json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "media", "chart")
 
-W, H = 900, 562
+W, H = 900, 640
 X0, X1 = 64, 752            # plot area
-Y0, Y1 = 44, 474
+Y0, Y1 = 44, 552
 # Logarithmic: the field runs from 20 to 200 t/s, and on a linear axis that reaches 200 the
 # six runs between 20 and 40 t/s fall on top of each other.
 XMIN, XMAX = 10.0, 260.0    # t/s
@@ -41,28 +41,31 @@ FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-ser
 THEMES = {
     "light": dict(bg="#ffffff", ink="#1f2328", mute="#656d76", grid="#d8dee4",
                   axis="#8c959f", r9700="#14748c", evox2="#a35f11", cloud="#5f5b75",
-                  rtx5080="#8a55d0", **{"r9700-cachyos": "#c0397a"}),
+                  rtx5080="#8a55d0", **{"r9700-cachyos": "#c0397a", "mac-studio": "#5f7189"}),
     "dark":  dict(bg="#0d1117", ink="#e6edf3", mute="#8b949e", grid="#30363d",
                   axis="#6e7681", r9700="#2bb3d1", evox2="#e0912c", cloud="#9c98b5",
-                  rtx5080="#9466ee", **{"r9700-cachyos": "#e85d9c"}),
+                  rtx5080="#9466ee", **{"r9700-cachyos": "#e85d9c", "mac-studio": "#b4c2d6"}),
 }
 
 # Where each point's label sits, so nothing collides. dx/dy in px, anchor for text.
 LABELS = {
-    # Above its point; the label of DeepSeek-V4.1-Flash-1017 sits higher still.
-    "qwen38-flashnext-moorhuhn-evox2":      (  0, -26, "middle", "Qwen3.8-Flash-Next"),
-    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (0, -45, "middle", "DeepSeek-V4.1-Flash-1017"),
-    "qwen38-flashnext-moorhuhn-halogen-evox2": (12, -20, "start", "Qwen3.8-Flash-Next · Halogen"),
-    # These two points touch. Their labels go left and right, under the Sonnet 5 line.
+    # Found by a search over candidate spots: no label touches another label, a point or the
+    # Pareto line, and each sits closer to its own point than to any other. Where no such spot
+    # is left, the label moves further down and a thin line joins it to its point (LEADERS).
+    "qwen38-flashnext-moorhuhn-evox2": (-14, 5, "end", "Qwen3.8-Flash-Next"),
+    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (-14, -8, "end", "DeepSeek-V4.1-Flash-1017"),
+    "qwen38-flashnext-moorhuhn-halogen-evox2": (14, 12, "start", "Qwen3.8-Flash-Next · Halogen"),
     "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (-6, 44, "end", "DeepSeek-V4.1-Flash-1214"),
-    "qwen38-27b-q4xl-moorhuhn-r9700":       ( -4,  26, "start",  "Qwen3.8-27B Q4_XL"),
-    "qwen36-27b-q6-moorhuhn-r9700":         ( 12,   5, "start",  "Qwen3.6-27B Q6 · disqualified"),
-    # Above the Sonnet 5 line.
-    "qwen38-flashnext-moorhuhn-strata-rtx5080": (4, -32, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
-    "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (6, 24, "end", "NemoChonk-Nano-95B-A7B-Preview · radiance"),
-    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (8, 42, "start", "Qwen3.8-Flash-Next · Strata · R9700"),
-    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (0, -32, "middle", "Qwen4-35B-A3B · Paiton"),
+    "qwen38-27b-q4xl-moorhuhn-r9700": (6, 24, "start", "Qwen3.8-27B Q4_XL"),
+    "qwen36-27b-q6-moorhuhn-r9700": (-14, 5, "end", "Qwen3.6-27B Q6 · disqualified"),
+    "qwen38-flashnext-moorhuhn-strata-rtx5080": (6, 92, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
+    "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (-14, 5, "end", "NemoChonk-Nano-95B-A7B-Preview · radiance"),
+    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (-14, 18, "end", "Qwen3.8-Flash-Next · Strata · R9700"),
+    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (14, -2, "start", "Qwen4-35B-A3B · Paiton"),
+    "qwen4-35b-moorhuhn-kapitsa-macstudio-claude": (14, 5, "start", "Qwen4-35B-A3B · Kapitsa"),
+    "qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude": (6, -26, "start", "Qwen4-35B-A3B · Kapitsa · OpenSpec"),
 }
+LEADERS = {"qwen38-flashnext-moorhuhn-strata-rtx5080", "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi"}
 
 # Cloud rows are drawn as a horizontal reference line, never as a point: they have no
 # local decode rate, and inventing an x position for them would be a lie.
@@ -176,19 +179,26 @@ def draw(theme_name, agent, cloud):
         a('<circle cx="%.1f" cy="%.1f" r="6.5" fill="%s" stroke="%s" stroke-width="2"/>'
           % (x, y, c[p["hw"]], c["bg"]))
         dx, dy, anchor, name = LABELS.get(p["slug"], (11, 5, "start", p["slug"]))
-        a('<text x="%.1f" y="%.1f" fill="%s" font-size="12.5" font-weight="600" '
-          'text-anchor="%s">%s</text>' % (x + dx, y + dy, c["ink"], anchor, esc(name)))
+        if p["slug"] in LEADERS:
+            a('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1"/>'
+              % (x, y + 8, x, y + dy - 13, c["mute"]))
+        # A rim in the background colour keeps a name readable where the Sonnet line runs behind it.
+        a('<text x="%.1f" y="%.1f" fill="%s" font-size="12.5" font-weight="600" stroke="%s" stroke-width="3" '
+          'stroke-linejoin="round" paint-order="stroke" text-anchor="%s">%s</text>'
+          % (x + dx, y + dy, c["ink"], c["bg"], anchor, esc(name)))
         if p["status"]:
-            a('<text x="%.1f" y="%.1f" fill="%s" font-size="11" text-anchor="%s">%s</text>'
-              % (x + dx, y + dy + 13, c["mute"], anchor, esc(p["status"])))
+            a('<text x="%.1f" y="%.1f" fill="%s" font-size="11" stroke="%s" stroke-width="3" stroke-linejoin="round" '
+              'paint-order="stroke" text-anchor="%s">%s</text>'
+              % (x + dx, y + dy + 13, c["mute"], c["bg"], anchor, esc(p["status"])))
 
     # legend, bottom right: no run sits there
-    lx, ly = X1 - 236, Y1 - 12 - 5 * 21
+    lx, ly = X1 - 236, Y1 - 12 - 6 * 21
     rows = [
         ("dot", c["r9700"], "Radeon AI PRO R9700"),
         ("dot", c["rtx5080"], "GeForce RTX 5080"),
         ("dot", c["r9700-cachyos"], "R9700 · Threadripper, CachyOS"),
         ("dot", c["evox2"], "AMD AI MAX 395 (AMD Halo)"),
+        ("dot", c["mac-studio"], "Mac Studio · Apple M5 Max"),
         ("dash", c["ink"], "Pareto front"),
         ("dot2", c["cloud"], "cloud reference"),
     ]

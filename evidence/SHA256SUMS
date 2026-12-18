@@ -62,3 +62,7 @@ a393e732e9d1e87edd7434b29b163ca97c942bf7701252ab625cc0a273b07b1b *logs/nemochonk
 a30ab2105248082191c50c90f0d22e1dd2a7c984b294d136a6aa60930ffcdb39 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/engine.log
 30139e69f5a8c5e1be9a2f9bf38eb81582e04f730b97bbcff55ecf12fd45ec8a *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl
 baa5e01aff137c7e40cd9f02f2c71385722028e605fcf6306ccfcf0df8aa9270 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/watchdog.log
+d39a79299c2b90683ad09d29b6b62230c97640e7a3895c70bdc1d57bdaab1bc8 *logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/kapitsa.log
+b117b0e62262935f6d600606253565c96c3903a8464de39cc155a59c1672c8a2 *logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl
+b4e0728c0bb081be119294bbdc6dde2071f765f592856d35e25f7c704b6dc0ac *logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/kapitsa.log
+b70c42446312abe4c496359be09510aa17926287ffac5e9c40de0c0086bc5f75 *logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl

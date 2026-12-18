@@ -734,6 +734,142 @@
   "datum": "2026-12-18"
  },
  {
+  "slug": "qwen4-35b-moorhuhn-kapitsa-macstudio-claude",
+  "model": "Qwen4-35B-A3B",
+  "quant": "MLX 4 Bit (nace-ai)",
+  "engine": "Kapitsa",
+  "hw": "mac-studio",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 145.0,
+   "p10": 119.04,
+   "p90": 166.26,
+   "peak": 210.59,
+   "n": 427
+  },
+  "prefill": {
+   "median": 1946.74,
+   "max": 3765.26,
+   "n": 59,
+   "min_new_tokens": 8000
+  },
+  "tokens": 1087392,
+  "fixes": null,
+  "code": {
+   "dateien": 73,
+   "zeilen_quelle": 24788,
+   "dateien_test": 12,
+   "zeilen_test": 1725
+  },
+  "quality": 32,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 8,
+   "presentation": 8,
+   "code_quality": 7,
+   "scope": 9,
+   "status": "proposal"
+  },
+  "spec": "MTP, 2 Tokens Vorgriff",
+  "build": "Kapitsa 0.2.43 (ba83336)",
+  "ctx": 524288,
+  "kv": null,
+  "ub": null,
+  "media": null,
+  "source": "Protokoll von Kapitsa (kapitsa.log) und daraus mit den Uhrzeiten der Claude-Code-Sitzung erzeugt requests.jsonl, eine Zeile je Antwort, 427 von 637 ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, beigesteuert von Max: Qwen4-35B-A3B in 4 Bit mit Kapitsa auf seinem Mac Studio, als Agent Claude Code. Eine einzige Eingabe, „/goal implement the prompt.md completely“. Zeitweise arbeiteten drei Subagenten neben dem Hauptfaden, bis zu drei Anfragen liefen gleichzeitig. Decode und Prefill sind deshalb über gleichzeitig laufende Anfragen summiert; je Antwort allein lag der Decode-Median bei 77,4 t/s. Am Ende 133 von 133 Tests grün, Typprüfung, Lint, Formatprüfung und Build sauber.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl",
+   "sha256": "b117b0e62262935f6d600606253565c96c3903a8464de39cc155a59c1672c8a2",
+   "bytes": 170773,
+   "antworten_gesamt": 637,
+   "gewertet": 427,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: Tokens nach dem ersten (output minus 1) geteilt durch decodeS; Prefill je Anfrage: neue Prompt-Tokens (prompt minus reused) geteilt durch ttftS; gewertet ab 8000 neuen Tokens je Anfrage. Laufen Anfragen gleichzeitig, zählt die Summe ihrer Raten, gewichtet mit der Überschneidung."
+  },
+  "tokens_all": 1109035,
+  "responses_all": 636,
+  "requests": 637,
+  "gpu_minutes": {
+   "decode": 303.7,
+   "prefill": 22.4
+  },
+  "server_minutes": 143.4,
+  "largest_prompt_tokens": 92718,
+  "wall_minutes": 148,
+  "datum": "2026-12-18"
+ },
+ {
+  "slug": "qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude",
+  "model": "Qwen4-35B-A3B",
+  "quant": "MLX 4 Bit (nace-ai)",
+  "engine": "Kapitsa",
+  "hw": "mac-studio",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 154.95,
+   "p10": 141.32,
+   "p90": 166.24,
+   "peak": 312.58,
+   "n": 979
+  },
+  "prefill": {
+   "median": 2184.79,
+   "max": 2222.4,
+   "n": 23,
+   "min_new_tokens": 8000
+  },
+  "tokens": 1052471,
+  "fixes": null,
+  "code": {
+   "dateien": 152,
+   "zeilen_quelle": 16348,
+   "dateien_test": 48,
+   "zeilen_test": 3534
+  },
+  "quality": 26,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 5,
+   "presentation": 4,
+   "code_quality": 9,
+   "scope": 8,
+   "status": "proposal"
+  },
+  "spec": "MTP, 2 Tokens Vorgriff",
+  "build": "Kapitsa 0.2.43 (ba83336)",
+  "ctx": 524288,
+  "kv": null,
+  "ub": null,
+  "media": null,
+  "source": "Protokoll von Kapitsa (kapitsa.log) und daraus mit den Uhrzeiten der Claude-Code-Sitzung erzeugt requests.jsonl, eine Zeile je Antwort, 979 von 1539 ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py.",
+  "note": "Derselbe Auftrag auf demselben Rechner, aber nach dem Ablauf von OpenSpec: Zu jeder Änderung schrieb das Modell Vorschlag, Entwurf und Aufgaben und arbeitete sie ab, 19 Änderungen in einer Sitzung. Eine einzige Eingabe per /goal mit der Anweisung zu diesem Ablauf. Keine Subagenten, die Anfragen liefen nacheinander. Am Ende 321 von 321 Tests grün, Typprüfung, Lint, Formatprüfung und Build sauber.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl",
+   "sha256": "b70c42446312abe4c496359be09510aa17926287ffac5e9c40de0c0086bc5f75",
+   "bytes": 410775,
+   "antworten_gesamt": 1539,
+   "gewertet": 979,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: Tokens nach dem ersten (output minus 1) geteilt durch decodeS; Prefill je Anfrage: neue Prompt-Tokens (prompt minus reused) geteilt durch ttftS; gewertet ab 8000 neuen Tokens je Anfrage. Laufen Anfragen gleichzeitig, zählt die Summe ihrer Raten, gewichtet mit der Überschneidung."
+  },
+  "tokens_all": 1119126,
+  "responses_all": 1539,
+  "requests": 1539,
+  "gpu_minutes": {
+   "decode": 121.5,
+   "prefill": 10.6
+  },
+  "server_minutes": 131.9,
+  "largest_prompt_tokens": 20867,
+  "wall_minutes": 151,
+  "datum": "2026-12-17"
+ },
+ {
   "slug": "qwen38-flashnext-clairobscure-evox2",
   "model": "Qwen3.8-Flash-Next",
   "quant": "UD-Q4_K_XL",

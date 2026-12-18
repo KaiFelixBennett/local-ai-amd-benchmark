@@ -78,6 +78,14 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    ungleich 200) und die in METER_FREMD genannten, die nicht vom Agenten kamen.
    Fuer den Lauf mit radiance gilt dieselbe Regel. radiance schreibt zwar eigene
    Raten ins Protokoll, aber gerundet; sie dienen nur als Gegenprobe (LAUF.md).
+
+9. Die Laeufe mit Kapitsa auf dem Mac Studio haben dasselbe Format, erzeugt von
+   scripts/kapitsa_timeline.py: Tokens und Zeiten aus dem Protokoll von Kapitsa,
+   die Uhrzeit aus der Sitzung von Claude Code; jede Zeile traegt zusaetzlich
+   "thread". Im Lauf vom 18.12.2026 liefen bis zu drei Anfragen gleichzeitig.
+   Dann zaehlt fuer jede Antwort die Summe: ihre eigene Rate plus die Raten aller
+   Antworten, die zur selben Zeit liefen, jede gewichtet mit dem Anteil der
+   Ueberschneidung. Prefill ebenso ueber gleichzeitig einlesende Anfragen.
 """
 import io
 import os
@@ -243,6 +251,26 @@ def meter_anfragen(pfad):
     return [z for z in zeilen if z["status"] == 200 and z["id"] not in fremd]
 
 
+def summen(anfragen):
+    """Regel 9: je Anfrage die summierte Prefill- und Decode-Rate, nach id."""
+    from datetime import datetime
+    sp = []
+    for a in anfragen:
+        t0 = datetime.fromisoformat(a["at"].replace("Z", "+00:00")).timestamp()
+        t1 = t0 + a["ttftS"]; t2 = t1 + a["decodeS"]; neu = a["prompt"] - a["reused"]
+        sp.append((a["id"], t0, t1, neu / a["ttftS"] if neu > 0 and a["ttftS"] > 0 else None,
+                   t1, t2, (a["output"] - 1) / a["decodeS"] if a["output"] > 1 and a["decodeS"] > 0 else None))
+    pre, dec = {}, {}
+    for i, (kennung, p0, p1, rp, d0, d1, rd) in enumerate(sp):
+        if rp is not None:
+            pre[kennung] = rp + sum(x[3] * (min(p1, x[2]) - max(p0, x[1])) / (p1 - p0)
+                                    for j, x in enumerate(sp) if j != i and x[3] is not None and min(p1, x[2]) > max(p0, x[1]))
+        if rd is not None:
+            dec[kennung] = rd + sum(x[6] * (min(d1, x[5]) - max(d0, x[4])) / (d1 - d0)
+                                    for j, x in enumerate(sp) if j != i and x[6] is not None and min(d1, x[5]) > max(d0, x[4]))
+    return pre, dec
+
+
 def meter_fenster(anfragen):
     """Regel 8: offen von at bis at + totalS; Pausen wie in Regel 4."""
     from datetime import datetime
@@ -279,6 +307,10 @@ BELEGE = {
         "evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl",
     "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi":
         "evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
+    "qwen4-35b-moorhuhn-kapitsa-macstudio-claude":
+        "evidence/logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl",
+    "qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude":
+        "evidence/logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl",
 }
 
 # Laeufe aus llama-bench: eine Kennzahl je Einstellung, keine Verteilung. Die
@@ -327,9 +359,10 @@ def messwerte(pfad):
     if pfad.lower().endswith(".csv"):
         dec, pre = aus_tabelle(pfad)
     elif meter:
-        dec = [(a["output"], (a["output"] - 1) / a["decodeS"])
+        spre, sdec = summen(meter) if "thread" in meter[0] else ({}, {})      # Regel 9
+        dec = [(a["output"], sdec.get(a["id"], (a["output"] - 1) / a["decodeS"]))
                for a in meter if a["output"] > 1 and a["decodeS"] > 0]
-        pre = [(a["prompt"] - a["reused"], (a["prompt"] - a["reused"]) / a["ttftS"])
+        pre = [(a["prompt"] - a["reused"], spre.get(a["id"], (a["prompt"] - a["reused"]) / a["ttftS"]))
                for a in meter if a["prompt"] > a["reused"] and a["ttftS"] > 0]
     elif os.path.basename(pfad) == "requests.jsonl":
         abyss = abyss_anfragen(pfad)
