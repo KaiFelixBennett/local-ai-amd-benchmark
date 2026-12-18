@@ -88,7 +88,7 @@ build and the launch line or server setup to copy.
 
 **79.54 t/s** decode median, 324 responses<br>
 **73.35 t/s** on the R9700 with Strata<br>
-**26 to 34 / 40** quality over its four Moorhuhn runs<br>
+**26 to 32 / 40** quality over its four Moorhuhn runs<br>
 On the AI MAX 395 with [Halogen](#halogen-the-fastest-run): 38.28 t/s
 
 <sub>[Raw log](evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) · [Run notes](benchmarks/qwen38-flashnext/moorhuhn-strata-rtx5080/LAUF.md) · [Play the game](https://benchmark.securesight.ai/spiel/qwen38-flashnext-moorhuhn-strata-rtx5080/)</sub>
@@ -295,13 +295,13 @@ Their speed is the median over every response of 200 tokens or more in that log.
 | **GeForce RTX 5080 · in the same PC as the R9700** | | | | | |
 | Qwen3.8-Flash-Next<br><sub>IQ3_S · Strata</sub> | Moorhuhn | **79.54** | **29** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-strata-rtx5080.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-strata-rtx5080) |
 | **AMD AI MAX 395 (AMD Halo)** | | | | | |
-| Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Moorhuhn | **21.76** | **34** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-evox2) |
+| Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Moorhuhn | **21.76** | **32** ✓ | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-evox2) |
 | Qwen3.8-Flash-Next<br><sub>W4B · Halogen</sub> | Moorhuhn | **38.28** | **32** ✓ | 11 | [log](evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2) |
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Clair Obscure | **10.93** | 22 | 0 | [log](evidence/logs/qwen38-flashnext-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-clairobscure-evox2) |
 | DeepSeek-V4-Flash-0731<br><sub>UD-IQ3_XXS</sub> | Clair Obscure | **7.02** | 16 | 0 | [log](evidence/logs/deepseek-v4-flash-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/deepseek-v4-flash-0731/en?lauf=deepseek-v4-flash-clairobscure-evox2) |
 | **Radeon AI PRO R9700 · Threadripper, CachyOS** | | | | | |
 | DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | **33** ✓ | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi) |
-| DeepSeek-V4.1-Flash-1214<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **31.14** | **31** ✓ | 9 | [log](evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1214/en?lauf=deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi) |
+| DeepSeek-V4.1-Flash-1214<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **31.14** | **32** ✓ | 9 | [log](evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1214/en?lauf=deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi) |
 | Qwen4-35B-A3B<br><sub>W4A8 · Paiton</sub> | Moorhuhn | **200.34** | 25 | 10 | [log](evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/qwen4-35b-a3b/en?lauf=qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi) |
 | NemoChonk-Nano-95B-A7B-Preview<br><sub>MXFP4 · radiance</sub> | Moorhuhn | **64.73** | 27 | 4 | [log](evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/nemochonk-nano-95b-a7b-preview/en?lauf=nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi) |
 
@@ -354,11 +354,11 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/chart/field-dark.svg">
-  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second, on a logarithmic axis, against quality on a rubric from 0 to 40, for the runs on Moorhuhn. Points are teal for the Radeon AI PRO R9700, pink for the R9700 in the CachyOS machine, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next at 21.76 t/s and 34 points, DeepSeek-V4.1-Flash-1017 at 30.65 t/s and 33 points, the Halogen run at 38.28 t/s and 32 points, the Strata run on the RTX 5080 at 79.54 t/s and 29 points and Qwen4-35B-A3B with Paiton at 200.34 t/s and 25 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
+  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second, on a logarithmic axis, against quality on a rubric of 40 points, axis from 10, for the runs on Moorhuhn. Points are teal for the Radeon AI PRO R9700, pink for the R9700 in the CachyOS machine, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins DeepSeek-V4.1-Flash-1017 at 30.65 t/s and 33 points, the Halogen run at 38.28 t/s and 32 points, the Strata run on the RTX 5080 at 79.54 t/s and 29 points and Qwen4-35B-A3B with Paiton at 200.34 t/s and 25 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
 </picture>
 </div>
 
-<sub>Only the runs on Moorhuhn: the Clair Obscure runs answered another prompt, so their scores do not belong on the same axis. The dashed line is the Pareto front, the runs no other run in the chart beats on both axes: Qwen3.8-Flash-Next with llama.cpp (21.76 t/s, 34), DeepSeek-V4.1-Flash-1017 on Abyss (30.65 t/s, 33), Qwen3.8-Flash-Next with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29), and Qwen4-35B-A3B with Paiton (200.34 t/s, 25, a proposal so far). The speed axis is logarithmic. Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
+<sub>Only the runs on Moorhuhn: the Clair Obscure runs answered another prompt, so their scores do not belong on the same axis. The dashed line is the Pareto front, the runs no other run in the chart beats on both axes: DeepSeek-V4.1-Flash-1017 on Abyss (30.65 t/s, 33), Qwen3.8-Flash-Next with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29), and Qwen4-35B-A3B with Paiton (200.34 t/s, 25, a proposal so far). The speed axis is logarithmic. Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
 
 > [!IMPORTANT]
 > **There is no overall ranking here.** Any weighting of speed against quality is an opinion, so

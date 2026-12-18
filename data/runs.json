@@ -163,11 +163,11 @@
    "dateien_test": 10,
    "zeilen_test": 1398
   },
-  "quality": 34,
+  "quality": 32,
   "quality_scale": 40,
   "rubric": {
    "game_feel": 9,
-   "presentation": 9,
+   "presentation": 7,
    "code_quality": 7,
    "scope": 9,
    "status": "confirmed"
@@ -561,11 +561,11 @@
    "dateien_test": 9,
    "zeilen_test": 704
   },
-  "quality": 31,
+  "quality": 32,
   "quality_scale": 40,
   "rubric": {
    "game_feel": 8,
-   "presentation": 8,
+   "presentation": 9,
    "code_quality": 6,
    "scope": 9,
    "status": "confirmed"

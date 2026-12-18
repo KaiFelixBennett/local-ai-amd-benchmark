@@ -29,9 +29,11 @@ X0, X1 = 64, 752            # plot area
 Y0, Y1 = 44, 474
 # Logarithmic: the field runs from 20 to 200 t/s, and on a linear axis that reaches 200 the
 # six runs between 20 and 40 t/s fall on top of each other.
-XMIN, XMAX = 15.0, 260.0    # t/s
-XTICKS = (20, 30, 50, 100, 200)
-QMIN, QMAX = 0.0, 40.0      # rubric, four criteria of 10 points each
+XMIN, XMAX = 10.0, 260.0    # t/s
+XTICKS = (10, 20, 30, 50, 100, 200)
+# Rubric of four criteria with 10 points each. The axis starts at 10: the lowest run has 16,
+# and from 0 the runs between 31 and 33 points touch.
+QMIN, QMAX = 10.0, 40.0
 QSTEP = 5
 
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
@@ -47,18 +49,18 @@ THEMES = {
 
 # Where each point's label sits, so nothing collides. dx/dy in px, anchor for text.
 LABELS = {
-    # Below its point: the space above belongs to DeepSeek-V4.1-Flash-1017.
-    "qwen38-flashnext-moorhuhn-evox2":      (  0,  22, "middle", "Qwen3.8-Flash-Next"),
-    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (0, -30, "middle", "DeepSeek-V4.1-Flash-1017"),
+    # Above its point; the label of DeepSeek-V4.1-Flash-1017 sits higher still.
+    "qwen38-flashnext-moorhuhn-evox2":      (  0, -26, "middle", "Qwen3.8-Flash-Next"),
+    "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (0, -45, "middle", "DeepSeek-V4.1-Flash-1017"),
     "qwen38-flashnext-moorhuhn-halogen-evox2": (12, -20, "start", "Qwen3.8-Flash-Next · Halogen"),
     # These two points touch. Their labels go left and right, under the Sonnet 5 line.
-    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (-4, 26, "end", "DeepSeek-V4.1-Flash-1214"),
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (-6, 44, "end", "DeepSeek-V4.1-Flash-1214"),
     "qwen38-27b-q4xl-moorhuhn-r9700":       ( -4,  26, "start",  "Qwen3.8-27B Q4_XL"),
     "qwen36-27b-q6-moorhuhn-r9700":         ( 12,   5, "start",  "Qwen3.6-27B Q6 · disqualified"),
     # Above the Sonnet 5 line.
     "qwen38-flashnext-moorhuhn-strata-rtx5080": (4, -32, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
     "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (6, 24, "end", "NemoChonk-Nano-95B-A7B-Preview · radiance"),
-    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (8, 25, "start", "Qwen3.8-Flash-Next · Strata · R9700"),
+    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (8, 42, "start", "Qwen3.8-Flash-Next · Strata · R9700"),
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (0, -32, "middle", "Qwen4-35B-A3B · Paiton"),
 }
 
@@ -151,7 +153,7 @@ def draw(theme_name, agent, cloud):
       'Moorhuhn runs only   ·   decode median over responses of 200 tokens or more</text>'
       % ((X0 + X1) / 2, Y1 + 64, c["mute"]))
     a('<text transform="translate(20,%.1f) rotate(-90)" fill="%s" font-size="13" '
-      'text-anchor="middle">Quality · rubric, 0 to 40</text>'
+      'text-anchor="middle">Quality · rubric of 40 points</text>'
       % ((Y0 + Y1) / 2, c["ink"]))
 
     # cloud reference lines, under everything else
@@ -171,7 +173,7 @@ def draw(theme_name, agent, cloud):
     # points
     for p in agent:
         x, y = px(p["x"]), py(p["y"])
-        a('<circle cx="%.1f" cy="%.1f" r="7.5" fill="%s" stroke="%s" stroke-width="2.5"/>'
+        a('<circle cx="%.1f" cy="%.1f" r="6.5" fill="%s" stroke="%s" stroke-width="2"/>'
           % (x, y, c[p["hw"]], c["bg"]))
         dx, dy, anchor, name = LABELS.get(p["slug"], (11, 5, "start", p["slug"]))
         a('<text x="%.1f" y="%.1f" fill="%s" font-size="12.5" font-weight="600" '
