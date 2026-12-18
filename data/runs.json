@@ -668,7 +668,7 @@
  },
  {
   "slug": "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi",
-  "model": "Mistral 5 Nano Preview",
+  "model": "NemoChonk-Nano-95B-A7B-Preview",
   "quant": "MXFP4 (Trunk IQ8R)",
   "engine": "radiance",
   "hw": "r9700-cachyos",
@@ -712,7 +712,7 @@
   "ub": null,
   "media": null,
   "source": "Mitschrift von llm-meter, einem Messpunkt auf dem Inferenzrechner direkt vor radiance: requests.jsonl mit einer Zeile je Anfrage, 127 von 274 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py.",
-  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen auf dem Rechner der Läufe mit DeepSeek-V4.1-Flash und Qwen4-35B-A3B, diesmal mit Mistral 5 Nano Preview (NemoChonk-Nano-95B-A7B) und radiance. Ein Teil der Experten liegt im Arbeitsspeicher. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. Eine Sitzung am 18.12.2026, fertig gemeldet nach 69,8 Minuten Arbeit mit einer einzigen Eingabe. Am Ende 16 von 16 Tests grün, Lint, Typprüfung und Build sauber. Mit 3 524 Zeilen der kürzeste gewertete Moorhuhn-Lauf; mehrere Vogelarten springen wegen einer verwechselten Zeiteinheit über den Schirm.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen auf dem Rechner der Läufe mit DeepSeek-V4.1-Flash und Qwen4-35B-A3B, diesmal mit NemoChonk-Nano-95B-A7B-Preview von Mistral und radiance. Ein Teil der Experten liegt im Arbeitsspeicher. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. Eine Sitzung am 18.12.2026, fertig gemeldet nach 69,8 Minuten Arbeit mit einer einzigen Eingabe. Am Ende 16 von 16 Tests grün, Lint, Typprüfung und Build sauber. Mit 3 524 Zeilen der kürzeste gewertete Moorhuhn-Lauf; mehrere Vogelarten springen wegen einer verwechselten Zeiteinheit über den Schirm.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
