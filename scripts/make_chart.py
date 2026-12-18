@@ -57,7 +57,7 @@ LABELS = {
     "qwen36-27b-q6-moorhuhn-r9700":         ( 12,   5, "start",  "Qwen3.6-27B Q6 · disqualified"),
     # Above the Sonnet 5 line.
     "qwen38-flashnext-moorhuhn-strata-rtx5080": (4, -32, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
-    "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (6, 24, "end", "Mistral 5 Nano · radiance"),
+    "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (6, 24, "end", "NemoChonk-Nano-95B-A7B-Preview · radiance"),
     "qwen38-flashnext-moorhuhn-strata-r9700-pi": (8, 25, "start", "Qwen3.8-Flash-Next · Strata · R9700"),
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (0, -32, "middle", "Qwen4-35B-A3B · Paiton"),
 }

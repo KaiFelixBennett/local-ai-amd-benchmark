@@ -102,7 +102,7 @@ which the gateway does not record, and the prompt cache survived each time. `eng
 requests and that never more than one was running. The start script is unchanged except for the home
 directory, which reads `$HOME`.
 
-The radiance run, Mistral 5 Nano Preview on 18 December, went through the same gateway and is read by
+The radiance run, NemoChonk-Nano-95B-A7B-Preview on 18 December, went through the same gateway and is read by
 the same rule. `requests.jsonl` holds exactly the 274 lines of this run, taken unchanged from the
 gateway's running log; none was refused and none came from anyone but the agent. radiance also prints
 one line per response with rounded rates. In `engine.log` all 274 requests appear with the same token
@@ -127,7 +127,7 @@ times during the run with a limit of one token. In the files the home directory 
 | DeepSeek-V4.1-Flash-1017 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 30.65 t/s | 478 | 909.77 t/s (15) | 546,546 | 369.4 min |
 | DeepSeek-V4.1-Flash-1214 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 31.14 t/s | 368 | 1,056.42 t/s (60) | 682,305 | 465.3 min |
 | Qwen4-35B-A3B W4A8 · Paiton · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) | 200.34 t/s | 218 | 9,771.58 t/s (5) | 301,083 | 24.6 min |
-| Mistral 5 Nano Preview MXFP4 · radiance · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) | 64.73 t/s | 127 | 1,877.88 t/s (9) | 178,087 | 67.2 min |
+| NemoChonk-Nano-95B-A7B-Preview MXFP4 · radiance · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) | 64.73 t/s | 127 | 1,877.88 t/s (9) | 178,087 | 67.2 min |
 
 Totals as `parse_logs.py` prints them: **3,542 responses** of 200 tokens or more,
 **5,564,418 tokens** in those responses and **5,760,668** over all responses, **65.6 h of GPU

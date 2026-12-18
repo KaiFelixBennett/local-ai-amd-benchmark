@@ -1,9 +1,9 @@
-# Mistral 5 Nano Preview (NemoChonk) · Moorhuhn · radiance · pi
+# NemoChonk-Nano-95B-A7B-Preview · Moorhuhn · radiance · pi
 
 | | |
 |---|---|
 | Slug | `nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi` |
-| Modell | Mistral 5 Nano Preview, `mistralai/NemoChonk-Nano-95B-A7B-Preview`, 95,2 Mrd. Parameter, davon 6,7 Mrd. aktiv |
+| Modell | `mistralai/NemoChonk-Nano-95B-A7B-Preview` von Mistral, 95,2 Mrd. Parameter, davon 6,7 Mrd. aktiv |
 | Quantisierung | Experten in MXFP4, Byte für Byte aus Mistrals Veröffentlichung, Trunk und LM-Head in 8 Bit (IQ8R) |
 | Server | radiance, Pull Request 1394, Commit `bbf93b2`, ROCm 10.2 |
 | Hardware | Radeon AI PRO R9700 im CachyOS-Rechner (Threadripper PRO 5955WX, 125 GiB RAM), in `data/hardware.json` als `r9700-cachyos` |
