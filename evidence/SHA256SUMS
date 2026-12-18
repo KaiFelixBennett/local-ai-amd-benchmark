@@ -54,3 +54,11 @@ f67240c61241779ad679fb85f12c5a36d3aeaddb775e0d6a60de8777020e9700 *logs/qwen4-35b
 ec28f1ec459c60a343418ad1db8fac9f769fb3158a683e47e9f60199170dc09c *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/engine.log
 6d6f4cab745f6eb051e8e33d9083df828e11cc5a9bb82e2fe62bdff7f0dbb150 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl
 91cfe3328d69711b293fdf5c6808fbf6b042277a064828dff2c66a3b7a94ad12 *logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/watchdog.log
+b9a4b4868c4faa50f51de1ec366da7db1d435cae1c7b470b95c0976a6b91b8b5 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/config/llm-meter.mjs
+a393e732e9d1e87edd7434b29b163ca97c942bf7701252ab625cc0a273b07b1b *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/config/nemochonk.yaml
+1d10e08565c3c77297f5a329d6084a4a2817af7a5b0e5f687b679bf692fd9ae0 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/config/run-radiance.sh
+9097fc3dfc69e6381a7267f3e2302ff0d3c3f06f5752f5db771262fd110ecc68 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/config/system.txt
+0a605534087c12ef5d3f48e04567f7060ada359ba3e207302b1f701ac42065ba *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/counters.log
+a30ab2105248082191c50c90f0d22e1dd2a7c984b294d136a6aa60930ffcdb39 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/engine.log
+30139e69f5a8c5e1be9a2f9bf38eb81582e04f730b97bbcff55ecf12fd45ec8a *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl
+baa5e01aff137c7e40cd9f02f2c71385722028e605fcf6306ccfcf0df8aa9270 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/watchdog.log

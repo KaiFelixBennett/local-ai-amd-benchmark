@@ -24,6 +24,7 @@ vorkommen, mit verschiedenen Aufgaben, Quantisierungen oder Reasoning-Stufen.
 | [`deepseek-v41-flash/moorhuhn-abyss-r9700-cachyos-pi`](deepseek-v41-flash/moorhuhn-abyss-r9700-cachyos-pi/) | DeepSeek-V4.1-Flash-1017 | IQ2_XXS (132G), Server Abyss | Moorhuhn | xhigh |
 | [`deepseek-v41-flash/moorhuhn-1214-abyss-r9700-cachyos-pi`](deepseek-v41-flash/moorhuhn-1214-abyss-r9700-cachyos-pi/) | DeepSeek-V4.1-Flash-1214 | IQ2_XXS (132G), Server Abyss | Moorhuhn | xhigh |
 | [`qwen4-35b/moorhuhn-paiton-r9700-cachyos-pi`](qwen4-35b/moorhuhn-paiton-r9700-cachyos-pi/) | Qwen4-35B-A3B | W4A8, Server Paiton | Moorhuhn | xhigh |
+| [`nemochonk-nano-95b/moorhuhn-radiance-r9700-cachyos-pi`](nemochonk-nano-95b/moorhuhn-radiance-r9700-cachyos-pi/) | Mistral 5 Nano Preview (NemoChonk) | MXFP4, Server radiance | Moorhuhn | max |
 | [`opus5/clairobscure`](opus5/clairobscure/) | Opus 5 ULTRACODE | — | Clair Obscure | — |
 | [`sonnet5/moorhuhn`](sonnet5/moorhuhn/) | Sonnet 5 | — | Moorhuhn | — |
 
@@ -56,5 +57,5 @@ npm run dev
 ```
 
 Die Aufträge, aus denen diese Projekte entstanden sind, liegen unter
-`evidence/prompts/`. Zwei Aufträge, achtzehn Läufe: derselbe Text ging an jedes
+`evidence/prompts/`. Zwei Aufträge, neunzehn Läufe: derselbe Text ging an jedes
 Modell.

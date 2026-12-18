@@ -1,0 +1,36 @@
+# radiance: Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) auf 1x Radeon AI PRO R9700 (gfx1201)
+# Engine: radiance PR #1394 (hazyumps:mistrallarge5 @ bbf93b2), Container aus dem offiziellen Mistral-Release
+# (Revision 734979ee) mit data/recipes/nemochonk-nano-iq8r-head.recipe (Experten = Mistrals MXFP4-Bytes, bit-exakt;
+# Trunk + LM-Head int8 IQ8R). Werte nach docs/ARCHITECTURES.md (mistrallarge5) und der 2x-R9700-Konfiguration,
+# hier fuer eine Karte (tp 1): mehr Experten im Host-Pool, groessere Prefill-Bloecke.
+server:
+  host: 127.0.0.1
+  port: 8093            # nach aussen: llm-meter auf 127.0.0.1:8080
+  radiance-home: $HOME/repos/radiance/build/radiance_home
+  capabilities-cache: $HOME/.local/state/radiance/capabilities.json
+  log: info
+
+memory:
+  gpu-headroom-mib: 512
+
+models:
+  nemochonk-nano-95b:
+    model: /data/models/nemochonk/nemochonk-nano-iq8r-head.rad
+    tp: 1
+    placement: expert_tiered
+    host-pool-mib: 49152          # explizit setzen (auf auto zu klein -> OOM beim Start)
+    kv-cache-dtype: bf16          # sparse-MQA-Cache bleibt ohnehin BF16
+    vision-tower-placement: ram   # Pixtral-Turm (3,1 GiB) im RAM, VRAM fuer Experten/KV
+    max-num-seqs: 4
+    max-model-len: 262144         # Vorgabe Kai: mindestens 262K
+    max-num-batched-tokens: 8192  # groessere Bloecke amortisieren den Experten-Transfer beim Prefill (Link-gebunden)
+    embedding-placement: ram      # Einbettungstabelle ins RAM -> mehr VRAM fuer Experten
+    num-speculative-tokens: 2     # MTP, Tiefe 2 = schnellste fuer gemischte Last
+    checkpoint-slots: 32          # GDP-Zustaende fuer Prefix-Treffer (0 = jeder Prefix komplett neu)
+    reasoning-effort: high
+    reasoning-effort-map:
+      medium: high
+      xhigh: max
+    temp: 1.0
+    top-p: 1.0
+    min-p: 0.005

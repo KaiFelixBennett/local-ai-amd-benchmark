@@ -76,6 +76,8 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    Darin steckt auch der erste Erzeugungsschritt, die Prefill-Rate ist also
    eher zu niedrig. Nicht gezaehlt werden vom Server abgelehnte Anfragen (Status
    ungleich 200) und die in METER_FREMD genannten, die nicht vom Agenten kamen.
+   Fuer den Lauf mit radiance gilt dieselbe Regel. radiance schreibt zwar eigene
+   Raten ins Protokoll, aber gerundet; sie dienen nur als Gegenprobe (LAUF.md).
 """
 import io
 import os
@@ -275,6 +277,8 @@ BELEGE = {
         "evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl",
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi":
         "evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl",
+    "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi":
+        "evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
 }
 
 # Laeufe aus llama-bench: eine Kennzahl je Einstellung, keine Verteilung. Die

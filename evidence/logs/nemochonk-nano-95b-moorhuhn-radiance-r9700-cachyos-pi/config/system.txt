@@ -1,0 +1,11 @@
+erfasst: 2026-12-18T13:28+01:00 vom noch laufenden Server
+os: CachyOS, kernel 7.3.5-2-cachyos
+cpu: AMD Ryzen Threadripper PRO 5955WX 16-Cores, 32 Threads
+ram: 125 GiB, davon 63 GiB belegt
+gpu: Radeon AI PRO R9700, PCIe 32.0 GT/s x16
+vram: 32069 von 32624 MiB belegt
+rocm: 10.2.0
+engine: radiance, PR 1394 (hazyumps:mistrallarge5), commit bbf93b222d9ca589f8c5242030ef29cf65c3dfa1, meldet sich als radiance-2.10.1
+container: nemochonk-nano-iq8r-head.rad, 59450028032 Byte, gebaut aus mistralai/NemoChonk-Nano-95B-A7B-Preview Revision 734979ee mit data/recipes/nemochonk-nano-iq8r-head.recipe
+dienst gestartet: 2026-12-18T11:32:36+01:00
+hinweis: nur der Benutzerordner ist in den Dateien durch $HOME ersetzt
