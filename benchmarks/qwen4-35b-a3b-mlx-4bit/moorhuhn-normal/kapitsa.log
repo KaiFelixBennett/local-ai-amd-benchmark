@@ -9,7 +9,7 @@ kapitsa serve on port 1234, started 2026-12-18 11:06:08
 [kapitsa] compiled kernels in 15 ms
 [kapitsa] compiled the weight-format kernels in 19 ms
 [kapitsa] prewarmed 100 prefill pipelines in 42 ms
-[kapitsa] loaded /Users/max/.cache/kapitsa/models/nace-ai--Qwen4-35B-A3B-MLX-4bit: Qwen3.8-Flash-Next, 40 layers (10 attention), 21.6 GB of weights in 1949 ms; 4-bit group 64 86%, 8-bit group 64 14%, bf16 0%; n-gram table 160003584 x 128, 4-bit group 32, 12.8 GB mapped
+[kapitsa] loaded $HOME/.cache/kapitsa/models/nace-ai--Qwen4-35B-A3B-MLX-4bit: Qwen3.8-Flash-Next, 40 layers (10 attention), 21.6 GB of weights in 1949 ms; 4-bit group 64 86%, 8-bit group 64 14%, bf16 0%; n-gram table 160003584 x 128, 4-bit group 32, 12.8 GB mapped
 [kapitsa] tokenizer: 248044 tokens, 247587 merges, 33 added, split=qwen (187 ms)
 [kapitsa] GPU: Apple M5 Max, 40 cores
 [kapitsa] memory: 24.71 GB allocated (model, buffers, 3 slots' state), budget 53.4 GB (recommended working set 55.7 GB): KV room 28.72 GB = 1073746 tokens (26 KB per token), one conversation up to 524288 of 524288 tokens
@@ -1328,7 +1328,7 @@ kapitsa serve on port 1234, started 2026-12-18 11:06:08
 [kapitsa] RMSNorm weights zero-centred (indexer norm mean 0.13): read as 1 + w
 [kapitsa] MTP head loaded in 0 ms (drafts over ids < 32768 + specials)
 [kapitsa] prewarmed 100 prefill pipelines in 2 ms
-[kapitsa] loaded /Users/max/.cache/kapitsa/models/nace-ai--Qwen4-35B-A3B-MLX-4bit: Qwen3.8-Flash-Next, 40 layers (10 attention), 21.6 GB of weights in 1855 ms; 4-bit group 64 86%, 8-bit group 64 14%, bf16 0%; n-gram table 160003584 x 128, 4-bit group 32, 12.8 GB mapped
+[kapitsa] loaded $HOME/.cache/kapitsa/models/nace-ai--Qwen4-35B-A3B-MLX-4bit: Qwen3.8-Flash-Next, 40 layers (10 attention), 21.6 GB of weights in 1855 ms; 4-bit group 64 86%, 8-bit group 64 14%, bf16 0%; n-gram table 160003584 x 128, 4-bit group 32, 12.8 GB mapped
 [kapitsa] tokenizer: 248044 tokens, 247587 merges, 33 added, split=qwen (167 ms)
 [kapitsa] GPU: Apple M5 Max, 40 cores
 [kapitsa] memory: 24.71 GB allocated (model, buffers, 3 slots' state), budget 53.4 GB (recommended working set 55.7 GB): KV room 28.72 GB = 1073746 tokens (26 KB per token), one conversation up to 524288 of 524288 tokens
