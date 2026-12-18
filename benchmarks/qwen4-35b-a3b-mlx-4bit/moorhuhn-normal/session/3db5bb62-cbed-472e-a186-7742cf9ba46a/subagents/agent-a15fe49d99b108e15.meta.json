@@ -1,0 +1,1 @@
+{"agentType":"claude","isBuiltIn":true,"launchedWithDefaults":true,"description":"Build procedural audio manager","toolUseId":"toolu_yCqTmwGu4rRHVDvAaMHi7XS2","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"nace-ai/Qwen4-35B-A3B-MLX-4bit","pickedEffortModel":"nace-ai/Qwen4-35B-A3B-MLX-4bit","modelNotNamed":true,"finished":true}
