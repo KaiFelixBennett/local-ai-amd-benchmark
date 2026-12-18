@@ -94,16 +94,16 @@ Dabei gefundene Fehler:
 - **Unerreichbarer Erfolg:** Einer verlangt eine Kette mit fünf Stationen, alle sechs Ketten haben drei.
 - **Herausforderungen:** Sechs sind in der Konfiguration angelegt, keine wird benutzt. Das Feld dafür im HUD bleibt leer.
 
-## Bewertung: 28 von 40, bestätigt
+## Bewertung: 25 von 40, Vorschlag
 
 | Kriterium | Punkte | Grund |
 |---|--:|---|
-| Spielgefühl | 7 | Flüssig und mit viel Rückmeldung: Serien, Mehrfachtreffer, Kettenreaktionen, zwölf Ereignisse, ein Boss je Karte, und die Wertung kommt von selbst. Abzug: Der Zeitbonus wirkt nicht, die Schwierigkeit sieht nur Fehlschüsse, nach einem Neustart zählt jeder Treffer als Trickshot, und Esc öffnet die Pause, beendet sie aber nicht. |
-| Präsentation | 6 | Aufgeräumte, einheitliche Menüs, drei Schauplätze mit eigener Stimmung und Vögel mit Charakter. Abzug: flache, einfache Kulisse mit sichtbarer Schnittkante in den Hügeln, der Boss verdeckt seine Lebensleiste, die Wertung zeigt „×8 (41.28475000000006)“. Texte wie „VERSTECKTE OBJEKTE DECKEND!“ sind holprig und bleiben auch auf Englisch deutsch. |
+| Spielgefühl | 5 | Läuft flüssig und gibt Rückmeldung, fesselt im direkten Vergleich aber am wenigsten von allen fertigen Moorhuhn-Läufen. Vorhanden sind Serien, Mehrfachtreffer, Kettenreaktionen, zwölf Ereignisse, ein Boss je Karte, und die Wertung kommt von selbst. Abzug: Der Zeitbonus wirkt nicht, die Schwierigkeit sieht nur Fehlschüsse, nach einem Neustart zählt jeder Treffer als Trickshot, und Esc öffnet die Pause, beendet sie aber nicht. |
+| Präsentation | 5 | Aufgeräumte, einheitliche Menüs. Die Spielszene ist aber die schwächste der fertigen Moorhuhn-Läufe: eine große leere Himmelsfläche, darunter flache, einfache Hügel mit sichtbarer Schnittkante. Dazu: der Boss verdeckt seine Lebensleiste, die Wertung zeigt „×8 (41.28475000000006)“. Texte wie „VERSTECKTE OBJEKTE DECKEND!“ sind holprig und bleiben auch auf Englisch deutsch. |
 | Codequalität | 7 | Klare Schichten mit Spielregeln ohne Phaser, kein `any`, Typprüfung, Lint und Build ohne Befund, 117 Unittests in 10 Dateien, maßvolle Dateigrößen. Abzug: `GameScene.ts` trägt mit 1 191 Zeilen zu viel, genau dort sitzen die Fehler, und kein Test deckt sie ab. 55 Dateien verfehlen die eigene Formatvorgabe. |
 | Umfang | 8 | Sechs Modi, drei Schauplätze, drei Bosse, zehn Zielarten, zwölf Ereignisse, sechs Kettenreaktionen, elf Erfolge, Kosmetik, Statistiken, Highscores, Tagesaufgabe, Tutorial, Deutsch und Englisch, Rot-Grün-Modus. Abzug: Die Herausforderungen sind angelegt, aber nicht eingebaut, das Gamepad ist nicht eingeschaltet, ein Erfolg ist unerreichbar. |
 
-Gespielt hat ein Skript, das fast immer genau trifft. Der Betreiber hat die Bewertung am 17.12.2026 bestätigt.
+Gespielt hat ein Skript, das fast immer genau trifft. Am 17.12.2026 hatte der Betreiber 28 Punkte bestätigt, mit 7 für Spielgefühl und 6 für Präsentation. Im Vergleich mit dem Lauf von Mistral 5 Nano ordnete er das Ergebnis am 18.12.2026 unter allen anderen fertigen Moorhuhn-Läufen ein. Deshalb stehen dort jetzt je 5. Code und Umfang sind unverändert.
 
 ## Zu den Protokolldateien
 

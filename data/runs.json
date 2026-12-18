@@ -629,14 +629,14 @@
    "dateien_test": 10,
    "zeilen_test": 1183
   },
-  "quality": 28,
+  "quality": 25,
   "quality_scale": 40,
   "rubric": {
-   "game_feel": 7,
-   "presentation": 6,
+   "game_feel": 5,
+   "presentation": 5,
    "code_quality": 7,
    "scope": 8,
-   "status": "confirmed"
+   "status": "proposal"
   },
   "spec": "Paiton-Q4-35B-Draft, 7 Tokens Vorgriff",
   "build": "Paiton r2.3 (vLLM 0.29.0, ROCm 10)",

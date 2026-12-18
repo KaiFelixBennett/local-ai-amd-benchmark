@@ -302,7 +302,7 @@ Their speed is the median over every response of 200 tokens or more in that log.
 | **Radeon AI PRO R9700 · Threadripper, CachyOS** | | | | | |
 | DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | **33** ✓ | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi) |
 | DeepSeek-V4.1-Flash-1214<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **31.14** | **31** ✓ | 9 | [log](evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1214/en?lauf=deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi) |
-| Qwen4-35B-A3B<br><sub>W4A8 · Paiton</sub> | Moorhuhn | **200.34** | **28** ✓ | 10 | [log](evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/qwen4-35b-a3b/en?lauf=qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi) |
+| Qwen4-35B-A3B<br><sub>W4A8 · Paiton</sub> | Moorhuhn | **200.34** | 25 | 10 | [log](evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/qwen4-35b-a3b/en?lauf=qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi) |
 | Mistral 5 Nano Preview<br><sub>MXFP4 · radiance</sub> | Moorhuhn | **64.73** | 27 | 4 | [log](evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) · [notes](benchmarks/nemochonk-nano-95b/moorhuhn-radiance-r9700-cachyos-pi/LAUF.md) |
 
 <sub><b>Decode</b> median in t/s · <b>Quality</b> rubric of four criteria with 10 points each (game feel, presentation, code quality, scope), ✓ confirmed, — not assessed yet, the others are proposals · <b>Tests</b> files named <code>*.test.*</code> in the delivered project · <b>page</b> the model page with video, playable build and the reason behind every rubric point.<br>
@@ -354,17 +354,17 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/chart/field-dark.svg">
-  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second, on a logarithmic axis, against quality on a rubric from 0 to 40. Filled points are agent runs, hollow points synthetic sweeps, teal for the Radeon AI PRO R9700, pink for the R9700 in the CachyOS machine, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next on Moorhuhn at 21.76 t/s and 34 points, DeepSeek-V4.1-Flash-1017 at 30.65 t/s and 33 points, the Halogen run at 38.28 t/s and 32 points, the Strata run on the RTX 5080 at 79.54 t/s and 29 points and Qwen4-35B-A3B with Paiton at 200.34 t/s and 28 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
+  <img src="media/chart/field-light.svg" width="880" alt="Scatter chart of decode speed in tokens per second, on a logarithmic axis, against quality on a rubric from 0 to 40, for the runs on Moorhuhn. Points are teal for the Radeon AI PRO R9700, pink for the R9700 in the CachyOS machine, violet for the GeForce RTX 5080 and orange for the AMD AI MAX 395. A dashed Pareto front joins Qwen3.8-Flash-Next at 21.76 t/s and 34 points, DeepSeek-V4.1-Flash-1017 at 30.65 t/s and 33 points, the Halogen run at 38.28 t/s and 32 points, the Strata run on the RTX 5080 at 79.54 t/s and 29 points and Qwen4-35B-A3B with Paiton at 200.34 t/s and 25 points. A dotted line marks Sonnet 5 in the cloud at 30 points.">
 </picture>
 </div>
 
-<sub>Filled points are agent runs, hollow points synthetic sweeps, a different measurement. The dashed line is the Pareto front of the agent runs, the runs no other agent run beats on both axes: Qwen3.8-Flash-Next on Moorhuhn with llama.cpp (21.76 t/s, 34), DeepSeek-V4.1-Flash-1017 on Abyss (30.65 t/s, 33), Qwen3.8-Flash-Next with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29), and Qwen4-35B-A3B with Paiton (200.34 t/s, 28). The speed axis is logarithmic. Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
+<sub>Only the runs on Moorhuhn: the Clair Obscure runs answered another prompt, so their scores do not belong on the same axis. The dashed line is the Pareto front, the runs no other run in the chart beats on both axes: Qwen3.8-Flash-Next with llama.cpp (21.76 t/s, 34), DeepSeek-V4.1-Flash-1017 on Abyss (30.65 t/s, 33), Qwen3.8-Flash-Next with Halogen (38.28 t/s, 32) and with Strata on the RTX 5080 (79.54 t/s, 29), and Qwen4-35B-A3B with Paiton (200.34 t/s, 25, a proposal so far). The speed axis is logarithmic. Drawn from <code>data/runs.json</code> by <code>scripts/make_chart.py</code>, so the picture cannot drift from the data.</sub>
 
 > [!IMPORTANT]
 > **There is no overall ranking here.** Any weighting of speed against quality is an opinion, so
 > this repository does not publish a total score. Decode t/s follows model size, memory bandwidth
 > and speculation settings, not how good a model is. Quality is a rubric scored by a person, with
-> a written reason for every point on the model pages; ten scores are confirmed, the others are
+> a written reason for every point on the model pages; nine scores are confirmed, the others are
 > proposals.
 
 ## One prompt, 13 h 35 min
@@ -834,7 +834,7 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 
 | Gap | Affects | Status |
 |---|---|---|
-| **Confirmed quality scores** | ten of nineteen scored runs | Ten rubric scores are confirmed, the others are proposals. |
+| **Confirmed quality scores** | nine of nineteen scored runs | Nine rubric scores are confirmed, the others are proposals. |
 | **Energy** | both machines | Not measured. Needs a wall meter or `amdsmi` sampling. |
 | **The same quant on both machines** | any hardware comparison | Without it there is no true head to head, only two lists. |
 | **Agent logs for Laguna S 2.1 and Qwen3.5-122B-A10B** | AMD AI MAX 395 | Both have builds and synthetic sweeps but no agent log, so neither can join the Pareto front. |
