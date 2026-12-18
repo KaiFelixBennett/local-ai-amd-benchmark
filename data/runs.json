@@ -163,11 +163,11 @@
    "dateien_test": 10,
    "zeilen_test": 1398
   },
-  "quality": 34,
+  "quality": 32,
   "quality_scale": 40,
   "rubric": {
    "game_feel": 9,
-   "presentation": 9,
+   "presentation": 7,
    "code_quality": 7,
    "scope": 9,
    "status": "confirmed"
@@ -561,11 +561,11 @@
    "dateien_test": 9,
    "zeilen_test": 704
   },
-  "quality": 31,
+  "quality": 32,
   "quality_scale": 40,
   "rubric": {
    "game_feel": 8,
-   "presentation": 8,
+   "presentation": 9,
    "code_quality": 6,
    "scope": 9,
    "status": "confirmed"
@@ -629,14 +629,14 @@
    "dateien_test": 10,
    "zeilen_test": 1183
   },
-  "quality": 28,
+  "quality": 25,
   "quality_scale": 40,
   "rubric": {
-   "game_feel": 7,
-   "presentation": 6,
+   "game_feel": 5,
+   "presentation": 5,
    "code_quality": 7,
    "scope": 8,
-   "status": "confirmed"
+   "status": "proposal"
   },
   "spec": "Paiton-Q4-35B-Draft, 7 Tokens Vorgriff",
   "build": "Paiton r2.3 (vLLM 0.29.0, ROCm 10)",
@@ -665,6 +665,73 @@
   "largest_prompt_tokens": 54640,
   "wall_minutes": 29,
   "datum": "2026-12-17"
+ },
+ {
+  "slug": "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi",
+  "model": "NemoChonk-Nano-95B-A7B-Preview",
+  "quant": "MXFP4 (Trunk IQ8R)",
+  "engine": "radiance",
+  "hw": "r9700-cachyos",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "max",
+  "decode": {
+   "median": 64.73,
+   "p10": 53.21,
+   "p90": 86.65,
+   "peak": 100.76,
+   "n": 127
+  },
+  "prefill": {
+   "median": 1877.88,
+   "max": 2182.71,
+   "n": 9,
+   "min_new_tokens": 8000
+  },
+  "tokens": 166189,
+  "fixes": null,
+  "code": {
+   "dateien": 32,
+   "zeilen_quelle": 3524,
+   "dateien_test": 4,
+   "zeilen_test": 181
+  },
+  "quality": 27,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 8,
+   "presentation": 8,
+   "code_quality": 5,
+   "scope": 6,
+   "status": "proposal"
+  },
+  "spec": "MTP, 2 Tokens Vorgriff",
+  "build": "radiance PR 1394 @ bbf93b2 (ROCm 10.2)",
+  "ctx": 262144,
+  "kv": "bf16",
+  "ub": null,
+  "media": null,
+  "source": "Mitschrift von llm-meter, einem Messpunkt auf dem Inferenzrechner direkt vor radiance: requests.jsonl mit einer Zeile je Anfrage, 127 von 274 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen auf dem Rechner der Läufe mit DeepSeek-V4.1-Flash und Qwen4-35B-A3B, diesmal mit NemoChonk-Nano-95B-A7B-Preview von Mistral und radiance. Ein Teil der Experten liegt im Arbeitsspeicher. Agent pi 1.6.0 auf dem Windows-PC, angebunden über einen SSH-Tunnel. Eine Sitzung am 18.12.2026, fertig gemeldet nach 69,8 Minuten Arbeit mit einer einzigen Eingabe. Am Ende 16 von 16 Tests grün, Lint, Typprüfung und Build sauber. Mit 3 524 Zeilen der kürzeste gewertete Moorhuhn-Lauf; mehrere Vogelarten springen wegen einer verwechselten Zeiteinheit über den Schirm.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
+   "sha256": "30139e69f5a8c5e1be9a2f9bf38eb81582e04f730b97bbcff55ecf12fd45ec8a",
+   "bytes": 96000,
+   "antworten_gesamt": 274,
+   "gewertet": 127,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: Tokens nach dem ersten (output minus 1) geteilt durch decodeS; Prefill je Anfrage: neue Prompt-Tokens (prompt minus reused) geteilt durch ttftS, die Zeit bis zum ersten Token; gewertet ab 8000 neuen Tokens je Anfrage. Gemessen am Messpunkt vor dem Server, nicht in der Engine."
+  },
+  "tokens_all": 178087,
+  "responses_all": 274,
+  "requests": 274,
+  "gpu_minutes": {
+   "decode": 40.8,
+   "prefill": 26.4
+  },
+  "largest_prompt_tokens": 128554,
+  "wall_minutes": 70,
+  "datum": "2026-12-18"
  },
  {
   "slug": "qwen38-flashnext-clairobscure-evox2",

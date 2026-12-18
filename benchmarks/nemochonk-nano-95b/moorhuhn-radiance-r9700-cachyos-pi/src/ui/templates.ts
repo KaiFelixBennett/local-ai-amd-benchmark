@@ -1,0 +1,90 @@
+import { ACHIEVEMENTS, CHALLENGES, CROSSHAIRS, MAPS, MODES, TARGETS } from '../config';
+import type { HudState, RoundResult, SaveData } from '../types';
+
+export interface TemplateContext {
+  t: (key: string, values?: Record<string, string | number>) => string;
+  save: SaveData;
+  selectedMode: keyof typeof MODES;
+  selectedMap: keyof typeof MAPS;
+  result?: RoundResult;
+  hud?: HudState;
+  debug?: boolean;
+}
+
+const brand = (t: TemplateContext['t']): string => `<div class="brand"><span class="brand-mark">✦</span><div><strong>${t('game.title')}</strong><small>${t('game.subtitle')}</small></div></div>`;
+
+const topActions = (c: TemplateContext): string => `<div class="top-actions"><button class="icon-button" data-action="language" title="${c.t('settings.language')}">${c.save.settings.language === 'de' ? 'DE' : 'EN'}</button><button class="icon-button" data-action="fullscreen" title="${c.t('menu.fullscreen')}">⛶</button></div>`;
+
+const nav = (c: TemplateContext, active = ''): string => `<nav class="main-nav">${[
+  ['play', 'menu.play'], ['modes', 'menu.modes'], ['maps', 'menu.maps'], ['howto', 'menu.howto'], ['settings', 'menu.settings'], ['stats', 'menu.stats'], ['progress', 'menu.progress'], ['scores', 'menu.scores'], ['credits', 'menu.credits'],
+].map(([action, key]) => `<button class="nav-link ${active === action ? 'active' : ''}" data-action="${action}">${c.t(key)}</button>`).join('')}</nav>`;
+
+const page = (c: TemplateContext, title: string, content: string, active = ''): string => `<div class="page-shell"><header class="page-header">${brand(c.t)}${topActions(c)}</header>${nav(c, active)}<main class="page-panel"><div class="page-title"><span class="eyebrow">${c.t('ui.archive')}</span><h2>${title}</h2></div>${content}</main><footer class="page-footer"><span>✦ ${c.t('game.tagline')}</span><span>v1.0 · LOCAL SAVE</span></footer></div>`;
+
+const range = (c: TemplateContext, key: string, label: string, min: number, max: number, step: number): string => `<label class="setting-row"><span>${c.t(label)}</span><input type="range" data-setting="${key}" min="${min}" max="${max}" step="${step}" value="${c.save.settings[key as keyof typeof c.save.settings] as number}" /><output>${Math.round((c.save.settings[key as keyof typeof c.save.settings] as number) * 100)}%</output></label>`;
+
+const toggle = (c: TemplateContext, key: string, label: string): string => `<label class="toggle-row"><span>${c.t(label)}</span><input type="checkbox" data-setting="${key}" ${c.save.settings[key as keyof typeof c.save.settings] ? 'checked' : ''} /><i></i></label>`;
+
+export function menuTemplate(c: TemplateContext): string {
+  const level = c.save.level;
+  return `<section class="start-screen">${brand(c.t)}<div class="start-top">${topActions(c)}</div><div class="hero-copy"><span class="eyebrow">${c.t('ui.originalArcade')}</span><h1>${c.t('game.title')}<span>${c.t('game.subtitle')}</span></h1><p>${c.t('game.tagline')}</p><div class="hero-actions"><button class="primary-button big" data-action="play">${c.t('menu.play')}<b>→</b></button><button class="secondary-button" data-action="howto">${c.t('menu.howto')}</button></div><div class="hero-chips"><span>${c.t('ui.modesCount')}</span><span>${c.t('ui.mapsCount')}</span><span>${c.t('ui.infinite')}</span></div></div><aside class="menu-card"><div class="menu-card-label">${c.t('ui.menuMotto')}</div>${nav(c)}<div class="player-strip"><span class="level-badge">${level}</span><div><strong>${c.t('common.level')} ${level}</strong><small>${c.save.xp} XP · ${c.save.feathers} ${c.t('common.feathers')}</small></div></div></aside><div class="start-footer"><span>${c.t('ui.procedural')}</span><span>${c.t('ui.controls')}</span></div></section>`;
+}
+
+export function modesTemplate(c: TemplateContext): string {
+  const cards = Object.entries(MODES).filter(([id]) => id !== 'tutorial').map(([id, mode]) => `<button class="mode-card ${c.selectedMode === id ? 'selected' : ''}" data-action="select-mode" data-id="${id}" style="--accent:${mode.color}"><span class="mode-number">0${Object.keys(MODES).indexOf(id) + 1}</span><strong>${c.t(mode.nameKey)}</strong><p>${c.t(mode.descriptionKey)}</p><small>${mode.duration ? `${mode.duration} ${c.t('ui.seconds')}` : c.t('ui.endless')} · ${mode.comboWindow}s COMBO</small></button>`).join('');
+  return page(c, c.t('menu.modes'), `<div class="mode-grid">${cards}</div><div class="panel-actions"><button class="secondary-button" data-action="menu">${c.t('menu.back')}</button><button class="primary-button" data-action="start">${c.t('menu.play')} →</button></div>`);
+}
+
+export function mapsTemplate(c: TemplateContext): string {
+  const cards = Object.entries(MAPS).map(([id, map]) => `<button class="map-card ${c.selectedMap === id ? 'selected' : ''}" data-action="select-map" data-id="${id}"><div class="map-visual map-${id}"><span class="map-sun"></span><span class="map-hill"></span><span class="map-reed">///</span><b>${id === 'bog' ? '☀' : id === 'cliffs' ? '♜' : '☾'}</b></div><div class="map-card-copy"><span class="eyebrow">${c.t('ui.location')} 0${Object.keys(MAPS).indexOf(id) + 1}</span><strong>${c.t(map.nameKey)}</strong><p>${c.t(map.descriptionKey)}</p></div></button>`).join('');
+  return page(c, c.t('menu.maps'), `<div class="map-grid">${cards}</div><div class="panel-actions"><button class="secondary-button" data-action="menu">${c.t('menu.back')}</button><button class="primary-button" data-action="start">${c.t('menu.play')} →</button></div>`);
+}
+
+export function howtoTemplate(c: TemplateContext): string {
+  const targets = (Object.keys(TARGETS) as (keyof typeof TARGETS)[]).filter((kind) => !kind.startsWith('boss-')).map((kind) => `<div class="target-chip"><i style="background:${TARGETS[kind].color}"></i><span>${c.t(TARGETS[kind].nameKey)}</span></div>`).join('');
+  return page(c, c.t('howto.title'), `<div class="howto-grid"><div class="instruction-card"><b>01</b><h3>${c.t('howto.aimTitle')}</h3><p>${c.t('howto.aimText')}</p></div><div class="instruction-card"><b>02</b><h3>${c.t('howto.comboTitle')}</h3><p>${c.t('howto.comboText')}</p></div><div class="instruction-card"><b>03</b><h3>${c.t('howto.worldTitle')}</h3><p>${c.t('howto.worldText')}</p></div></div><div class="target-list">${targets}</div><div class="panel-actions"><button class="secondary-button" data-action="menu">${c.t('menu.back')}</button><button class="primary-button" data-action="tutorial">${c.t('mode.tutorial')} →</button></div>`);
+}
+
+export function settingsTemplate(c: TemplateContext): string {
+  const s = c.save.settings;
+  return page(c, c.t('settings.title'), `<div class="settings-grid"><section class="settings-section"><h3>${c.t('settings.audio')}</h3>${range(c, 'masterVolume', 'settings.master', 0, 1, .05)}${range(c, 'musicVolume', 'settings.music', 0, 1, .05)}${range(c, 'sfxVolume', 'settings.sfx', 0, 1, .05)}${range(c, 'ambientVolume', 'settings.ambient', 0, 1, .05)}</section><section class="settings-section"><h3>${c.t('settings.video')}</h3><label class="setting-row"><span>${c.t('settings.quality')}</span><select data-setting="quality"><option value="low" ${s.quality === 'low' ? 'selected' : ''}>Low</option><option value="medium" ${s.quality === 'medium' ? 'selected' : ''}>Medium</option><option value="high" ${s.quality === 'high' ? 'selected' : ''}>High</option></select></label>${range(c, 'screenshake', 'settings.shake', 0, 1, .05)}${range(c, 'particles', 'settings.particles', 0, 1, .05)}${range(c, 'crosshairSize', 'settings.crosshair', .6, 1.6, .1)}<label class="setting-row"><span>${c.t('settings.color')}</span><select data-setting="crosshairColor">${CROSSHAIRS.map((crosshair) => `<option value="${crosshair.color}" ${s.crosshairColor === crosshair.color ? 'selected' : ''}>${crosshair.name}</option>`).join('')}</select></label></section><section class="settings-section"><h3>${c.t('settings.access')}</h3>${toggle(c, 'colorBlind', 'settings.colorBlind')}${toggle(c, 'highContrast', 'settings.contrast')}${toggle(c, 'reducedMotion', 'settings.motion')}${toggle(c, 'reducedFlashes', 'settings.flashes')}${toggle(c, 'showFps', 'FPS / Debug (DEV)')}<label class="setting-row"><span>${c.t('settings.language')}</span><select data-setting="language"><option value="de" ${s.language === 'de' ? 'selected' : ''}>Deutsch</option><option value="en" ${s.language === 'en' ? 'selected' : ''}>English</option></select></label></section></div><div class="panel-actions"><button class="secondary-button" data-action="settings-back">${c.t('menu.back')}</button><span class="save-note">✓ ${c.t('settings.save')}</span></div>`);
+}
+
+export function statsTemplate(c: TemplateContext): string {
+  const s = c.save.stats;
+  const accuracy = s.shots ? (s.hits / s.shots * 100).toFixed(1) : '0.0';
+  const cards = [[c.t('stats.rounds'), s.rounds], [c.t('stats.accuracy'), `${accuracy}%`], [c.t('stats.perfect'), s.perfectHits], [c.t('stats.bestCombo'), s.bestCombo], [c.t('stats.bestScore'), s.bestScore], [c.t('stats.chains'), s.chainReactions], [c.t('stats.bosses'), s.bossesDefeated], [c.t('stats.gold'), s.goldHits]] as const;
+  return page(c, c.t('stats.title'), `<div class="stats-grid">${cards.map(([label, value]) => `<div class="stat-card"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div><div class="wide-card"><h3>${c.t('stats.lifetime')}</h3><p>${c.t('stats.lifetimeText', { minutes: Math.floor(s.playTime / 60), shots: s.shots, hidden: s.hiddenObjects })}</p></div>`);
+}
+
+export function progressTemplate(c: TemplateContext): string {
+  const achievements = ACHIEVEMENTS.map((achievement) => `<div class="achievement ${c.save.achievements.includes(achievement.id) ? 'earned' : ''}"><span>${c.save.achievements.includes(achievement.id) ? '✦' : '◇'}</span><div><strong>${c.t(achievement.nameKey)}</strong><small>${c.t(achievement.descriptionKey)}</small></div></div>`).join('');
+  const challenges = CHALLENGES.map((challenge) => `<div class="challenge-row"><span>${c.t(challenge.nameKey)}</span><div class="progress-track"><i style="width:${Math.min(100, (c.save.challenges[challenge.id] ?? 0) / challenge.target * 100)}%"></i></div><b>${c.save.challenges[challenge.id] ?? 0}/${challenge.target}</b></div>`).join('');
+  const crosshairs = CROSSHAIRS.map((crosshair) => `<button class="crosshair-choice ${c.save.selectedCrosshair === crosshair.id ? 'selected' : ''} ${c.save.level < crosshair.unlockLevel ? 'locked' : ''}" data-action="select-crosshair" data-id="${crosshair.id}" ${c.save.level < crosshair.unlockLevel ? 'disabled' : ''}><i style="border-color:${crosshair.color}"></i><span>${crosshair.name}</span><small>${c.save.level < crosshair.unlockLevel ? `Level ${crosshair.unlockLevel}` : c.t('progress.free')}</small></button>`).join('');
+  return page(c, c.t('progress.title'), `<div class="progress-hero"><span class="level-badge large">${c.save.level}</span><div><h3>${c.t('common.level')} ${c.save.level}</h3><div class="progress-track"><i style="width:${c.save.xp % 1000 / 10}%"></i></div><p>${c.save.xp % 1000}/1000 XP · ${c.save.feathers} ${c.t('common.feathers')}</p></div></div><h3 class="section-heading">${c.t('progress.achievements')}</h3><div class="achievement-grid">${achievements}</div><h3 class="section-heading">${c.t('progress.challenges')}</h3><div class="challenge-list">${challenges}</div><h3 class="section-heading">${c.t('progress.crosshairs')}</h3><div class="crosshair-grid">${crosshairs}</div><h3 class="section-heading">${c.t('progress.hud')}</h3><div class="crosshair-grid"><button class="crosshair-choice ${c.save.selectedHud === 'classic' ? 'selected' : ''}" data-action="select-hud" data-id="classic"><span>Classic HUD</span></button><button class="crosshair-choice ${c.save.selectedHud === 'minimal' ? 'selected' : ''}" data-action="select-hud" data-id="minimal"><span>${c.t('progress.minimal')}</span></button></div><h3 class="section-heading">${c.t('progress.weapon')}</h3><div class="crosshair-grid"><button class="crosshair-choice ${c.save.selectedWeapon === 'classic' ? 'selected' : ''}" data-action="select-weapon" data-id="classic"><span>Classic</span></button><button class="crosshair-choice ${c.save.selectedWeapon === 'mint' ? 'selected' : ''} ${c.save.level < 2 ? 'locked' : ''}" data-action="select-weapon" data-id="mint" ${c.save.level < 2 ? 'disabled' : ''}><span>${c.t('progress.mint')}</span><small>${c.save.level < 2 ? `Level 2` : c.t('progress.free')}</small></button></div>`);
+}
+
+export function scoresTemplate(c: TemplateContext): string {
+  const entries = Object.entries(c.save.highscores).flatMap(([key, scores]) => scores.map((score) => ({ key, ...score }))).sort((a, b) => b.score - a.score).slice(0, 20);
+  return page(c, c.t('scores.title'), entries.length ? `<div class="score-table"><div class="score-table-head"><span>${c.t('scores.rank')}</span><span>${c.t('scores.player')}</span><span>${c.t('scores.modeMap')}</span><span>${c.t('scores.points')}</span></div>${entries.map((entry, index) => `<div class="score-row"><b>${index + 1}</b><span>${entry.rank} · ${entry.date.slice(0, 10)}</span><span>${c.t(MODES[entry.mode].nameKey)} / ${c.t(MAPS[entry.map].nameKey)}</span><strong>${entry.score.toLocaleString()}</strong></div>`).join('')}</div>` : `<div class="empty-state"><span>✦</span><h3>${c.t('common.none')}</h3><p>${c.t('scores.emptyText')}</p><button class="primary-button" data-action="play">${c.t('menu.play')}</button></div>`);
+}
+
+export function creditsTemplate(c: TemplateContext): string {
+  return page(c, c.t('credits.title'), `<div class="credits-hero"><span class="brand-mark huge">✦</span><h3>${c.t('game.title')} – ${c.t('game.subtitle')}</h3><p>${c.t('credits.intro')}</p></div><div class="credits-grid"><div><h3>${c.t('credits.designTitle')}</h3><p>${c.t('credits.designText')}</p></div><div><h3>${c.t('credits.techTitle')}</h3><p>${c.t('credits.techText')}</p></div><div><h3>${c.t('credits.assetsTitle')}</h3><p>${c.t('credits.assetsText')}</p></div><div><h3>${c.t('credits.thanksTitle')}</h3><p>${c.t('credits.thanksText')}</p></div></div>`);
+}
+
+export function gameTemplate(c: TemplateContext): string {
+  const debug = c.debug ? '<div id="hud-debug" class="debug-panel">DEV DEBUG</div>' : '';
+  return `<div class="game-hud ${c.save.selectedHud === 'minimal' ? 'hud-minimal' : ''} ${c.save.selectedWeapon === 'mint' ? 'weapon-mint' : ''}"><div class="hud-top-left"><div class="hud-time"><span>${c.t('hud.time')}</span><strong id="hud-time">02:00</strong></div><div class="hud-score"><span>${c.t('hud.score')}</span><strong id="hud-score">0</strong></div></div><div class="hud-top-center"><div id="hud-event" class="hud-event hidden"></div><div id="hud-boss" class="boss-hud hidden"><span id="hud-boss-name"></span><div class="boss-track"><i id="hud-boss-fill"></i></div></div></div><div class="hud-top-right"><button class="hud-icon" data-action="pause" aria-label="${c.t('menu.pause')}">Ⅱ</button></div><div class="combo-hud"><span id="hud-combo">0</span><small>${c.t('hud.combo')} · x<span id="hud-multiplier">1</span></small><div class="combo-track"><i id="hud-combo-fill"></i></div></div><div class="challenge-hud"><span>${c.t('hud.challenge')}</span><strong id="hud-challenge"></strong><div class="progress-track"><i id="hud-challenge-fill"></i></div></div><div class="phase-hud"><span id="hud-phase"></span><small id="hud-seed"></small></div><div class="ammo-hud"><div class="ammo-label"><span>${c.t('hud.ammo')}</span><b id="hud-weapon-state">${c.t('hud.ready')}</b><button class="reload-button" data-action="reload" aria-label="${c.t('hud.reload')}">↻</button></div><div id="hud-bullets" class="bullets"></div><div class="reload-track"><i id="hud-reload-fill"></i></div><small>${c.t('hud.rightClick')}</small></div>${debug}</div><div id="event-toast" class="event-toast hidden"></div>`;
+}
+
+export function resultsTemplate(c: TemplateContext): string {
+  const r = c.result;
+  if (!r) return '';
+  const targets = r.targetKinds.map((kind) => c.t(TARGETS[kind].nameKey)).join(' · ') || '—';
+  return `<div class="results-screen"><div class="results-card"><span class="eyebrow">${c.t('results.title')}</span><div class="result-rank rank-${r.rank}">${r.rank}</div><h2>${r.score.toLocaleString()}</h2><p class="result-score-label">${c.t('results.score')}</p>${r.personalBest ? `<div class="record-ribbon">✦ ${c.t('results.record')}</div>` : ''}<div class="result-stats"><div><span>${c.t('results.hits')}</span><b>${r.hits}</b></div><div><span>${c.t('results.misses')}</span><b>${r.misses}</b></div><div><span>${c.t('results.accuracy')}</span><b>${r.accuracy.toFixed(1)}%</b></div><div><span>${c.t('results.perfect')}</span><b>${r.perfectHits}</b></div><div><span>${c.t('results.combo')}</span><b>${r.maxCombo}</b></div><div><span>${c.t('results.best')}</span><b>${r.bestHit}</b></div><div><span>${c.t('results.reaction')}</span><b>${Math.round(r.averageReaction)} ms</b></div><div><span>${c.t('results.xp')}</span><b>+${r.xp}</b></div></div><div class="result-detail"><span>${c.t('results.location')}: <b>${c.t(MAPS[r.map].nameKey)}</b></span><span>${c.t('results.eventBonuses')}: <b>${r.eventBonuses}</b></span><span>${c.t('results.chains')}: <b>${r.chainReactions}</b></span></div><p class="result-targets">${targets}</p><div class="panel-actions"><button class="secondary-button" data-action="menu">${c.t('menu.back')}</button><button class="secondary-button" data-action="restart">${c.t('menu.restart')}</button><button class="primary-button" data-action="modes">${c.t('menu.modes')} →</button></div></div></div>`;
+}
+
+export function pauseTemplate(c: TemplateContext): string {
+  return `<div class="pause-screen"><div class="pause-card"><span class="eyebrow">PAUSE</span><h2>${c.t('menu.pause')}</h2><p>${c.t('game.tagline')}</p><button class="primary-button" data-action="resume">${c.t('menu.resume')}</button><button class="secondary-button" data-action="restart">${c.t('menu.restart')}</button><button class="secondary-button" data-action="settings">${c.t('menu.settings')}</button><button class="text-button danger" data-action="quit">${c.t('menu.quit')}</button></div></div>`;
+}
