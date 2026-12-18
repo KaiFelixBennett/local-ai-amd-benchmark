@@ -87,16 +87,16 @@ Geprüft am 17.12.2026 in einer frischen Kopie mit `npm ci`:
 
 Im Browser gespielt mit einem Skript: Blitz, Classic Hunt und Featherstorm bis zur Wertung, zwei Mini-Bosse, Tutorial, Pause, Lautstärkeregler, Sprachwechsel und Speicherstand. Keine Laufzeitfehler.
 
-## Bewertung: 31 von 40, bestätigt
+## Bewertung: 32 von 40, bestätigt
 
 | Kriterium | Punkte | Grund |
 |---|--:|---|
 | Spielgefühl | 8 | Abwechslungsreich und flüssig: sichtbare Flinte, Kettenreaktionen, zwölf Ereignisse, drei Bosse mit Phasen, und die Wertung kommt von selbst. Abzug: Jeder Fehlschuss kostet Zeit, eine Blitz-Runde mit acht Fehlschüssen war nach 43 statt 60 Sekunden vorbei. Und der Fortschritt ist zu schnell, eine einzige gute Runde hob das Profil von Level 1 auf 12. |
-| Präsentation | 8 | Sehr einheitliche Menüs mit Vorschaubildern der Schauplätze und eine stimmige gezeichnete Kulisse. Abzug: Nach einem Treffer liegen Punktetexte übereinander und sind kaum lesbar, das Banner des Bosses verdeckt seine eigene Lebensleiste, und als Icons dienen durchweg Emoji. Das Tutorial beginnt mit „Schritt 0 von 5“. |
+| Präsentation | 9 | Zusammen mit DeepSeek-V4.1-Flash-1017 die aufwendigste Spielszene aller Moorhuhn-Läufe, dazu sehr einheitliche Menüs mit Vorschaubildern der Schauplätze. Abzug: Nach einem Treffer liegen Punktetexte übereinander und sind kaum lesbar, das Banner des Bosses verdeckt seine eigene Lebensleiste, und als Icons dienen durchweg Emoji. Das Tutorial beginnt mit „Schritt 0 von 5“. |
 | Codequalität | 6 | Saubere Aufteilung in config, core, game und ui, kein `any`, Typprüfung, Lint, Formatprüfung und Build ohne Befund. Abzug: nur 45 Unittests, und vier Dateien sind viel zu groß: `styles.css` mit 3 487 Zeilen, `GameScene.ts` mit 2 761, `artCore.ts` mit 2 342, `gameUI.ts` mit 2 085. |
 | Umfang | 9 | Sieben Modi, vier Schauplätze, drei Bosse, 15 Zielarten, zwölf Ereignisse, acht Kettenreaktionen, 13 Erfolge, Kosmetik, Statistiken, Highscores, Tages-Challenge, Tutorial, Deutsch und Englisch, Rot-Grün-Modus, frei belegbare Tasten. Gamepad fehlt, war im Auftrag aber optional. |
 
-Gespielt hat ein Skript, das immer genau trifft. Wie es sich mit der Maus in der Hand anfühlt, ist damit nicht beurteilt. Der Betreiber hat die Bewertung am 17.12.2026 bestätigt.
+Gespielt hat ein Skript, das immer genau trifft. Wie es sich mit der Maus in der Hand anfühlt, ist damit nicht beurteilt. Der Betreiber hat die Bewertung am 17.12.2026 bestätigt. Am 18.12.2026 hob er die Präsentation nach einem direkten Vergleich aller Moorhuhn-Läufe von 8 auf 9.
 
 ## Zu den Protokolldateien
 
