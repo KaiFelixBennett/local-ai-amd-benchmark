@@ -54,8 +54,8 @@ Five log formats are read, and the script tells them apart by their lines:
              computed here. Server and engine log lie next to it as evidence
              but are not read, see note 7. Name the requests.jsonl to analyse it.
   llm-meter  a directory evidence/logs/<run>/ as well, but its requests.jsonl was
-             written by llm-meter.mjs, a small gateway in front of a vLLM server,
-             which reports no times per request itself. One JSON line per request:
+             written by llm-meter.mjs, a small gateway in front of vLLM, which
+             reports no times per request itself, or radiance. One JSON line per request:
                {"id": "chatcmpl-...", "at": "2026-12-17T12:16:42.915Z",
                 "status": 200, "prompt": 16834, "reused": 0, "output": 78,
                 "ttftS": 1.656, "decodeS": 0.4, "totalS": 2.056, ...}
@@ -165,7 +165,9 @@ BANDS = (1, 32, 512, 2048, 8000, 32768)   # lower bounds of the prefill bands, n
 #    answered but not sent by the agent. In the run of 17 December that is one: a replay of
 #    the failed compaction, sent by hand at 13:35:36 to test the corrected limit (see the
 #    run's LAUF.md). Requests with max_tokens 1, the watchdog's probes among them, are not
-#    recorded by the gateway at all.
+#    recorded by the gateway at all. The run on radiance of 18 December went through the same
+#    gateway and is read by the same rule; radiance prints rounded rates per response of its
+#    own, which serve as a cross-check only.
 PAUSE_SECONDS = 60
 METER_LEFT_OUT = {
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": ("chatcmpl-9d51f94994c26157",),

@@ -48,7 +48,7 @@ THEMES = {
 # Where each point's label sits, so nothing collides. dx/dy in px, anchor for text.
 LABELS = {
     # Below and right of its point, under the Sonnet 5 reference line.
-    "qwen38-27b-q4xl-moorhuhn-r9700":       ( 10,  26, "start",  "Qwen3.8-27B Q4_XL"),
+    "qwen38-27b-q4xl-moorhuhn-r9700":       ( -7,  26, "start",  "Qwen3.8-27B Q4_XL"),
     # Right of its point: DeepSeek-V4-Flash-0731 sits at the same quality to the left.
     "qwen36-27b-q6-moorhuhn-r9700":         ( 12,   5, "start",  "Qwen3.6-27B Q6 · disqualified"),
     "qwen38-27b-q6-clairobscure-r9700":     (-12,   5, "end",    "Qwen3.8-27B Q6"),
@@ -62,13 +62,15 @@ LABELS = {
     "laguna-s21-evox2":                     (-13,   5, "end",    "Laguna S 2.1"),
     # The RTX 5080 label sits above the Sonnet 5 line, the R9700 label below its point.
     "qwen38-flashnext-moorhuhn-strata-rtx5080": (4, -32, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
-    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (0, 25, "middle", "Qwen3.8-Flash-Next · Strata · R9700"),
-    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (0, 25, "middle", "Qwen4-35B-A3B · Paiton"),
+    "qwen38-flashnext-moorhuhn-strata-r9700-pi": (10, 32, "start", "Qwen3.8-Flash-Next · Strata · R9700"),
+    "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (20, 25, "middle", "Qwen4-35B-A3B · Paiton"),
+    # Below and left of its point, beside the Strata label.
+    "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (18, 26, "end",    "Mistral 5 Nano · radiance"),
     # High above its point, over the Halogen label.
     "deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi": (4, -45, "middle", "DeepSeek-V4.1-Flash-1017"),
     # Its point touches Qwen3.8-27B Q4_XL and has no room beside it: the label goes into the
     # free area below and a thin line joins the two, see LEADERS.
-    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (-4, 118, "start", "DeepSeek-V4.1-Flash-1214"),
+    "deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi": (-16, 118, "start", "DeepSeek-V4.1-Flash-1214"),
 }
 LEADERS = {"deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi"}
 
