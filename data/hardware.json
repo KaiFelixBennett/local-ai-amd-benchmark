@@ -205,5 +205,51 @@
   ],
   "aka": "die R9700 im Threadripper-Rechner unter CachyOS",
   "evidence": "evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/config/system.txt"
+ },
+ "mac-studio": {
+  "id": "mac-studio",
+  "name": "Mac Studio mit Apple M5 Max",
+  "short": "Mac Studio",
+  "color": "#b8c2d2",
+  "arch": "Apple M5 Max · 40 GPU-Kerne",
+  "memory": "64 GB Unified Memory",
+  "alloc": "53,4 GB Budget laut Kapitsa",
+  "price": null,
+  "specs": [
+   [
+    "Rechner",
+    "Mac Studio (Mac17,14)"
+   ],
+   [
+    "Chip",
+    "Apple M5 Max"
+   ],
+   [
+    "CPU",
+    "18 Kerne (6 Super, 12 Performance)"
+   ],
+   [
+    "GPU",
+    "40 Kerne"
+   ],
+   [
+    "Arbeitsspeicher",
+    "64 GB Unified Memory"
+   ],
+   [
+    "Budget",
+    "53,4 GB laut Kapitsa, empfohlen 55,7 GB"
+   ],
+   [
+    "System",
+    "macOS 27.0.1 (Build 26A434)"
+   ],
+   [
+    "Besonderheit",
+    "Rechner von Max; Server und Agent laufen auf demselben Gerät"
+   ]
+  ],
+  "aka": "der Mac Studio von Max",
+  "evidence": "benchmarks/qwen4-35b-a3b-mlx-4bit/README.md"
  }
 }

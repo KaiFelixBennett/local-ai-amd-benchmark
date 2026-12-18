@@ -29,12 +29,13 @@ Both need only Python 3. `parse_logs.py` checks each log against `SHA256SUMS` as
 | `logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/` | The capture of the run on the Abyss server, unedited: `requests.jsonl`, the measurement, plus server and engine log with times, `/v1/status` snapshots and the server's configuration. |
 | `logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/` | The run on vLLM with Paiton: `requests.jsonl`, the measurement, written by a gateway in front of the server, the engine log with times, the times of the watchdog, and in `config/` the start script, the gateway's source and the checksums of the weights. |
 | `logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/` | The run on radiance: `requests.jsonl`, the measurement, written by the same gateway, the engine log with times, `counters.log` with draft counters, VRAM and power once a minute, the times of the watchdog, and in `config/` the configuration, the start script and the gateway's source. |
+| `logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/`, `logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/` | The two runs on the Mac Studio with Kapitsa: `kapitsa.log`, the engine's own log, and `requests.jsonl`, built from it and the times of the Claude Code session by `scripts/kapitsa_timeline.py`. |
 | `reports/*.md` | Six measurement protocols: the two Strix Halo sweeps (Laguna S 2.1, Qwen3.5-122B-A10B), the R9700 quant evaluation, the R9700 production run, the R9700 decode depth comparison and the Qwen3.8-Flash-Next depth curve. |
 | `csv/*` | Ten files behind those reports: per task rows, `llama-bench` depth sweeps and their logs. |
 | `prompts/*.txt` | The two prompts every game came from, exactly as the models received them. |
 | `chats/*.md` | The chat transcript of the one run that has no server log. |
 | `vision/*.json` | Model answers to the image recognition test. The answer keys are not published. |
-| `SHA256SUMS` | Checksums of the 59 files under `logs/`, `reports/` and `csv/`. |
+| `SHA256SUMS` | Checksums of the 63 files under `logs/`, `reports/` and `csv/`. |
 
 The logs are `llama-server` telemetry: `print_timing` slot lines, load and config output, and
 the header the start script wrote above them. They carry no prompt text and no response text.
@@ -111,6 +112,17 @@ counts, and the engine's own medians are 63.0 t/s decode and 1,921 t/s prefill, 
 from the start of the service at 11:32:56 and so include 21 earlier requests. The watchdog asked 34
 times during the run with a limit of one token. In the files the home directory reads `$HOME`.
 
+The two Kapitsa runs on the Mac Studio, Qwen4-35B-A3B on 17 and 18 December, were contributed by Max.
+Kapitsa prints one line per answer with the prompt, its cached part, the prefill and the decode time,
+but no wall clock time. `scripts/kapitsa_timeline.py` takes the times from the agent's Claude Code
+session and writes `requests.jsonl` in the format above, with two more fields, `thread` and `time`.
+550 and 1,538 answers find their partner in the session token by token. 87 and 1 side requests of
+Claude Code, which the session does not record, get an estimated end between their neighbours; the 20
+lines after the OpenSpec run belong to another conversation and are left out. In the normal run three
+subagents worked next to the main thread, and up to three requests ran at once, so decode and prefill
+are summed over the requests running at the same time (note 10 in `parse_logs.py`, rule 9 in
+`verify_runs.py`). The session holds the whole conversation and is not published.
+
 ## Agent runs: figure to log
 
 | Run | Log | Decode median | n | Prefill median (requests) | Tokens, all responses | GPU time |
@@ -128,15 +140,17 @@ times during the run with a limit of one token. In the files the home directory 
 | DeepSeek-V4.1-Flash-1214 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 31.14 t/s | 368 | 1,056.42 t/s (60) | 682,305 | 465.3 min |
 | Qwen4-35B-A3B W4A8 · Paiton · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) | 200.34 t/s | 218 | 9,771.58 t/s (5) | 301,083 | 24.6 min |
 | NemoChonk-Nano-95B-A7B-Preview MXFP4 · radiance · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) | 64.73 t/s | 127 | 1,877.88 t/s (9) | 178,087 | 67.2 min |
+| Qwen4-35B-A3B MLX 4 bit · Kapitsa · Mac Studio · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl) | 145.00 t/s, summed | 427 | 1,946.74 t/s (59), summed | 1,109,035 | 326.1 min; the server computed for 143.4 |
+| Qwen4-35B-A3B MLX 4 bit · Kapitsa · OpenSpec · Mac Studio · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl) | 154.95 t/s | 979 | 2,184.79 t/s (23) | 1,119,126 | 132.1 min |
 
-Totals as `parse_logs.py` prints them: **3,542 responses** of 200 tokens or more,
-**5,564,418 tokens** in those responses and **5,760,668** over all responses, **65.6 h of GPU
-time** (52.9 h decode plus 12.7 h prefill, each rounded on its own).
+Totals as `parse_logs.py` prints them: **4,948 responses** of 200 tokens or more,
+**7,704,281 tokens** in those responses and **7,988,829** over all responses, **73.2 h of GPU
+time** (60.0 h decode plus 13.3 h prefill, each rounded on its own).
 
 Decode is the median over responses of **200 tokens or more**; shorter ones produce outliers of
 up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over
 requests with **8,000 new tokens or more**; the number of those requests stands in brackets. Percentiles are **nearest rank**, without interpolation. GPU time
-is decode plus prefill as timed by the server, for the runs on Paiton and radiance as timed by the gateway. Halogen logs no prefill rate; for its run the
+is decode plus prefill as timed by the server, for the runs on Paiton and radiance as timed by the gateway, for the Kapitsa runs as Kapitsa prints it; where requests ran at the same time, that sum counts the same minutes more than once. Halogen logs no prefill rate; for its run the
 prefill rate is the new prompt tokens (prompt minus cached) divided by the prefill time it
 reports. For every format but llama.cpp `parse_logs.py` also prints the prefill in six bands of
 new tokens per request, small requests included. On Halogen a request brings 654 new tokens in
@@ -153,7 +167,7 @@ SHA-256, so the mapping is explicit rather than inferred from the file name.
 
 | Claim in `README.md` | Source |
 |---|---|
-| Decode medians, percentiles, tokens and GPU time of the thirteen agent runs | the nine logs, the two Abyss `requests.jsonl` and those of the runs on Paiton and radiance, read by `scripts/parse_logs.py` |
+| Decode medians, percentiles, tokens and GPU time of the fifteen agent runs | the nine logs, the two Abyss `requests.jsonl` and those of the runs on Paiton, radiance and Kapitsa, read by `scripts/parse_logs.py` |
 | Test files and `fix_*` repair scripts per run | count `*.test.*` and `fix_*` files in [`../benchmarks/`](../benchmarks/) |
 | Finding 1: 33.69 against 33.45 t/s, 11 test files against none, 12 `fix_*` scripts | the two R9700 Moorhuhn logs; `benchmarks/qwen38-27b/moorhuhn-q4xl-xhigh/` and `benchmarks/qwen36-27b/moorhuhn-q6/` |
 | Finding 2: DFlash at 20.4, 27.9 and 8.1 t/s in the sweep; 8.56 t/s at acceptance 0.000 to 0.019 in a live agent session; on and off at `n_max 15` | [`laguna-s21-strix-halo-vulkan-benchmark.md`](reports/laguna-s21-strix-halo-vulkan-benchmark.md) §5.3, §5.8.1, §6.2b |
