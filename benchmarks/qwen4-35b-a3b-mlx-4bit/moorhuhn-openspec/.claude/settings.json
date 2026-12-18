@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "blockReadsOutsideWorkingDirectories": false,
+    "allow": [
+      "Artifact",
+      "Agent",
+      "Bash",
+      "Edit",
+      "EnterWorktree",
+      "ExitPlanMode",
+      "ExitWorktree",
+      "Glob",
+      "Grep",
+      "Monitor",
+      "NotebookEdit",
+      "PowerShell",
+      "Read",
+      "ShareOnboardingGuide",
+      "Skill",
+      "WebFetch",
+      "WebSearch",
+      "Workflow",
+      "Write"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0"
+  },
+  "autoCompactWindow": 150000
+}
