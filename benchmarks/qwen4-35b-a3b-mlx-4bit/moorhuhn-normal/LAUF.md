@@ -10,7 +10,7 @@
 | Reasoning | Kapitsa meldet `thinking: xhigh` |
 | Aufgabe | Moorhuhn |
 | Datum | 2026-12-18 |
-| Beigesteuert von | Max (`maxones25`), PR #13 |
+| Beigesteuert von | extern, PR #13 |
 | Rohprotokoll | `evidence/logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/` |
 
 Der Auftragstext ist derselbe wie bei allen Moorhuhn-Läufen, hier als `prompt.md`, Byte für Byte gleich. Er kam nicht eingefügt, sondern als Datei: Die einzige Eingabe war `/goal implement the prompt.md completely`.

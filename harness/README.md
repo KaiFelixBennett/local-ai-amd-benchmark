@@ -13,7 +13,10 @@ eingetragen ist.
    <https://code.visualstudio.com/docs/agent-customization/language-models>.
 
 Die Startzeilen der Server, mit denen hier gemessen wurde, stehen auf
-benchmark.securesight.ai unter „Modellkarten“, je Lauf einzeln zum Kopieren.
+benchmark.securesight.ai auf der Seite des jeweiligen Modells zum Kopieren.
+
+Wer nur einen eigenen Moorhuhn-Lauf beisteuern will, braucht diese Agenten nicht:
+Die drei Schritte stehen in [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ## Die drei Agenten
 
