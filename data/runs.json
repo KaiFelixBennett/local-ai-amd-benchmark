@@ -1296,14 +1296,20 @@
   "quant": "—",
   "hw": "cloud",
   "task": "Moorhuhn",
-  "kind": "offen",
+  "kind": "agent",
   "decode": null,
   "prefill": null,
   "tokens": null,
   "fixes": null,
-  "quality": null,
+  "quality": 38,
   "quality_scale": 40,
-  "rubric": null,
+  "rubric": {
+   "game_feel": 9,
+   "presentation": 10,
+   "code_quality": 9,
+   "scope": 10,
+   "status": "proposal"
+  },
   "spec": "—",
   "build": "—",
   "ctx": null,
@@ -1312,14 +1318,20 @@
   "cmd": null,
   "media": null,
   "source": "Cloud-Referenz in Claude Code mit Effort high, nicht im ULTRACODE-Modus: Das Sitzungsprotokoll zeigt Effort high in allen 230 Anfragen und keine Ultracode-Aktivierung. Arbeitszeit und Token sind aus dem Protokoll gerechnet.",
-  "note": "Cloud-Referenz. Bis zu sieben Agenten arbeiteten parallel und schrieben 1,33 Millionen Token in 1 h 52 min Arbeitszeit. Dazu kommen 1 h 42 min Wartezeit am Sitzungslimit des Claude-Abos (letzte Aktivität 09:38, frei ab 11:20), bis zum fertigen Spiel also 3 h 34 min. Das Artefakt ist hier noch nicht eingebunden.",
+  "note": "Cloud-Referenz. Bis zu sieben Agenten arbeiteten parallel und schrieben 1,33 Millionen Token in 1 h 52 min Arbeitszeit. Dazu kommen 1 h 42 min Wartezeit am Sitzungslimit des Claude-Abos (letzte Aktivität 09:38, frei ab 11:20), bis zum fertigen Spiel also 3 h 34 min.",
   "depth": null,
   "evidence": {
    "log": null,
    "regel": "Der Lauf ging über Claude Code. Es gibt kein Serverprotokoll, nur das Sitzungsprotokoll. Daraus stammen Arbeitszeit und Tokenzahl, eine Geschwindigkeit lässt sich nicht ausweisen."
   },
   "wall_minutes": 112,
-  "limit_wait_minutes": 102
+  "limit_wait_minutes": 102,
+  "code": {
+   "dateien": 173,
+   "zeilen_quelle": 49216,
+   "dateien_test": 17,
+   "zeilen_test": 3183
+  }
  },
  {
   "slug": "opus5-clairobscure",

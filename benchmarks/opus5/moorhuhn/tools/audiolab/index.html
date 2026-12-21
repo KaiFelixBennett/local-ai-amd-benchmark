@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Lab – Moorland Mayhem</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+        background: #1b2419;
+        color: #e8e4d0;
+        margin: 0;
+        padding: 12px 16px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 16px 0 6px;
+        color: #f2c14e;
+      }
+      button {
+        background: #33402f;
+        color: #e8e4d0;
+        border: 1px solid #5a6b52;
+        border-radius: 4px;
+        padding: 3px 7px;
+        margin: 2px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      button:hover {
+        background: #46573f;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 2px 12px 2px 0;
+      }
+      input[type='range'] {
+        width: 140px;
+      }
+      #status {
+        position: sticky;
+        top: 0;
+        background: #1b2419;
+        padding: 6px 0;
+        border-bottom: 1px solid #5a6b52;
+        z-index: 2;
+      }
+      #log {
+        background: #10160f;
+        padding: 8px;
+        max-height: 320px;
+        overflow: auto;
+        white-space: pre-wrap;
+        font:
+          11px/1.35 ui-monospace,
+          monospace;
+      }
+      table {
+        border-collapse: collapse;
+        font:
+          11px ui-monospace,
+          monospace;
+      }
+      td,
+      th {
+        padding: 1px 8px;
+        border-bottom: 1px solid #2c3829;
+        text-align: right;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      .bad {
+        color: #ff7a5c;
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 10;
+      }
+      #overlay button {
+        font-size: 24px;
+        padding: 20px 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Audio Lab</h1>
+    <div id="status">not unlocked</div>
+    <div id="app"></div>
+    <h2>Log</h2>
+    <div id="log"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

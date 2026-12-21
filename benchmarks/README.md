@@ -28,6 +28,7 @@ vorkommen, mit verschiedenen Aufgaben, Quantisierungen oder Reasoning-Stufen.
 | [`qwen4-35b-a3b-mlx-4bit/moorhuhn-normal`](qwen4-35b-a3b-mlx-4bit/moorhuhn-normal/) | Qwen4-35B-A3B | MLX 4 Bit, Server Kapitsa, Mac Studio | Moorhuhn | xhigh |
 | [`qwen4-35b-a3b-mlx-4bit/moorhuhn-openspec`](qwen4-35b-a3b-mlx-4bit/moorhuhn-openspec/) | Qwen4-35B-A3B | MLX 4 Bit, Server Kapitsa, Mac Studio | Moorhuhn, OpenSpec | xhigh |
 | [`opus5/clairobscure`](opus5/clairobscure/) | Opus 5 ULTRACODE | — | Clair Obscure | — |
+| [`opus5/moorhuhn`](opus5/moorhuhn/) | Opus 5 | — | Moorhuhn | high |
 | [`sonnet5/moorhuhn`](sonnet5/moorhuhn/) | Sonnet 5 | — | Moorhuhn | — |
 
 Jeder Ordner trägt eine `LAUF.md` mit Slug, Hardware, Datum und dem Verweis auf
@@ -59,5 +60,5 @@ npm run dev
 ```
 
 Die Aufträge, aus denen diese Projekte entstanden sind, liegen unter
-`evidence/prompts/`. Zwei Aufträge, einundzwanzig Läufe: derselbe Text ging an jedes
+`evidence/prompts/`. Zwei Aufträge, zweiundzwanzig Läufe: derselbe Text ging an jedes
 Modell.

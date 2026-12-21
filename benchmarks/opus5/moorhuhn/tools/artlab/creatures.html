@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Artlab – creatures, bosses, gun, particles</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px 16px 40px;
+        background: #11141b;
+        color: #e8e2d4;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+      }
+      h2 {
+        margin: 18px 0 4px;
+        font-size: 18px;
+        color: #ffd27a;
+      }
+      .sub {
+        color: #9aa3b5;
+        font-size: 12px;
+      }
+      .row-label {
+        margin: 8px 0 2px;
+        color: #c7cfdd;
+      }
+      .row-label .warn {
+        color: #ff6b6b;
+      }
+      .strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: flex-start;
+      }
+      canvas {
+        display: block;
+        border: 1px solid #2c3244;
+      }
+      nav a {
+        color: #8fd3ff;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="nav"></nav>
+    <div id="app"></div>
+    <script type="module" src="./creatures.ts"></script>
+  </body>
+</html>

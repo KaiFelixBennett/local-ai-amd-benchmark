@@ -353,7 +353,7 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 | Sonnet 5, reasoning high<br><sub>cloud reference</sub> | Moorhuhn | the build and 42 min of work from the Claude Code session log, plus 7 min waiting at the session limit of the Claude subscription, 49 min in total; cloud speed is not measured on purpose | **30** ✓ | 11 | [page](https://benchmark.securesight.ai/m/sonnet-5/en) |
 | Opus 5 ULTRACODE<br><sub>cloud reference</sub> | Clair Obscure | the build; cloud speed is not measured on purpose | 34 | 0 | [page](https://benchmark.securesight.ai/m/opus-5-ultracode/en) |
 | GPT 5.6 Sol<br><sub>cloud reference</sub> | Moorhuhn | pending, only the prompt exists | | | [page](https://benchmark.securesight.ai/m/gpt-56-sol/en) |
-| Opus 5, reasoning high<br><sub>cloud reference, not in ULTRACODE mode</sub> | Moorhuhn | 1 h 52 min of work and 1.33 million tokens from the Claude Code session log, up to 7 agents in parallel, plus 1 h 42 min waiting at the session limit of the Claude subscription, 3 h 34 min in total; the build is not published yet | | | [page](https://benchmark.securesight.ai/m/opus-5/en) |
+| Opus 5, reasoning high<br><sub>cloud reference, not in ULTRACODE mode</sub> | Moorhuhn | 1 h 52 min of work and 1.33 million tokens from the Claude Code session log, up to 7 agents in parallel, plus 1 h 42 min waiting at the session limit of the Claude subscription, 3 h 34 min in total; the build | 38 | 17 | [page](https://benchmark.securesight.ai/m/opus-5/en) |
 
 </details>
 
@@ -841,13 +841,13 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 
 | Gap | Affects | Status |
 |---|---|---|
-| **Confirmed quality scores** | nine of twenty-one scored runs | Nine rubric scores are confirmed, the others are proposals. |
+| **Confirmed quality scores** | nine of twenty-two scored runs | Nine rubric scores are confirmed, the others are proposals. |
 | **Energy** | both machines | Not measured. Needs a wall meter or `amdsmi` sampling. |
 | **The same quant on both machines** | any hardware comparison | Without it there is no true head to head, only two lists. |
 | **Agent logs for Laguna S 2.1 and Qwen3.5-122B-A10B** | AMD AI MAX 395 | Both have builds and synthetic sweeps but no agent log, so neither can join the Pareto front. |
 | **Server logs for two runs** | Qwen3.6-27B Clair Obscure, Qwen3.8-27B medium | Not kept. The builds exist, the measurement does not. |
 | **The second session of the Qwen3.8-27B xhigh run** | R9700 | Its log covers the first session only. |
-| **Cloud runs on Moorhuhn** | GPT 5.6 Sol | Pending. The Opus 5 run is done, its build is not published yet. Cloud speed is not measured on purpose, because it depends on someone else's load. |
+| **Cloud runs on Moorhuhn** | GPT 5.6 Sol | Pending, the run was never started. Cloud speed is not measured on purpose, because it depends on someone else's load. |
 | **The rest of the image B answer key** | image recognition | Confirmed for four of seven price tags. |
 | **DeepSeek-V4-Flash prefill at depth** | AMD AI MAX 395 | Its 37.94 t/s prefill median is the lowest in the field and took 171.5 of its 500.3 GPU minutes. |
 | **The first 14 responses of the Strata run on the R9700** | Qwen3.8-Flash-Next · Strata · R9700 | The capture started four minutes into the run. The pi session holds them, the log does not, so every figure of that run leaves them out. |
