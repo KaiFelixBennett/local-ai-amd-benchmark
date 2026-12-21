@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Artlab – World</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1b1b22;
+        color: #ddd;
+        font:
+          13px system-ui,
+          sans-serif;
+      }
+      #view {
+        display: block;
+      }
+      #hud {
+        position: fixed;
+        right: 8px;
+        top: 8px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 6px 10px;
+        border-radius: 6px;
+        white-space: pre;
+        pointer-events: none;
+      }
+      body.shot #hud {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud"></div>
+    <script type="module" src="./world.ts"></script>
+  </body>
+</html>
