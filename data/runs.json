@@ -846,7 +846,7 @@
   "ub": null,
   "media": null,
   "source": "Protokoll von Kapitsa (kapitsa.log) und daraus mit den Uhrzeiten der Claude-Code-Sitzung erzeugt requests.jsonl, eine Zeile je Antwort, 427 von 637 ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py.",
-  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, beigesteuert von Max: Qwen4-35B-A3B in 4 Bit mit Kapitsa auf seinem Mac Studio, als Agent Claude Code. Eine einzige Eingabe, „/goal implement the prompt.md completely“. Zeitweise arbeiteten drei Subagenten neben dem Hauptfaden, bis zu drei Anfragen liefen gleichzeitig. Decode und Prefill sind deshalb über gleichzeitig laufende Anfragen summiert; je Antwort allein lag der Decode-Median bei 77,4 t/s. Am Ende 133 von 133 Tests grün, Typprüfung, Lint, Formatprüfung und Build sauber.",
+  "note": "Derselbe Auftrag wie in den übrigen Moorhuhn-Läufen, beigesteuert: Qwen4-35B-A3B in 4 Bit mit Kapitsa auf einem Mac Studio, als Agent Claude Code. Eine einzige Eingabe, „/goal implement the prompt.md completely“. Zeitweise arbeiteten drei Subagenten neben dem Hauptfaden, bis zu drei Anfragen liefen gleichzeitig. Decode und Prefill sind deshalb über gleichzeitig laufende Anfragen summiert; je Antwort allein lag der Decode-Median bei 77,4 t/s. Am Ende 133 von 133 Tests grün, Typprüfung, Lint, Formatprüfung und Build sauber.",
   "depth": null,
   "evidence": {
    "log": "evidence/logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl",

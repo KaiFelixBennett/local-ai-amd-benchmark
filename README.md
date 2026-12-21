@@ -755,7 +755,7 @@ halogen-flash-server 0.6.3 on Linux, with 2.0 GiB reserved for the iGPU in firmw
 [finding 9](#9-same-model-same-machine-another-server). Strata ran in the PC with the R9700 and the
 RTX 5080. Abyss, Paiton and radiance ran on a second R9700 in a Threadripper machine with CachyOS, all
 on ROCm; [`data/hardware.json`](data/hardware.json) describes it, and the Mac Studio with an Apple M5 Max and
-64 GB of unified memory on which Max ran the two Kapitsa runs, with Claude Code on the same machine. Each log
+64 GB of unified memory on which the two contributed Kapitsa runs were made, with Claude Code on the same machine. Each log
 records the configuration its server started with.
 
 > [!CAUTION]

@@ -10,7 +10,7 @@
 | Reasoning | Kapitsa meldet `thinking: xhigh` |
 | Aufgabe | Moorhuhn |
 | Datum | 2026-12-17 und 2026-12-18 |
-| Beigesteuert von | Max (`maxones25`), PR #13 |
+| Beigesteuert von | extern, PR #13 |
 | Rohprotokoll | `evidence/logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/` |
 
 Der Auftragstext ist derselbe wie bei allen Moorhuhn-Läufen, hier als `prompt.md`, Byte für Byte gleich. Die einzige Eingabe war ein `/goal` mit der Anweisung, das Projekt vollständig nach dem Ablauf von OpenSpec umzusetzen: Anforderungen und Ist-Zustand analysieren, passende Änderungen planen und durchführen.

@@ -246,10 +246,10 @@
    ],
    [
     "Besonderheit",
-    "Rechner von Max; Server und Agent laufen auf demselben Gerät"
+    "Beigesteuerter Rechner; Server und Agent laufen auf demselben Gerät"
    ]
   ],
-  "aka": "der Mac Studio von Max",
+  "aka": "der beigesteuerte Mac Studio",
   "evidence": "benchmarks/qwen4-35b-a3b-mlx-4bit/README.md"
  }
 }
