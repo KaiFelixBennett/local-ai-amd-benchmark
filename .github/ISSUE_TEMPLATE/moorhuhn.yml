@@ -1,0 +1,68 @@
+name: Submit a Moorhuhn run
+description: Your model built the Moorhuhn game? Hand it in here. One file, a few lines.
+title: "Moorhuhn: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running it. The three steps are on [benchmark.securesight.ai](https://benchmark.securesight.ai/en#mitmachen).
+        **Everything you submit here is public**, so please check that no keys or private data are in it.
+  - type: input
+    id: model
+    attributes:
+      label: Model and quantisation
+      placeholder: Qwen3.8-27B, UD-Q4_K_XL
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: Radeon AI PRO R9700 32 GB, 64 GB RAM
+    validations:
+      required: true
+  - type: input
+    id: software
+    attributes:
+      label: Server and agent
+      placeholder: llama.cpp b10717, VS Code Copilot Chat
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: How did it go?
+      description: How long did it take, and did you have to step in? Stepping in is fine, just say so.
+      placeholder: 2 h 40 min. I had to say "continue" once after a crash.
+    validations:
+      required: true
+  - type: upload
+    id: archive
+    attributes:
+      label: Your moorhuhn.tar.gz
+      description: The game folder and server.log in one file, up to 25 MB. Larger? Leave this empty and put a link to your repository in the field above.
+    validations:
+      required: false
+      accept: ".tar.gz,.gz,.zip"
+  - type: textarea
+    id: command
+    attributes:
+      label: Start command of the server (optional)
+      description: So others can run it the same way. Remove any API key first.
+      render: shell
+  - type: input
+    id: credit
+    attributes:
+      label: Name to credit (optional)
+      description: Shown next to your run on the website. Leave it empty to stay anonymous there.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: The prompt was used unchanged.
+          required: true
+        - label: There are no keys or private data in the file.
+          required: true
+        - label: The game may be published under MIT and the log under CC BY 4.0.
+          required: true

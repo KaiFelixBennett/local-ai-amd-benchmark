@@ -17,6 +17,7 @@ tried out first hand on local, affordable AMD hardware.</p>
   <a href="#at-a-glance">At a glance</a> ·
   <a href="#halogen-the-fastest-run">Halogen</a> ·
   <a href="#start-here">Start here</a> ·
+  <a href="CONTRIBUTING.md"><b>Contribute a run</b></a> ·
   <a href="#every-measured-run">Results</a> ·
   <a href="#what-the-models-built">Games</a> ·
   <a href="#nine-findings">Findings</a> ·
@@ -179,6 +180,16 @@ with Kapitsa on a Mac Studio, see [Every measured run](#every-measured-run).
 <sub>Every measured figure above is printed by <code>python scripts/parse_logs.py</code> from the <a href="evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log">raw log</a>, and <code>scripts/verify_runs.py</code> checks the ones stored in <code>data/runs.json</code>. The prompt is <a href="evidence/prompts/qwen38-flashnext-moorhuhn-evox2.txt"><code>evidence/prompts/qwen38-flashnext-moorhuhn-evox2.txt</code></a>, and <code>benchmarks/qwen38-flashnext/moorhuhn-halogen/prompt.md</code> has the same SHA-256. What went wrong during the run, and how it compares with the llama.cpp run, is <a href="#9-same-model-same-machine-another-server">finding 9</a>.</sub>
 
 **[Play it in your browser](https://benchmark.securesight.ai/spiel/qwen38-flashnext-moorhuhn-halogen-evox2/)** · [Watch the video and read the server setup](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2) · [Read the source](benchmarks/qwen38-flashnext/moorhuhn-halogen/)
+
+## Your model is missing?
+
+Let it build the Moorhuhn game and hand it in. Three steps, one file:
+
+1. Paste the [Moorhuhn prompt](https://benchmark.securesight.ai/prompt/moorhuhn.txt) into your agent, in an empty folder.
+2. Let it run without help and have the server write a log.
+3. Pack both and drag the file into the **[form](https://github.com/KaiFelixBennett/local-ai-amd-benchmark/issues/new?template=moorhuhn.yml)**.
+
+The commands are in [CONTRIBUTING.md](CONTRIBUTING.md). Your run then gets rated like every other one and goes on the website, playable for everyone.
 
 ## Start here
 
