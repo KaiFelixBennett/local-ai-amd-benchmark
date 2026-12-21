@@ -172,8 +172,8 @@ BANDS = (1, 32, 512, 2048, 8000, 32768)   # lower bounds of the prefill bands, n
 #    answered but not sent by the agent. In the run of 17 December that is one: a replay of
 #    the failed compaction, sent by hand at 13:35:36 to test the corrected limit (see the
 #    run's LAUF.md). Requests with max_tokens 1, the watchdog's probes among them, are not
-#    recorded by the gateway at all. The run on radiance of 18 December went through the same
-#    gateway and is read by the same rule; radiance prints rounded rates per response of its
+#    recorded by the gateway at all. The runs on radiance of 18 and 21 December went through the
+#    same gateway and are read by the same rule; radiance prints rounded rates per response of its
 #    own, which serve as a cross-check only.
 #
 # 10. Kapitsa only: the engine prints no wall clock time, so requests.jsonl takes it from the

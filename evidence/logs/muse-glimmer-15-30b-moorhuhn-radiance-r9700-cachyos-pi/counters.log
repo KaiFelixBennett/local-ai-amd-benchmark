@@ -1,0 +1,7 @@
+# /metrics von radiance, einmal abgefragt am 2026-12-21T10:39:27+01:00, nach dem Lauf. Zaehlt seit dem Start des Dienstes um 09:19:43.
+vllm:prompt_tokens_total{model_name="muse-glimmer-1-5-unc",engine="0"} 12394399
+vllm:generation_tokens_total{model_name="muse-glimmer-1-5-unc",engine="0"} 99388
+radiance:prefill_tokens_total{model_name="muse-glimmer-1-5-unc",engine="0"} 454559
+radiance:decode_tokens_total{model_name="muse-glimmer-1-5-unc",engine="0"} 99221
+radiance:draft_tokens_total{model_name="muse-glimmer-1-5-unc",engine="0"} 135805
+radiance:draft_accepted_total{model_name="muse-glimmer-1-5-unc",engine="0"} 75180

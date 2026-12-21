@@ -1,0 +1,16 @@
+blk.*.attn_q.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+blk.*.attn_k.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+blk.*.attn_v.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+blk.*.attn_gate.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+blk.*.attn_output.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+blk.*.ffn_gate_up.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+blk.*.ffn_down.weight rtn codes=u5 zero=u8 group=128 scale=f16 rule=search
+output.weight rtn codes=i8 group=128 scale=bf16 clamp=sym rule=search
+dflash.fc.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.blk.*.attn_q.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.blk.*.attn_k.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.blk.*.attn_v.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.blk.*.attn_output.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.blk.*.ffn_gate_up.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.blk.*.ffn_down.weight rtn codes=i8 group=128 scale=bf16 transform=fwht128 clamp=sym rule=search
+dflash.draft_head.weight rtn codes=u2 zero=u8 group=128 scale=f16

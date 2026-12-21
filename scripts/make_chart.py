@@ -60,6 +60,7 @@ LABELS = {
     "qwen36-27b-q6-moorhuhn-r9700": (-14, 5, "end", "Qwen3.6-27B Q6 · disqualified"),
     "qwen38-flashnext-moorhuhn-strata-rtx5080": (6, 92, "start", "Qwen3.8-Flash-Next · Strata · RTX 5080"),
     "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi": (-14, 5, "end", "NemoChonk-Nano-95B-A7B-Preview · radiance"),
+    "muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi": (-14, 5, "end", "Muse-Glimmer-1.5-30B-abliterated · radiance"),
     "qwen38-flashnext-moorhuhn-strata-r9700-pi": (-14, 18, "end", "Qwen3.8-Flash-Next · Strata · R9700"),
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": (14, -2, "start", "Qwen4-35B-A3B · Paiton"),
     "qwen4-35b-moorhuhn-kapitsa-macstudio-claude": (14, 5, "start", "Qwen4-35B-A3B · Kapitsa"),
@@ -191,8 +192,9 @@ def draw(theme_name, agent, cloud):
               'paint-order="stroke" text-anchor="%s">%s</text>'
               % (x + dx, y + dy + 13, c["mute"], c["bg"], anchor, esc(p["status"])))
 
-    # legend, bottom right: no run sits there
-    lx, ly = X1 - 236, Y1 - 12 - 6 * 21
+    # legend, as far into the bottom right corner as it goes: the label of the lowest run ends
+    # just left of it
+    lx, ly = X1 - 178, Y1 - 8 - 6 * 21
     rows = [
         ("dot", c["r9700"], "Radeon AI PRO R9700"),
         ("dot", c["rtx5080"], "GeForce RTX 5080"),

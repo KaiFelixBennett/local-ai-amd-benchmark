@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moorland Mayhem – Featherstorm</title>
+    <meta
+      name="description"
+      content="Moorland Mayhem – Featherstorm: A cute cartoon arcade shooter. Shoot moorland birds, trigger chain reactions and chase high scores – no downloads needed."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff9f43'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34'%3E%F0%9F%90%AB%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #0a0e14;
+        overflow: hidden;
+        font-family: ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      #game-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #game-container canvas {
+        display: block;
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+      #game-container.playing canvas {
+        cursor: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

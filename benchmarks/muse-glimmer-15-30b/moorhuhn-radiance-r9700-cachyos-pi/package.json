@@ -1,0 +1,29 @@
+{
+  "name": "moorland-mayhem-featherstorm",
+  "version": "1.0.0",
+  "description": "Moorland Mayhem – Featherstorm: A cute cartoon arcade shooter inspired by classic moorhuhn-style games.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"*.{json,js,ts}\" \"index.html\""
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.30.0",
+    "globals": "^15.0.0",
+    "prettier": "^3.5.0",
+    "typescript": "~5.8.0",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.3.0",
+    "vitest": "^3.1.0"
+  },
+  "license": "MIT"
+}

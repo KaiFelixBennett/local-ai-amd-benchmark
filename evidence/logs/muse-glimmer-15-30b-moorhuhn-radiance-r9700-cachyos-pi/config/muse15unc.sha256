@@ -1,0 +1,6 @@
+# SHA-256 des von uns konvertierten Containers (mrfakename/Muse-Glimmer-1.5-30B-abliterated,
+# rank-2-Abliteration, mit rad-convert + Tangenius' u5-Rezept, 21.12.2026). Die Abliteration selbst
+# ist dokumentiert (HF-sponsored Compute, Refusal-Raten vorher/nachher als stats.png, Edit-Delta
+# abliteration-edit.npz im Quell-Repo); die Quantisierung ist identisch zu Tangenius' muse15-u5.rad
+# (gleiche 27 625 082 880 Bytes), nur die Gewichte kommen aus dem abliterated BF16-Checkpoint.
+974cccc00367190bfe74ff0406bb3a60e0393856d9e9de44db9c2d5a9129131a  /data/models/muse-glimmer-1.5/muse-glimmer-1.5-unc-u5.rad

@@ -76,7 +76,7 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    Darin steckt auch der erste Erzeugungsschritt, die Prefill-Rate ist also
    eher zu niedrig. Nicht gezaehlt werden vom Server abgelehnte Anfragen (Status
    ungleich 200) und die in METER_FREMD genannten, die nicht vom Agenten kamen.
-   Fuer den Lauf mit radiance gilt dieselbe Regel. radiance schreibt zwar eigene
+   Fuer die beiden Laeufe mit radiance gilt dieselbe Regel. radiance schreibt zwar eigene
    Raten ins Protokoll, aber gerundet; sie dienen nur als Gegenprobe (LAUF.md).
 
 9. Die Laeufe mit Kapitsa auf dem Mac Studio haben dasselbe Format, erzeugt von
@@ -307,6 +307,8 @@ BELEGE = {
         "evidence/logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl",
     "nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi":
         "evidence/logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
+    "muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi":
+        "evidence/logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
     "qwen4-35b-moorhuhn-kapitsa-macstudio-claude":
         "evidence/logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl",
     "qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude":
