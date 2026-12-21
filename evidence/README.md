@@ -28,14 +28,15 @@ Both need only Python 3. `parse_logs.py` checks each log against `SHA256SUMS` as
 | `logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/` | The second run on the Abyss server: `requests.jsonl`, the measurement, the gateway's request log, the watchdog's log, server and engine log, `/v1/status` snapshots and the configuration. |
 | `logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/` | The capture of the run on the Abyss server, unedited: `requests.jsonl`, the measurement, plus server and engine log with times, `/v1/status` snapshots and the server's configuration. |
 | `logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/` | The run on vLLM with Paiton: `requests.jsonl`, the measurement, written by a gateway in front of the server, the engine log with times, the times of the watchdog, and in `config/` the start script, the gateway's source and the checksums of the weights. |
-| `logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/` | The run on radiance: `requests.jsonl`, the measurement, written by the same gateway, the engine log with times, `counters.log` with draft counters, VRAM and power once a minute, the times of the watchdog, and in `config/` the configuration, the start script and the gateway's source. |
+| `logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/` | The first run on radiance: `requests.jsonl`, the measurement, written by the same gateway, the engine log with times, `counters.log` with draft counters, VRAM and power once a minute, the times of the watchdog, and in `config/` the configuration, the start script and the gateway's source. |
+| `logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/` | The second run on radiance: `requests.jsonl`, the measurement, written by the same gateway, the engine log with times, `counters.log` with the draft counters after the run, the times of the watchdog, and in `config/` the configuration, the start script, the gateway's source, the conversion recipe and the checksum of the weights. |
 | `logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/`, `logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/` | The two runs on the Mac Studio with Kapitsa: `kapitsa.log`, the engine's own log, and `requests.jsonl`, built from it and the times of the Claude Code session by `scripts/kapitsa_timeline.py`. |
 | `reports/*.md` | Six measurement protocols: the two Strix Halo sweeps (Laguna S 2.1, Qwen3.5-122B-A10B), the R9700 quant evaluation, the R9700 production run, the R9700 decode depth comparison and the Qwen3.8-Flash-Next depth curve. |
 | `csv/*` | Ten files behind those reports: per task rows, `llama-bench` depth sweeps and their logs. |
 | `prompts/*.txt` | The two prompts every game came from, exactly as the models received them. |
 | `chats/*.md` | The chat transcript of the one run that has no server log. |
 | `vision/*.json` | Model answers to the image recognition test. The answer keys are not published. |
-| `SHA256SUMS` | Checksums of the 63 files under `logs/`, `reports/` and `csv/`. |
+| `SHA256SUMS` | Checksums of the 73 files under `logs/`, `reports/` and `csv/`. |
 
 The logs are `llama-server` telemetry: `print_timing` slot lines, load and config output, and
 the header the start script wrote above them. They carry no prompt text and no response text.
@@ -140,12 +141,13 @@ are summed over the requests running at the same time (note 10 in `parse_logs.py
 | DeepSeek-V4.1-Flash-1214 IQ2_XXS · Abyss · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) | 31.14 t/s | 368 | 1,056.42 t/s (60) | 682,305 | 465.3 min |
 | Qwen4-35B-A3B W4A8 · Paiton · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi/requests.jsonl) | 200.34 t/s | 218 | 9,771.58 t/s (5) | 301,083 | 24.6 min |
 | NemoChonk-Nano-95B-A7B-Preview MXFP4 · radiance · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) | 64.73 t/s | 127 | 1,877.88 t/s (9) | 178,087 | 67.2 min |
+| Muse-Glimmer-1.5-30B-abliterated 5 bit · radiance · R9700 (CachyOS) · Moorhuhn | [`requests.jsonl`](logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl) | 101.53 t/s | 55 | 1,851.08 t/s (5) | 98,989 | 23.0 min |
 | Qwen4-35B-A3B MLX 4 bit · Kapitsa · Mac Studio · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl) | 145.00 t/s, summed | 427 | 1,946.74 t/s (59), summed | 1,109,035 | 326.1 min; the server computed for 143.4 |
 | Qwen4-35B-A3B MLX 4 bit · Kapitsa · OpenSpec · Mac Studio · Moorhuhn | [`requests.jsonl`](logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl) | 154.95 t/s | 979 | 2,184.79 t/s (23) | 1,119,126 | 132.1 min |
 
-Totals as `parse_logs.py` prints them: **4,948 responses** of 200 tokens or more,
-**7,704,281 tokens** in those responses and **7,988,829** over all responses, **73.2 h of GPU
-time** (60.0 h decode plus 13.3 h prefill, each rounded on its own).
+Totals as `parse_logs.py` prints them: **5,003 responses** of 200 tokens or more,
+**7,795,672 tokens** in those responses and **8,087,818** over all responses, **73.6 h of GPU
+time** (60.3 h decode plus 13.3 h prefill, each rounded on its own).
 
 Decode is the median over responses of **200 tokens or more**; shorter ones produce outliers of
 up to 1,000,000 t/s, one token in almost zero milliseconds. Prefill is the median over

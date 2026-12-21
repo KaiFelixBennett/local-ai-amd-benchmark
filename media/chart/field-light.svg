@@ -66,24 +66,27 @@
 <circle cx="458.4" cy="264.1" r="6.5" fill="#c0397a" stroke="#ffffff" stroke-width="2"/>
 <text x="444.4" y="269.1" fill="#1f2328" font-size="12.5" font-weight="600" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="end">NemoChonk-Nano-95B-A7B-Preview · radiance</text>
 <text x="444.4" y="282.1" fill="#656d76" font-size="11" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="end">proposal</text>
+<circle cx="553.4" cy="399.6" r="6.5" fill="#c0397a" stroke="#ffffff" stroke-width="2"/>
+<text x="539.4" y="404.6" fill="#1f2328" font-size="12.5" font-weight="600" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="end">Muse-Glimmer-1.5-30B-abliterated · radiance</text>
+<text x="539.4" y="417.6" fill="#656d76" font-size="11" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="end">proposal</text>
 <circle cx="628.7" cy="179.5" r="6.5" fill="#5f7189" stroke="#ffffff" stroke-width="2"/>
 <text x="642.7" y="184.5" fill="#1f2328" font-size="12.5" font-weight="600" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Qwen4-35B-A3B · Kapitsa</text>
 <text x="642.7" y="197.5" fill="#656d76" font-size="11" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="start">proposal</text>
 <circle cx="642.7" cy="281.1" r="6.5" fill="#5f7189" stroke="#ffffff" stroke-width="2"/>
 <text x="648.7" y="255.1" fill="#1f2328" font-size="12.5" font-weight="600" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="start">Qwen4-35B-A3B · Kapitsa · OpenSpec</text>
 <text x="648.7" y="268.1" fill="#656d76" font-size="11" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="start">proposal</text>
-<circle cx="516.0" cy="410.0" r="6" fill="#14748c"/>
-<text x="532.0" y="414.0" fill="#656d76" font-size="12">Radeon AI PRO R9700</text>
-<circle cx="516.0" cy="431.0" r="6" fill="#8a55d0"/>
-<text x="532.0" y="435.0" fill="#656d76" font-size="12">GeForce RTX 5080</text>
-<circle cx="516.0" cy="452.0" r="6" fill="#c0397a"/>
-<text x="532.0" y="456.0" fill="#656d76" font-size="12">R9700 · Threadripper, CachyOS</text>
-<circle cx="516.0" cy="473.0" r="6" fill="#a35f11"/>
-<text x="532.0" y="477.0" fill="#656d76" font-size="12">AMD AI MAX 395 (AMD Halo)</text>
-<circle cx="516.0" cy="494.0" r="6" fill="#5f7189"/>
-<text x="532.0" y="498.0" fill="#656d76" font-size="12">Mac Studio · Apple M5 Max</text>
-<line x1="509.0" y1="515.0" x2="523.0" y2="515.0" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="532.0" y="519.0" fill="#656d76" font-size="12">Pareto front</text>
-<line x1="509.0" y1="536.0" x2="523.0" y2="536.0" stroke="#5f5b75" stroke-width="1.5" stroke-dasharray="2 4"/>
-<text x="532.0" y="540.0" fill="#656d76" font-size="12">cloud reference</text>
+<circle cx="574.0" cy="414.0" r="6" fill="#14748c"/>
+<text x="590.0" y="418.0" fill="#656d76" font-size="12">Radeon AI PRO R9700</text>
+<circle cx="574.0" cy="435.0" r="6" fill="#8a55d0"/>
+<text x="590.0" y="439.0" fill="#656d76" font-size="12">GeForce RTX 5080</text>
+<circle cx="574.0" cy="456.0" r="6" fill="#c0397a"/>
+<text x="590.0" y="460.0" fill="#656d76" font-size="12">R9700 · Threadripper, CachyOS</text>
+<circle cx="574.0" cy="477.0" r="6" fill="#a35f11"/>
+<text x="590.0" y="481.0" fill="#656d76" font-size="12">AMD AI MAX 395 (AMD Halo)</text>
+<circle cx="574.0" cy="498.0" r="6" fill="#5f7189"/>
+<text x="590.0" y="502.0" fill="#656d76" font-size="12">Mac Studio · Apple M5 Max</text>
+<line x1="567.0" y1="519.0" x2="581.0" y2="519.0" stroke="#1f2328" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="590.0" y="523.0" fill="#656d76" font-size="12">Pareto front</text>
+<line x1="567.0" y1="540.0" x2="581.0" y2="540.0" stroke="#5f5b75" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="590.0" y="544.0" fill="#656d76" font-size="12">cloud reference</text>
 </svg>

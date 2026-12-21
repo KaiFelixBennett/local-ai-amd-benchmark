@@ -1,0 +1,11 @@
+erfasst: 2026-12-21T10:39+01:00 vom noch laufenden Server
+os: CachyOS, kernel 7.3.5-2-cachyos
+cpu: AMD Ryzen Threadripper PRO 5955WX 16-Cores, 32 Threads
+ram: 125 GiB, davon 19 GiB belegt
+gpu: Radeon AI PRO R9700, PCIe 32.0 GT/s x16
+vram: 26390 von 32624 MiB belegt
+rocm: 10.2.0
+engine: radiance, PR 1394, commit bbf93b222d9ca589f8c5242030ef29cf65c3dfa1, v2.10.1-11
+container: muse-glimmer-1.5-unc-u5.rad, 27625082880 Byte, mit rad-convert gebaut aus mrfakename/Muse-Glimmer-1.5-30B-abliterated und dem Entwurfsmodell meta-models/Muse-Glimmer-1.5-30B-assistant nach muse15-u5.recipe
+dienst gestartet: 2026-12-21T09:19:43+01:00
+hinweis: nur der Benutzerordner ist in den Dateien durch $HOME ersetzt; der Kopf von run-radiance.sh nennt noch den Container des ersten Versuchs, geladen hat muse15unc.yaml den oben genannten

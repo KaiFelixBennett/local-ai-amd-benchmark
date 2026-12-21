@@ -734,6 +734,73 @@
   "datum": "2026-12-18"
  },
  {
+  "slug": "muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi",
+  "model": "Muse-Glimmer-1.5-30B-abliterated",
+  "quant": "u5 (5 Bit), Kopf 8 Bit",
+  "engine": "radiance",
+  "hw": "r9700-cachyos",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 101.53,
+   "p10": 51.61,
+   "p90": 137.35,
+   "peak": 152.75,
+   "n": 55
+  },
+  "prefill": {
+   "median": 1851.08,
+   "max": 2477.55,
+   "n": 5,
+   "min_new_tokens": 8000
+  },
+  "tokens": 91391,
+  "fixes": null,
+  "code": {
+   "dateien": 27,
+   "zeilen_quelle": 6852,
+   "dateien_test": 5,
+   "zeilen_test": 164
+  },
+  "quality": 19,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 5,
+   "presentation": 4,
+   "code_quality": 4,
+   "scope": 6,
+   "status": "proposal"
+  },
+  "spec": "DFlash2, bis 7 Tokens Vorgriff",
+  "build": "radiance PR 1394 @ bbf93b2 (ROCm 10.2)",
+  "ctx": 262144,
+  "kv": "i8",
+  "ub": null,
+  "media": null,
+  "source": "Mitschrift von llm-meter, einem Messpunkt auf dem Inferenzrechner direkt vor radiance: requests.jsonl mit einer Zeile je Anfrage, 55 von 125 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py.",
+  "note": "Derselbe Auftrag auf demselben Rechner und Server wie der Lauf mit NemoChonk-Nano-95B-A7B-Preview, diesmal mit Muse-Glimmer-1.5-30B-abliterated, einer Abwandlung von Metas Modell ohne dessen Verweigerungen. Es passt ganz auf die Karte. Agent pi auf dem Windows-PC, angebunden über einen SSH-Tunnel. Eine Sitzung am 21.12.2026, fertig gemeldet nach 24,9 Minuten Arbeit. Dazu kommen 16,8 Minuten, in denen ein Befehl hing, bis der Betreiber ihn abbrach und nachfragte. Am Ende 22 von 22 Tests grün, Lint, Typprüfung und Build sauber. Ein erster Versuch mit einem anderen Container des Modells blieb nach zehn Minuten stehen und ist nicht gewertet.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl",
+   "sha256": "da20997f16e88d16770ad3247013366844dabf89d73bbe1665cfd39429e1dd21",
+   "bytes": 44039,
+   "antworten_gesamt": 125,
+   "gewertet": 55,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: Tokens nach dem ersten (output minus 1) geteilt durch decodeS; Prefill je Anfrage: neue Prompt-Tokens (prompt minus reused) geteilt durch ttftS, die Zeit bis zum ersten Token; gewertet ab 8000 neuen Tokens je Anfrage. Gemessen am Messpunkt vor dem Server, nicht in der Engine."
+  },
+  "tokens_all": 98989,
+  "responses_all": 125,
+  "requests": 125,
+  "gpu_minutes": {
+   "decode": 18.9,
+   "prefill": 4.1
+  },
+  "largest_prompt_tokens": 18109,
+  "wall_minutes": 25,
+  "datum": "2026-12-21"
+ },
+ {
   "slug": "qwen4-35b-moorhuhn-kapitsa-macstudio-claude",
   "model": "Qwen4-35B-A3B",
   "quant": "MLX 4 Bit (nace-ai)",

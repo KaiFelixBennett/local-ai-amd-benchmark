@@ -1,0 +1,556 @@
+2026-12-21T09:19:28+01:00 cachyos-ai systemd[1072]: Starting LLM muse15unc: Meta Muse Glimmer 1.5 30B (abliterated, rank-2, u5, DFlash2) ueber radiance (gfx1201), Bilder + Video, 262K, llm-meter auf 8080...
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-check[2576842]: $HOME/.local/bin/llm-muse15unc-check: Zeile 38: printf: Datenübergabe unterbrochen (broken pipe)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-check[2576842]: $HOME/.local/bin/llm-muse15unc-check: Zeile 38: printf: Schreibfehler: Datenübergabe unterbrochen (broken pipe)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-check[2576861]: 2026-12-21 09:19:43 llm-muse15unc-check: Container ok: museglimmer, 52 Layer, 609 Vision-Gewichte, 77 Drafter-Gewichte
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-check[2576863]: I $HOME/.config/radiance/muse15unc.yaml: model muse-glimmer-1-5-unc = /data/models/muse-glimmer-1.5/muse-glimmer-1.5-unc-u5.rad, tp 1
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-check[2576869]: 2026-12-21 09:19:43 llm-muse15unc-check: radiance --check ok: $HOME/.config/radiance/muse15unc.yaml
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576875]: llm-meter: 127.0.0.1:8080 -> http://127.0.0.1:8095/
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I device: AQL backend, 1 device(s) [0:gfx1201]
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I fleet: 1 model(s) on card(s) 0; queue-reserve 8 hardware queue(s) (328.00 MiB of a card, offload leaves 4) on card(s) 0; 1 load now, the rest on demand
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I model muse-glimmer-1-5-unc: loading on card(s) 0
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I model: museglimmer  arch=museglimmer  quant=compressed-tensors  52 layers  1048576 ctx
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I vocab: end-of-generation also on <|eot|>=200008 (named by the checkpoint's generation_config.json)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I plugin options: ming3tts: voc-chunk=4 (default)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I plugin options: mossimage: tp-split=auto (default)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I plugin options: qwen3_embed: ffn-chunk=8192 (default)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I plugin options: qwen3asr_bf16: align-seconds=300 (default)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I vocab: 202048 tokens, bos=200000 eos=200001
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I gbnf: vocabulary index built in 39 ms, 21.69 MiB
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I chained launches: off -- no drafter whose plugin measured a gain with them decodes speculatively
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I control vectors: not loaded (no --control-vector); a request that asks for one is refused
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I sampler: 202048-token vocabulary (202048 this rank), 16 rows, 6314 mask words (24.66 KiB per row)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I host-site execution: 7 of 2841 declared ops have no host kernel (rmsnorm_had_quant_i8g, gemm_nt_q_multi, gated_had_quant_i8g, qkv_norm_rope_kv_store, add_rmsnorm, dflash_conv_had_quant_i8g, dflash_conv_add_rmsnorm). Their weights may still be tiered to host or SSD -- only the arithmetic is pinned to the device. --debug-graph lists the bands.
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I declare: 2841 ops, 1657 weights, 1161 buffers, 4 KV groups
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I speculation: 'dflash2' proposes 7 token(s) in ONE block pass over 8 row(s) (mask id 201818, window 2048); prompt lookup fills in for any sequence it declines
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I activation arena: not lent -- the 'museglimmer' plugin does not declare at a smaller step size (RadArchProbe::shape_probe_ok)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I logits_gemm rows by M band:
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: M <= 16 (op #2217) -> logits_gemm_i8 (libr4d, prio 60)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   registered but not selected: logits_gemm_bf16 (prio 50), logits_gemm_bf16_wmma (prio 40) [WMMA opt-in: INACTIVE], logits_gemm_bf16_cols (prio 55), logits_gemm_iqr (prio 60)
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I placement: token embedding (2.50 GiB a rank) ram: as asked
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I placement: encoder towers (3.24 GiB a rank) ram: pinned in host memory, read over the link once an image, their VRAM the KV cache's
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I kv: the pool backs 100% of the worst case (2 sequences all at 262144 tokens), 2.0 full-length sessions; a larger --host-pool-mib gives the cache more
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I VRAM budget, per card:
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   card total          31.86 GiB
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   already held       819.98 MiB   measured: driver context, code objects, anything else resident
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   driver drift        16.00 MiB   what that moves by after it is read: kept free
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   activation arena     1.07 GiB   computed from the buffer plan
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   step staging        56.69 MiB   the step batch's block tables and media staging, and the
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:                                   KV tiers' copy staging
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   hardware queues    230.70 MiB   2 a card at 35.35 MiB each, measured: the engine's streams
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   expert prefetch           0 B   the next-layer prefetch's ring of expert units and buffers
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   --gpu-headroom-mib 512.00 MiB   left unclaimed on purpose
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   ------------------------------
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   claimable           29.20 GiB
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   static weights      20.18 GiB   off the top: every rank's own shard, and not a share of anything
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   ------------------------------
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   elastic              9.02 GiB   the experts keep what the host pool cannot hold; the cache takes the rest
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:                                   and lends what no live request holds to the expert slab
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:     experts                 0 B   0% of it -- a dense model, so there is no expert plane for this share to fill and the
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:                                   cache took everything it could address
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:     kv cache           3.54 GiB   39% of it -- backs 2 sequences all at 262144 tokens at once, which is the worst case and
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:                                   more would be unusable
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:     unusable           5.48 GiB   neither side could take it: both are at their ceiling
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   ==============================
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   vram_weights        20.18 GiB   static + experts
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   vram_kv              3.54 GiB   the cache's share
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:   unclaimed            5.98 GiB   the headroom, the unusable above, and what MiB rounding
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]:                                   could not place
+2026-12-21T09:19:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: W device: the pinned range 0x7fb27e600000 (5.74 GiB) could not be locked against swap (mlock2: Cannot allocate memory), RLIMIT_MEMLOCK is 8.00 MiB; pinned ranges past the limit stay swappable, and this is not repeated for them. Docker: --ulimit memlock=-1; systemd: LimitMEMLOCK=infinity
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I pools:
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: vram_weights    20.18 GiB budget,        0 B used,  20.18 GiB free
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: vram_kv          3.54 GiB budget,        0 B used,   3.54 GiB free
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: host_pool        5.74 GiB budget,        0 B used,   5.74 GiB free
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I placement: 'token_embd.weight' (2.50 GiB) in the pinned host pool, read in place (--embedding-placement ram)
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I placement: the encoder towers, 54 units (3.24 GiB), in the pinned host pool, read in place (--vision-tower-placement ram)
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I mover: 0 slab slots (0 shadow, up to 0 more kept free out of a loan as swaps ask for them), 55 pinned pool slots, 20.18 GiB static vram
+2026-12-21T09:19:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: rank 0, mover took 20.18 GiB, weights pool 743.00 KiB free of 20.18 GiB
+2026-12-21T09:19:47+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: 8.00 GiB of 25.72 GiB read, 2.8 GB/s, at container offset 8410251264
+2026-12-21T09:19:53+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: 16.01 GiB of 25.72 GiB read, 1.9 GB/s, at container offset 17131225088
+2026-12-21T09:19:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: 24.08 GiB of 25.72 GiB read, 1.9 GB/s, at container offset 25801084928
+2026-12-21T09:19:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: one pass over the container, 25.72 GiB read in 13.6 s (2.0 GB/s) for 1 rank(s); 4.0 s of that was the disk (6.9 GB/s)
+2026-12-21T09:19:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: 1024 weight(s), 19.23 GiB of planes, rearranged for their kernels by 16 worker(s) behind the read, 2.66 GiB held at most; done 13.8 s after the read began
+2026-12-21T09:19:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I load: 1657 weights, 25.72 GiB placed from 25.72 GiB of container read
+2026-12-21T09:19:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I chunk geometry: quantum 16 (attn block 16, state chunk 1), checkpoint interval 2048, max_tok 4096 -> prefill chunks of at most 2048 (the checkpoint interval, not the budget)
+2026-12-21T09:19:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I prefix resume: exact -- a hit resumes only where an idle server's cold prefill of the same prompt starts a chunk (every 2048 tokens) and a prompt's tail snapshot is taken where its last chunk starts, so the hit recomputes the cold run's own chunks and answers bit-identically; a turn re-prefills up to one chunk more than --prefix-resume nearest
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I checkpoint slots: the drafter's sliding window rides in each slot (20.47 MiB of the 60.39 MiB a slot, per rank 0); a prefix hit restores it and needs no draft refill
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I checkpoint slots: auto: 20 sliding-window snapshot(s) of 60.39 MiB in pinned host memory (1.18 GiB), none of it on the card; 10 a sequence for --max-num-seqs 2: geometric-backoff keeps 9 for a 262144-token session at a 2048-token interval, and one more for a running turn
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I kv tiers: off (no --prefix-cache-mib); a finished conversation's KV stays in VRAM until the cache evicts it
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I kv: KV layer bundles 39/13/5 (57 real layers)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     vLLM stock    size  5 -> 12 groups,  60 slots (3 padding)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     least-waste   size  5 -> 12 groups,  60 slots (3 padding)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     radiance      per state kind, own pool ->  3 groups,  57 slots (0 padding)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     (none)         ?        0 layers  state      0 B        0 slots =       0 B
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     kv_sliding     window  39 layers  block   16 tok  page 316.88 KiB      516 blocks = 159.68 MiB  (8256 tokens)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     kv_full        full    13 layers  block   16 tok  page 105.62 KiB    32772 blocks =  3.30 GiB  (524352 tokens)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     kv_draft       window   5 layers  block   16 tok  page 162.50 KiB      516 blocks = 81.88 MiB  (8256 tokens)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     pool at 0x7fb3ee000000, 3.54 GiB; groups at +0..+3797915648
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I prefix cache: 1 paged group(s) in 16-token entries; checkpoints every 2048 tokens (20 slots of 60.39 MiB a rank, pinned host memory), retention 'geometric-backoff'
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:   group 'kv_sliding' is windowed (129 blocks): not cached; a checkpoint slot carries its window
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:   group 'kv_draft' is windowed (129 blocks): not cached; a checkpoint slot carries its window
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I arena: 1013.50 MiB device + 78.00 MiB scratch = 1.07 GiB, charged to the VRAM budget before it was split
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I mover: stage and swap copies use the DMA queue
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I kv: the cache can grow to 3.54 GiB a card -- 524352 tokens of context, 2.0 sessions at 262144, 6.60 KiB a token at kv-cache-dtype i8 -- with every block it lends the experts taken back; 0 B of that is per-sequence state, and nothing is lent: it is all the cache's
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I device allocations: 2 totalling 21.24 GiB, of which 23.71 GiB is the two pools -- the rest is the activation arena and the step staging. Anything on the card past this is the driver or a kernel plugin's own hipMalloc, which this cannot see.
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I card 0 settled at 6.24 GiB free against 568.69 MiB (the 512.00 MiB --gpu-headroom-mib and 56.69 MiB kept for the step staging and for what is built on first use). The split accounted for it: neither pool could address another byte, which is the `unusable` line of the VRAM budget above.
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I draft floor: 3 paged group(s), 1 prefix-cached, 2 in the window snapshot -> a hit leaves no hole
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I prefix cache: a trunk layer's windowed group is not prefix-cached -- a hit resumes from a window snapshot (a checkpoint slot)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I scheduler: --prefill-interleave auto: after a prefill chunk that leaves its prompt unfinished while other sequences decode, decode-only steps follow for up to 1.00 of the chunk step's measured time (at most 64 steps)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I draft policy: block drafter depth 7, draft-max-lanes 0, draft-min-accept 0.00; prefix cache on, hit_holes_draft no: no hit cap for the drafter
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: drafter KV groups:
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]:     kv_draft: window, window 2048, 516 block(s), 85862400 byte(s)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I --draft-window adaptive with a block drafter: the block of 7 is proposed whole, and each sequence verifies the first min(D, its stop) of it
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: W --draft-window adaptive: adaptive drafting is nondeterministic (varying verify width across steps changes floating-point rounding even at temperature 0); use --draft-window fixed for deterministic output
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I draft depth: adaptive, 1..7; a sequence stops at the first draft emitted less than 10% of the time, and the depth moves at +2% at most every 8 steps
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I media staging: 52.00 MiB a rank for a step's encoder rows and 2.31 MiB for an encoder pass of up to 1024 patches
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I step batch: 38.01 MiB pinned staging ring + 2.37 MiB device slab a rank (2.13 MiB of it block tables), 4 KV group(s), 0 derived buffer(s)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I scheduler: --busy-prefill-chunk auto: a prefill chunk sharing a step leaves decode rows and waiting requests their room and keeps at least 16 tokens
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I chat: template loaded (17042 bytes); tools=1 tool_calls=1 system=1 thinking=1
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I chat: reply format plugin:museglimmer: reasoning "to=self<|message|>".."<|eom|><|start|>assistant to=user<|message|>"; content "to=user<|message|>"; section "<atem:function_calls>".."</atem:function_calls>"; calls "<atem:invoke ""name=\""NAME"\">" "<atem:parameter name=\""ARG"\">"""VALUE"</atem:parameter>" "</atem:invoke>"""; no grammar
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I the container's generation metadata: not sampler fields: bos_token_id, eos_token_id, pad_token_id
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I sampling defaults for requests that send none: temperature 1.00, top_k 64, top_p 1.00, min_p 0.00 (from the container, overridden by --temp --top-p --min-p)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I media: images and video through 'vision'; an image resizes to at most 3211264 pixels (1024 patches a pass), a video to 200704 pixels over all its frames
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I chat: the template takes reasoning_effort low, medium, high, xhigh; 'none' and 'minimal' turn thinking off; mapped: max -> xhigh, minimal -> low, none -> low
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I STARTUP REPORT -- radiance 2.10.1
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I CONFIGURATION -- every option not at its default, the value in force, and where it came from
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --model                            /data/models/muse-glimmer-1.5/muse-glimmer-1.5-unc-u5.rad  [models.muse-glimmer-1-5-unc.model]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --radiance-home                    $HOME/repos/radiance/build/radiance_home  [server.radiance-home]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --kernels                          glm@0.1.0,libavx@0.1.0,libr4d@0.5.0,spechub@0.1.0,libgeneric@0.1.0,libref@0.1.0  [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        every kernel library under --radiance-home, in the loader's order (a reference implementation last); architecture plugin museglimmer@0.1.0
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --tp                               1                                           [models.muse-glimmer-1-5-unc.tp]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --shard-trunk                      off                                         [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        this model's plugin declares no shard-trunk
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --shard-attn                       off                                         [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        this model's plugin declares no shard-attn
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --p2p                              n/a                                         [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        one rank: no collective crosses a card
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --max-num-batched-tokens           4096                                        [models.muse-glimmer-1-5-unc.max-num-batched-tokens]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --prefill-interleave               auto:1                                      [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        decode-only steps for as long as a chunk step took while prompts prefill beside decoding sequences
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --max-num-seqs                     2                                           [models.muse-glimmer-1-5-unc.max-num-seqs]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --max-model-len                    262144                                      [models.muse-glimmer-1-5-unc.max-model-len]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --gpu-headroom-mib                 512                                         [memory.gpu-headroom-mib]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --kv-cache-dtype                   i8                                          [models.muse-glimmer-1-5-unc.kv-cache-dtype]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --embedding-placement              ram                                         [models.muse-glimmer-1-5-unc.embedding-placement]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        the table is 2.50 GiB a rank: as asked
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --vision-tower-placement           ram                                         [models.muse-glimmer-1-5-unc.vision-tower-placement]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        the towers are 3.24 GiB a rank
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --ngram-placement                  n/a                                         [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        this model has no n-gram table
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --placement                        all_vram                                    [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        20.18 GiB of weights fit the 20.18 GiB weights pool
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --checkpoint-slots                 20                                          [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        10 a sequence for --max-num-seqs 2: geometric-backoff keeps 9 for a 262144-token session at a 2048-token interval, and one more for a running turn
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --num-speculative-tokens           7                                           [models.muse-glimmer-1-5-unc.num-speculative-tokens]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --draft-window                     adaptive                                    [models.muse-glimmer-1-5-unc.draft-window]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --host                             127.0.0.1                                   [server.host]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --port                             8095                                        [server.port]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --served-model-name                muse-glimmer-1-5-unc                        [models.muse-glimmer-1-5-unc]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --mm-max-patches                   1024                                        [models.muse-glimmer-1-5-unc.mm-max-patches]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --temp                             1                                           [models.muse-glimmer-1-5-unc.temp]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --top-k                            64                                          [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        from the container
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --top-p                            1                                           [models.muse-glimmer-1-5-unc.top-p]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --min-p                            0.005                                       [models.muse-glimmer-1-5-unc.min-p]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --reasoning-effort                 xhigh                                       [models.muse-glimmer-1-5-unc.reasoning-effort]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --reasoning-effort-map             max=xhigh,minimal=low,none=low              [models.muse-glimmer-1-5-unc.reasoning-effort-map]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --max-n                            8                                           [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        the larger of 8 and --max-num-seqs
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --max-queued-requests              16                                          [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        8 x --max-num-seqs
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   --http-threads                     32                                          [auto]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        one a hardware thread, at least 4
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   177 options at their default (-v lists every option; /diagnostics carries them all)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I ENVIRONMENT -- the RADIANCE_* variables set, by name; their values are not shown
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   none
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I DERIVED -- what startup worked out that no single option states
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   chained launches                   off
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        no drafter whose plugin measured a gain with them decodes speculatively
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   kernel selection                   libavx (host) 5651, libgeneric 1328, libr4d 4395 op bands
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attention:
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_dense -> attn_dense_h96_bf16
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_dense -> avx_attn_dense
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_paged -> attn_decode_h128_gqa16_i8
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_paged -> attn_decode_h128_gqa4_i8
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_paged -> attn_prefill_h128_gqa16_i8
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_paged -> attn_window_h128_gqa16_i8kv
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        attn_paged -> avx_attn_paged
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        kv_store -> avx_kv_store
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        kv_store -> kv_store_i8
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        qkv_norm_rope_kv_store -> qkv_norm_rope_kv_store_i8
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        rope -> avx_rope
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        rope -> rope_bf16
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   vram split                         weights 20.18 GiB (experts 0 B of it), KV cache 3.54 GiB, a card
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        VRAM budget, per card:
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          card total          31.86 GiB
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          already held       819.98 MiB   measured: driver context, code objects, anything else resident
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          driver drift        16.00 MiB   what that moves by after it is read: kept free
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          activation arena     1.07 GiB   computed from the buffer plan
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          step staging        56.69 MiB   the step batch's block tables and media staging, and the
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                                                          KV tiers' copy staging
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          hardware queues    230.70 MiB   2 a card at 35.35 MiB each, measured: the engine's streams
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          expert prefetch           0 B   the next-layer prefetch's ring of expert units and buffers
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          --gpu-headroom-mib 512.00 MiB   left unclaimed on purpose
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          ------------------------------
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          claimable           29.20 GiB
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          static weights      20.18 GiB   off the top: every rank's own shard, and not a share of anything
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          ------------------------------
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          elastic              9.02 GiB   the experts keep what the host pool cannot hold; the cache takes the rest
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                                                          and lends what no live request holds to the expert slab
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                            experts                 0 B   0% of it -- a dense model, so there is no expert plane for this share to fill and the
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                                                          cache took everything it could address
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                            kv cache           3.54 GiB   39% of it -- backs 2 sequences all at 262144 tokens at once, which is the worst case and
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                                                          more would be unusable
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                            unusable           5.48 GiB   neither side could take it: both are at their ceiling
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          ==============================
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          vram_weights        20.18 GiB   static + experts
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          vram_kv              3.54 GiB   the cache's share
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                          unclaimed            5.98 GiB   the headroom, the unusable above, and what MiB rounding
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                                                          could not place
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   weights by tier                    VRAM 20.18 GiB, host pool 5.74 GiB, container on disk 0 B, mapped 0 B (rank 0)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        the host pool holds the 5.74 GiB the placement flags put there (the token embedding, the encoder towers, the drafter's experts) beside the weights placed in it
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   kv cache                           3.54 GiB a card: 524352 tokens, 2.0 sessions at 262144
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        0 B of it is per-sequence state; nothing is lent: it is all the cache's
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   max-in-flight                      2
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I                                        live concurrency cap (ceiling --max-num-seqs 2)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I HARDWARE
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   host      AMD Ryzen Threadripper PRO 5955WX 16-Cores | 16 cores, 32 threads | RAM 125.67 GiB, 107.07 GiB available | swap 125.67 GiB, 826.79 MiB used
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   system    kernel 7.3.5-2-cachyos | CachyOS | no container seen | cgroup memory unlimited | memlock 8.00 MiB
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   memory    huge pages always (defrag defer+madvise, shmem advise) | ttm.pages_limit 62.83 GiB | pinned by this process 7.01 GiB
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   iommu     passthrough (the display devices' IOMMU groups are of type identity)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   amdgpu    cwsr_enable 1 | boot parameters: none that bear on a card
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   cpu       governor powersave, energy preference balance_performance (amd-pstate-epp) | io_uring available
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   runtime   HIP 7.17.0 | backend device
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   media     decoders libavformat 63.16.100
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   card 0000:53:00.0  rank 0 (device 0)  gfx1201 "AMD Radeon AI PRO R9700"  31.86 GiB VRAM  NUMA -1  driver amdgpu card1
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I       link   50:03.1 16.0 GT/s x16 (max 16.0 GT/s x16) -> 51:00.0 16.0 GT/s x16 (max 32.0 GT/s x16) -> 52:00.0 32.0 GT/s x16 (max 32.0 GT/s x16) -> 53:00.0 32.0 GT/s x16 (max 32.0 GT/s x16)  [read at 10% busy: a link at rest parks below its maximum]
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I       pcie   0: 2.5GT/s, x16 250Mhz | 1: 16.0GT/s, x16 616Mhz | *2: 16.0GT/s, x16 1143Mhz
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I       dma    copy lists not used: nothing streams weights onto this card
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I       power  cap 300 W (default 300 W, max 300 W) | voltage offset unknown | sclk 500-2350 MHz | mclk 96-1258 MHz | runtime pm active (control auto) | iommu group identity
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I FINDINGS -- 0 warnings, 3 notes
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   note link-capped: card 0000:53:00.0 (rank 0): the card's link is 32.0 GT/s x16 at most, and 0000:50:03.1 above it is 16.0 GT/s x16 at most
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I        why: the host side of the link bounds what the card can move to and from host memory: streamed experts, the host pool and the all-reduce when it goes through host memory
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I        fix: a slot with the card's full width and speed (the board manual says which slots share lanes), or no riser; nothing to do if the board has no faster slot
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   note swap-in-use: 826.79 MiB of swap is in use
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I        why: a host thread that faults on a swapped page stalls the step it is part of
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I        fix: free memory, or turn swap off on a machine that only serves
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I   note cpu-governor: the CPU governor is powersave with energy preference balance_performance
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I        why: the host side of a step -- scheduling, sampling, the n-gram gather, launch bookkeeping -- is single-threaded per rank, and a core that ramps slowly shows as host gap between steps
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I        fix: cpupower frequency-set -g performance, or echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I model muse-glimmer-1-5-unc serves  (/v1/completions; /v1/chat/completions with tools and reasoning)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I model muse-glimmer-1-5-unc: ready
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I model muse-glimmer-1-5-unc: loaded on card(s) 0 in 14.7 s, holding 24.84 GiB a card (paging owner 1)
+2026-12-21T09:19:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I server: listening on http://127.0.0.1:8095 (32 threads, up to 80)
+2026-12-21T09:20:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-586b89627122ac8a29e4a138 chat from 127.0.0.1:46154 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:20:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I recorded pass: draft pass -1 at 153 token(s) -- 18 records, 5 of the 18 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+2026-12-21T09:20:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I recorded pass: draft pass 1 at 8 token(s) -- 80 records, 0 of the 80 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+2026-12-21T09:20:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-586b89627122ac8a29e4a138 done from 127.0.0.1:46154 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:20:03+01:00 cachyos-ai systemd[1072]: Started LLM muse15unc: Meta Muse Glimmer 1.5 30B (abliterated, rank-2, u5, DFlash2) ueber radiance (gfx1201), Bilder + Video, 262K, llm-meter auf 8080.
+2026-12-21T09:21:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: [swscaler @ 0x7fb17cfaed00] deprecated pixel format used, make sure you did set range correctly
+2026-12-21T09:21:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-79532645840275584773c790 chat stream from 127.0.0.1:32810 model=muse-glimmer-1-5-unc msgs=296 tools=6 prompt=180163 tok n=1 max_tokens=32768
+2026-12-21T09:21:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I device: card 0 copy lists go to DMA engine 0 on a queue of this process's own (0.9 ms to open)
+2026-12-21T09:21:55+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d67aecab7c3f7873db4c558f chat from 127.0.0.1:38092 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:21:59+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d67aecab7c3f7873db4c558f done from 127.0.0.1:38092 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=4.52s 4.52s
+2026-12-21T09:22:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I recorded pass: draft pass 0 at 2048 token(s) -- 1854 records, 0 of the 1854 dispatches unordered behind the one before; 0 host op(s), 0 table refresh point(s) and 0 routing report(s) between the played stretches
+2026-12-21T09:22:59+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-79532645840275584773c790 done from 127.0.0.1:32810 finish=tool_calls prompt=180163 (cache 0) gen=126 reason=0 ttft=107.99s 82.5 tok/s 109.51s
+2026-12-21T09:23:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: [swscaler @ 0x7fb17c536c00] deprecated pixel format used, make sure you did set range correctly
+2026-12-21T09:23:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fa472956bea75376d2bb59a2 chat stream from 127.0.0.1:32810 model=muse-glimmer-1-5-unc msgs=298 tools=6 prompt=180629 tok n=1 max_tokens=32768
+2026-12-21T09:23:05+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fa472956bea75376d2bb59a2 done from 127.0.0.1:32810 finish=stop prompt=180629 (cache 178176) gen=233 reason=0 ttft=2.44s 68.6 tok/s 5.82s
+2026-12-21T09:23:56+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9c61bc8605bd6544391e6a34 chat from 127.0.0.1:37880 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:23:56+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9c61bc8605bd6544391e6a34 done from 127.0.0.1:37880 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:25:46+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d51de3d5d960568091231616 chat stream from 127.0.0.1:37220 model=muse-glimmer-1-5-unc msgs=2 tools=5 prompt=15948 tok n=1 max_tokens=241098
+2026-12-21T09:25:55+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d51de3d5d960568091231616 done from 127.0.0.1:37220 finish=tool_calls prompt=15948 (cache 0) gen=173 reason=0 ttft=6.37s 69.2 tok/s 8.86s
+2026-12-21T09:25:55+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d761cff36aa3fdaacdaa3ecd chat stream from 127.0.0.1:37220 model=muse-glimmer-1-5-unc msgs=4 tools=5 prompt=16178 tok n=1 max_tokens=241880
+2026-12-21T09:25:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a7c7633174b2c89f4a1379e6 chat from 127.0.0.1:48638 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:25:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a7c7633174b2c89f4a1379e6 done from 127.0.0.1:48638 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.19s 0.19s
+2026-12-21T09:28:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-70b28125223389b8032ae4d8 chat from 127.0.0.1:49396 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:28:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-70b28125223389b8032ae4d8 done from 127.0.0.1:49396 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.17s 0.17s
+2026-12-21T09:28:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d761cff36aa3fdaacdaa3ecd done from 127.0.0.1:37220 finish=tool_calls prompt=16178 (cache 14336) gen=5591 reason=0 ttft=0.84s 44.7 tok/s 125.94s
+2026-12-21T09:28:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fb432996a120170f2d46ce68 chat stream from 127.0.0.1:37220 model=muse-glimmer-1-5-unc msgs=6 tools=5 prompt=21832 tok n=1 max_tokens=236228
+2026-12-21T09:28:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fb432996a120170f2d46ce68 done from 127.0.0.1:37220 finish=tool_calls prompt=21832 (cache 14336) gen=393 reason=0 ttft=3.36s 51.3 tok/s 11.00s
+2026-12-21T09:28:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f5b311a174121128c87bca1a chat stream from 127.0.0.1:37220 model=muse-glimmer-1-5-unc msgs=8 tools=5 prompt=22212 tok n=1 max_tokens=235813
+2026-12-21T09:28:17+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f5b311a174121128c87bca1a done from 127.0.0.1:37220 finish=tool_calls prompt=22212 (cache 20480) gen=338 reason=0 ttft=0.80s 98.0 tok/s 4.24s
+2026-12-21T09:28:17+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1314f4d8ac74c154dbc4f18a chat stream from 127.0.0.1:37220 model=muse-glimmer-1-5-unc msgs=10 tools=5 prompt=22573 tok n=1 max_tokens=235488
+2026-12-21T09:28:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: W server: a reply left the 'plugin:museglimmer' reply format and was read by its recovery rules; at trace level the reply is logged
+2026-12-21T09:28:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1314f4d8ac74c154dbc4f18a done from 127.0.0.1:37220 finish=tool_calls prompt=22573 (cache 20480) gen=1108 reason=0 ttft=1.02s 115.8 tok/s 10.57s
+2026-12-21T09:28:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9c1575265ed3b11c3acbb105 chat stream from 127.0.0.1:37220 model=muse-glimmer-1-5-unc msgs=16 tools=5 prompt=23883 tok n=1 max_tokens=234315
+2026-12-21T09:28:29+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9c1575265ed3b11c3acbb105 done from 127.0.0.1:37220 finish=tool_calls prompt=23883 (cache 22528) gen=132 reason=0 ttft=0.67s 101.7 tok/s 1.95s
+2026-12-21T09:28:40+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-653ed9a17c63371468cca936 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=18 tools=5 prompt=24117 tok n=1 max_tokens=233954
+2026-12-21T09:28:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-653ed9a17c63371468cca936 done from 127.0.0.1:45556 finish=tool_calls prompt=24117 (cache 22528) gen=918 reason=0 ttft=0.88s 88.9 tok/s 11.20s
+2026-12-21T09:28:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e5255722b5dce5ed3fd4bec9 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=20 tools=5 prompt=25020 tok n=1 max_tokens=233003
+2026-12-21T09:28:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e5255722b5dce5ed3fd4bec9 done from 127.0.0.1:45556 finish=tool_calls prompt=25020 (cache 22528) gen=641 reason=0 ttft=1.17s 125.8 tok/s 6.26s
+2026-12-21T09:28:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-82423601a2efba1aa700eb96 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=22 tools=5 prompt=25702 tok n=1 max_tokens=232377
+2026-12-21T09:29:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-82423601a2efba1aa700eb96 done from 127.0.0.1:45556 finish=tool_calls prompt=25702 (cache 24576) gen=1289 reason=0 ttft=0.57s 92.7 tok/s 14.46s
+2026-12-21T09:29:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a0b8801bf11b104656700f87 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=24 tools=5 prompt=27032 tok n=1 max_tokens=231046
+2026-12-21T09:29:20+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a0b8801bf11b104656700f87 done from 127.0.0.1:45556 finish=tool_calls prompt=27032 (cache 24576) gen=618 reason=0 ttft=1.16s 100.7 tok/s 7.29s
+2026-12-21T09:29:20+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-27938f01159e9c04e2cbf7b3 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=26 tools=5 prompt=27700 tok n=1 max_tokens=230332
+2026-12-21T09:29:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-27938f01159e9c04e2cbf7b3 done from 127.0.0.1:45556 finish=tool_calls prompt=27700 (cache 26624) gen=482 reason=0 ttft=0.56s 107.0 tok/s 5.05s
+2026-12-21T09:29:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ecf4e304041f101d252e6b2e chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=28 tools=5 prompt=28192 tok n=1 max_tokens=229723
+2026-12-21T09:29:49+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ecf4e304041f101d252e6b2e done from 127.0.0.1:45556 finish=tool_calls prompt=28192 (cache 26624) gen=2802 reason=0 ttft=0.81s 122.3 tok/s 23.72s
+2026-12-21T09:29:49+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-decdd3682236b72deda062b4 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=30 tools=5 prompt=31034 tok n=1 max_tokens=226489
+2026-12-21T09:30:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-bb9da82e6b4e52685e50d08b chat from 127.0.0.1:56864 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:30:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-bb9da82e6b4e52685e50d08b done from 127.0.0.1:56864 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.18s 0.18s
+2026-12-21T09:32:04+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c98426d8bede4b8272bb373 chat from 127.0.0.1:60560 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:32:04+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c98426d8bede4b8272bb373 done from 127.0.0.1:60560 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.20s 0.20s
+2026-12-21T09:32:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-decdd3682236b72deda062b4 done from 127.0.0.1:45556 finish=tool_calls prompt=31034 (cache 26624) gen=12973 reason=0 ttft=2.09s 89.2 tok/s 147.58s
+2026-12-21T09:32:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-17a12a869d86c936345906c8 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=32 tools=5 prompt=44059 tok n=1 max_tokens=211524
+2026-12-21T09:32:35+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-17a12a869d86c936345906c8 done from 127.0.0.1:45556 finish=tool_calls prompt=44059 (cache 30720) gen=1315 reason=0 ttft=6.46s 106.3 tok/s 18.82s
+2026-12-21T09:32:35+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6642fe23d50da1230aaac070 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=34 tools=5 prompt=45383 tok n=1 max_tokens=209952
+2026-12-21T09:32:46+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6642fe23d50da1230aaac070 done from 127.0.0.1:45556 finish=tool_calls prompt=45383 (cache 43008) gen=1294 reason=0 ttft=1.27s 135.2 tok/s 10.83s
+2026-12-21T09:32:46+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c0daa2cb19f6be78a6dda546 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=36 tools=5 prompt=46729 tok n=1 max_tokens=208451
+2026-12-21T09:33:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c0daa2cb19f6be78a6dda546 done from 127.0.0.1:45556 finish=tool_calls prompt=46729 (cache 45056) gen=3352 reason=0 ttft=0.90s 127.2 tok/s 27.24s
+2026-12-21T09:33:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9641b8bc611584d84053a96d chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=38 tools=5 prompt=50106 tok n=1 max_tokens=204539
+2026-12-21T09:34:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ec8e72bef1cf3642fdc9e2df chat from 127.0.0.1:56376 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:34:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ec8e72bef1cf3642fdc9e2df done from 127.0.0.1:56376 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.21s 0.21s
+2026-12-21T09:34:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9641b8bc611584d84053a96d done from 127.0.0.1:45556 finish=tool_calls prompt=50106 (cache 45056) gen=7224 reason=0 ttft=2.58s 101.1 tok/s 74.03s
+2026-12-21T09:34:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6dc4af6d6bd37c707d8a8163 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=40 tools=5 prompt=57356 tok n=1 max_tokens=196201
+2026-12-21T09:34:35+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6dc4af6d6bd37c707d8a8163 done from 127.0.0.1:45556 finish=tool_calls prompt=57356 (cache 49152) gen=381 reason=0 ttft=4.36s 100.3 tok/s 8.15s
+2026-12-21T09:34:36+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-7209cfe19e85da689e1496fc chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=42 tools=5 prompt=57748 tok n=1 max_tokens=195732
+2026-12-21T09:34:47+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-7209cfe19e85da689e1496fc done from 127.0.0.1:45556 finish=tool_calls prompt=57748 (cache 57344) gen=1059 reason=0 ttft=0.30s 95.5 tok/s 11.39s
+2026-12-21T09:34:47+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-16ab26edb2a3f3eaa776f1a6 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=44 tools=5 prompt=58793 tok n=1 max_tokens=194504
+2026-12-21T09:34:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-16ab26edb2a3f3eaa776f1a6 done from 127.0.0.1:45556 finish=tool_calls prompt=58793 (cache 57344) gen=936 reason=0 ttft=0.81s 90.6 tok/s 11.14s
+2026-12-21T09:34:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c547adb5de7b9c7c9007ece6 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=46 tools=5 prompt=59780 tok n=1 max_tokens=193444
+2026-12-21T09:36:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4c3e80b4037841af8dea6d50 chat from 127.0.0.1:60936 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:36:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4c3e80b4037841af8dea6d50 done from 127.0.0.1:60936 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.21s 0.21s
+2026-12-21T09:36:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c547adb5de7b9c7c9007ece6 done from 127.0.0.1:45556 finish=tool_calls prompt=59780 (cache 57344) gen=5136 reason=0 ttft=1.41s 45.6 tok/s 113.96s
+2026-12-21T09:36:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b1dd2328bc0e0019983d625b chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=48 tools=5 prompt=64945 tok n=1 max_tokens=187475
+2026-12-21T09:36:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b1dd2328bc0e0019983d625b done from 127.0.0.1:45556 finish=tool_calls prompt=64945 (cache 59392) gen=276 reason=0 ttft=3.05s 103.4 tok/s 5.71s
+2026-12-21T09:36:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fffeffa0903451c4a838a837 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=50 tools=5 prompt=65261 tok n=1 max_tokens=187128
+2026-12-21T09:37:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fffeffa0903451c4a838a837 done from 127.0.0.1:45556 finish=tool_calls prompt=65261 (cache 63488) gen=1647 reason=0 ttft=0.97s 87.1 tok/s 19.86s
+2026-12-21T09:37:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b5fbf3122eb084b066102511 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=52 tools=5 prompt=66936 tok n=1 max_tokens=185184
+2026-12-21T09:38:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b0bf9bbacbcd353239fde629 chat from 127.0.0.1:37808 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:38:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b0bf9bbacbcd353239fde629 done from 127.0.0.1:37808 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.21s 0.21s
+2026-12-21T09:38:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b5fbf3122eb084b066102511 done from 127.0.0.1:45556 finish=tool_calls prompt=66936 (cache 63488) gen=7599 reason=0 ttft=1.97s 122.1 tok/s 64.22s
+2026-12-21T09:38:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-73369c443d702bde81ef880f chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=54 tools=5 prompt=74563 tok n=1 max_tokens=176413
+2026-12-21T09:38:41+01:00 cachyos-ai llm-muse15unc-run[2576872]: W server: a reply left the 'plugin:museglimmer' reply format and was read by its recovery rules; at trace level the reply is logged
+2026-12-21T09:38:41+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-73369c443d702bde81ef880f done from 127.0.0.1:45556 finish=tool_calls prompt=74563 (cache 65536) gen=738 reason=0 ttft=5.18s 54.7 tok/s 18.66s
+2026-12-21T09:38:41+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4b1bdf533c17135de8ccdfa1 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=57 tools=5 prompt=75343 tok n=1 max_tokens=175516
+2026-12-21T09:38:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4b1bdf533c17135de8ccdfa1 done from 127.0.0.1:45556 finish=tool_calls prompt=75343 (cache 73728) gen=67 reason=0 ttft=1.02s 88.9 tok/s 1.76s
+2026-12-21T09:38:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-aff12a9ef6a9e0daf6a7c804 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=59 tools=5 prompt=76261 tok n=1 max_tokens=174432
+2026-12-21T09:38:48+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-aff12a9ef6a9e0daf6a7c804 done from 127.0.0.1:45556 finish=tool_calls prompt=76261 (cache 73728) gen=184 reason=0 ttft=1.60s 69.9 tok/s 4.22s
+2026-12-21T09:38:49+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ca15d57f5994bbbe7a78580f chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=61 tools=5 prompt=77528 tok n=1 max_tokens=173122
+2026-12-21T09:38:51+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ca15d57f5994bbbe7a78580f done from 127.0.0.1:45556 finish=tool_calls prompt=77528 (cache 75776) gen=159 reason=0 ttft=1.06s 87.0 tok/s 2.88s
+2026-12-21T09:38:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c054e506ebd28565167d0f27 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=63 tools=5 prompt=77767 tok n=1 max_tokens=172720
+2026-12-21T09:38:54+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c054e506ebd28565167d0f27 done from 127.0.0.1:45556 finish=tool_calls prompt=77767 (cache 75776) gen=154 reason=0 ttft=1.26s 134.9 tok/s 2.39s
+2026-12-21T09:38:54+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-977c0f2dc010f13991ae1b6e chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=65 tools=5 prompt=78019 tok n=1 max_tokens=172481
+2026-12-21T09:38:56+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-977c0f2dc010f13991ae1b6e done from 127.0.0.1:45556 finish=tool_calls prompt=78019 (cache 75776) gen=89 reason=0 ttft=1.42s 138.5 tok/s 2.05s
+2026-12-21T09:38:56+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-eaca029207cc58f9eb17c256 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=67 tools=5 prompt=78254 tok n=1 max_tokens=172193
+2026-12-21T09:38:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-eaca029207cc58f9eb17c256 done from 127.0.0.1:45556 finish=tool_calls prompt=78254 (cache 77824) gen=116 reason=0 ttft=0.36s 117.0 tok/s 1.35s
+2026-12-21T09:38:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-47f6482b2710e7a7b5fd20ff chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=69 tools=5 prompt=78406 tok n=1 max_tokens=172000
+2026-12-21T09:39:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-47f6482b2710e7a7b5fd20ff done from 127.0.0.1:45556 finish=tool_calls prompt=78406 (cache 77824) gen=103 reason=0 ttft=0.49s 86.6 tok/s 1.67s
+2026-12-21T09:39:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4bdf0ca5d7106b87209eab1d chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=71 tools=5 prompt=78769 tok n=1 max_tokens=171591
+2026-12-21T09:39:02+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4bdf0ca5d7106b87209eab1d done from 127.0.0.1:45556 finish=tool_calls prompt=78769 (cache 77824) gen=205 reason=0 ttft=0.60s 99.5 tok/s 2.65s
+2026-12-21T09:39:02+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-7eb527f8446bad0c1109046a chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=73 tools=5 prompt=79022 tok n=1 max_tokens=171303
+2026-12-21T09:39:04+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-7eb527f8446bad0c1109046a done from 127.0.0.1:45556 finish=tool_calls prompt=79022 (cache 77824) gen=84 reason=0 ttft=0.77s 94.5 tok/s 1.65s
+2026-12-21T09:39:04+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-523c9cfbbc6aa740ed155224 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=75 tools=5 prompt=79314 tok n=1 max_tokens=170937
+2026-12-21T09:39:07+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-523c9cfbbc6aa740ed155224 done from 127.0.0.1:45556 finish=tool_calls prompt=79314 (cache 77824) gen=365 reason=0 ttft=0.88s 149.4 tok/s 3.31s
+2026-12-21T09:39:07+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-3648d60e88e2d019fabd951a chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=77 tools=5 prompt=79725 tok n=1 max_tokens=170472
+2026-12-21T09:39:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-3648d60e88e2d019fabd951a done from 127.0.0.1:45556 finish=tool_calls prompt=79725 (cache 77824) gen=99 reason=0 ttft=1.15s 82.8 tok/s 2.33s
+2026-12-21T09:39:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c022411ec5b68106a257a73 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=79 tools=5 prompt=79923 tok n=1 max_tokens=170256
+2026-12-21T09:39:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c022411ec5b68106a257a73 done from 127.0.0.1:45556 finish=tool_calls prompt=79923 (cache 77824) gen=108 reason=0 ttft=1.41s 114.4 tok/s 2.35s
+2026-12-21T09:39:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-37ea03fbacb33556393948eb chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=81 tools=5 prompt=80192 tok n=1 max_tokens=169956
+2026-12-21T09:39:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-37ea03fbacb33556393948eb done from 127.0.0.1:45556 finish=tool_calls prompt=80192 (cache 79872) gen=146 reason=0 ttft=0.29s 155.1 tok/s 1.22s
+2026-12-21T09:39:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fa329c307fb895f7246a2a63 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=83 tools=5 prompt=80386 tok n=1 max_tokens=169734
+2026-12-21T09:39:15+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fa329c307fb895f7246a2a63 done from 127.0.0.1:45556 finish=tool_calls prompt=80386 (cache 79872) gen=113 reason=0 ttft=0.45s 143.0 tok/s 1.24s
+2026-12-21T09:39:15+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e233ab6cd643461dd752e4de chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=85 tools=5 prompt=80557 tok n=1 max_tokens=169549
+2026-12-21T09:39:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e233ab6cd643461dd752e4de done from 127.0.0.1:45556 finish=tool_calls prompt=80557 (cache 79872) gen=113 reason=0 ttft=0.47s 152.8 tok/s 1.20s
+2026-12-21T09:39:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-7facdbd3e990b3df5c08f8fb chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=87 tools=5 prompt=80728 tok n=1 max_tokens=169352
+2026-12-21T09:39:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-7facdbd3e990b3df5c08f8fb done from 127.0.0.1:45556 finish=tool_calls prompt=80728 (cache 79872) gen=130 reason=0 ttft=0.62s 145.9 tok/s 1.50s
+2026-12-21T09:39:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6239b00d55fcd3e727aa1a81 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=89 tools=5 prompt=80916 tok n=1 max_tokens=169136
+2026-12-21T09:39:20+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6239b00d55fcd3e727aa1a81 done from 127.0.0.1:45556 finish=tool_calls prompt=80916 (cache 79872) gen=158 reason=0 ttft=0.72s 133.7 tok/s 1.90s
+2026-12-21T09:39:20+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c3e25cf317f15ba64c815e1 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=91 tools=5 prompt=81066 tok n=1 max_tokens=168890
+2026-12-21T09:39:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c3e25cf317f15ba64c815e1 done from 127.0.0.1:45556 finish=tool_calls prompt=81066 (cache 79872) gen=92 reason=0 ttft=0.80s 108.7 tok/s 1.63s
+2026-12-21T09:39:23+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6e1411ec05370a9f3699597d chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=93 tools=5 prompt=81264 tok n=1 max_tokens=168747
+2026-12-21T09:39:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6e1411ec05370a9f3699597d done from 127.0.0.1:45556 finish=tool_calls prompt=81264 (cache 79872) gen=83 reason=0 ttft=0.98s 98.4 tok/s 1.81s
+2026-12-21T09:39:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-472084321fcd3d9e14f0fa27 chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=95 tools=5 prompt=81520 tok n=1 max_tokens=168399
+2026-12-21T09:39:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-472084321fcd3d9e14f0fa27 done from 127.0.0.1:45556 finish=tool_calls prompt=81520 (cache 79872) gen=134 reason=0 ttft=1.05s 128.2 tok/s 2.09s
+2026-12-21T09:39:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-25618cdaac01429e41a856df chat stream from 127.0.0.1:45556 model=muse-glimmer-1-5-unc msgs=97 tools=5 prompt=81687 tok n=1 max_tokens=168221
+2026-12-21T09:39:28+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-25618cdaac01429e41a856df done from 127.0.0.1:45556 finish=tool_calls prompt=81687 (cache 79872) gen=52 reason=0 ttft=1.15s 126.9 tok/s 1.56s
+2026-12-21T09:39:33+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-413339b944020b02deac3f42 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=99 tools=5 prompt=82090 tok n=1 max_tokens=167875
+2026-12-21T09:39:40+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-413339b944020b02deac3f42 done from 127.0.0.1:40878 finish=tool_calls prompt=82090 (cache 79872) gen=571 reason=0 ttft=1.48s 113.9 tok/s 6.49s
+2026-12-21T09:39:40+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1fbedf54abe4759d7763159b chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=101 tools=5 prompt=82653 tok n=1 max_tokens=167066
+2026-12-21T09:40:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a5dace8f2ac2ba8f40044a7c chat from 127.0.0.1:34394 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:40:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a5dace8f2ac2ba8f40044a7c done from 127.0.0.1:34394 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.23s 0.23s
+2026-12-21T09:42:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6dba1876b13678a0b19c5b2d chat from 127.0.0.1:52962 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:42:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6dba1876b13678a0b19c5b2d done from 127.0.0.1:52962 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.23s 0.23s
+2026-12-21T09:42:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1fbedf54abe4759d7763159b done from 127.0.0.1:40878 finish=tool_calls prompt=82653 (cache 81920) gen=17347 reason=0 ttft=0.48s 109.6 tok/s 158.75s
+2026-12-21T09:42:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f0f77ef33b669f97756c2cb2 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=103 tools=5 prompt=100029 tok n=1 max_tokens=147129
+2026-12-21T09:42:54+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f0f77ef33b669f97756c2cb2 done from 127.0.0.1:40878 finish=tool_calls prompt=100029 (cache 81920) gen=2222 reason=0 ttft=11.14s 90.4 tok/s 35.71s
+2026-12-21T09:42:54+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4b047d6cec7707a628a56781 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=105 tools=5 prompt=102280 tok n=1 max_tokens=144539
+2026-12-21T09:42:59+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4b047d6cec7707a628a56781 done from 127.0.0.1:40878 finish=tool_calls prompt=102280 (cache 98304) gen=127 reason=0 ttft=2.63s 74.2 tok/s 4.33s
+2026-12-21T09:43:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4a3b5b495f8672f0c36f8e6b chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=107 tools=5 prompt=103049 tok n=1 max_tokens=143633
+2026-12-21T09:43:05+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4a3b5b495f8672f0c36f8e6b done from 127.0.0.1:40878 finish=tool_calls prompt=103049 (cache 100352) gen=195 reason=0 ttft=1.89s 63.7 tok/s 4.94s
+2026-12-21T09:43:05+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9590a3a0fee430c921d681c1 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=109 tools=5 prompt=103544 tok n=1 max_tokens=143166
+2026-12-21T09:43:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9590a3a0fee430c921d681c1 done from 127.0.0.1:40878 finish=tool_calls prompt=103544 (cache 102400) gen=121 reason=0 ttft=0.85s 87.0 tok/s 2.23s
+2026-12-21T09:43:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-297ccb9754ec4b67f197c4b4 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=111 tools=5 prompt=103831 tok n=1 max_tokens=142793
+2026-12-21T09:43:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-297ccb9754ec4b67f197c4b4 done from 127.0.0.1:40878 finish=tool_calls prompt=103831 (cache 102400) gen=115 reason=0 ttft=1.05s 142.9 tok/s 1.85s
+2026-12-21T09:43:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c4ef509565393792c1b8147 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=113 tools=5 prompt=104336 tok n=1 max_tokens=142188
+2026-12-21T09:43:17+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c4ef509565393792c1b8147 done from 127.0.0.1:40878 finish=tool_calls prompt=104336 (cache 102400) gen=705 reason=0 ttft=1.35s 113.5 tok/s 7.55s
+2026-12-21T09:43:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-8e8fcd37ae4f99ea0af551aa chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=115 tools=5 prompt=105119 tok n=1 max_tokens=141288
+2026-12-21T09:43:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-8e8fcd37ae4f99ea0af551aa done from 127.0.0.1:40878 finish=tool_calls prompt=105119 (cache 102400) gen=66 reason=0 ttft=1.91s 144.6 tok/s 2.36s
+2026-12-21T09:43:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-47bf3811b4f8007f7c0757c2 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=117 tools=5 prompt=105369 tok n=1 max_tokens=140967
+2026-12-21T09:43:23+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-47bf3811b4f8007f7c0757c2 done from 127.0.0.1:40878 finish=tool_calls prompt=105369 (cache 104448) gen=88 reason=0 ttft=0.75s 102.9 tok/s 1.60s
+2026-12-21T09:43:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0fefbdf0d764c83f6b4db3c8 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=119 tools=5 prompt=105584 tok n=1 max_tokens=140787
+2026-12-21T09:43:26+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0fefbdf0d764c83f6b4db3c8 done from 127.0.0.1:40878 finish=tool_calls prompt=105584 (cache 104448) gen=88 reason=0 ttft=0.88s 124.7 tok/s 1.58s
+2026-12-21T09:43:26+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fbc852585dda0bc8453c36a5 chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=121 tools=5 prompt=105868 tok n=1 max_tokens=140411
+2026-12-21T09:43:29+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fbc852585dda0bc8453c36a5 done from 127.0.0.1:40878 finish=tool_calls prompt=105868 (cache 104448) gen=176 reason=0 ttft=1.05s 125.7 tok/s 2.44s
+2026-12-21T09:43:29+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b2c822868e513bc3794d568d chat stream from 127.0.0.1:40878 model=muse-glimmer-1-5-unc msgs=123 tools=5 prompt=106078 tok n=1 max_tokens=140172
+2026-12-21T09:43:31+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b2c822868e513bc3794d568d done from 127.0.0.1:40878 finish=tool_calls prompt=106078 (cache 104448) gen=67 reason=0 ttft=1.17s 119.9 tok/s 1.72s
+2026-12-21T09:43:35+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0455ac1042b7ae5c820a7389 chat stream from 127.0.0.1:41166 model=muse-glimmer-1-5-unc msgs=125 tools=5 prompt=106506 tok n=1 max_tokens=139808
+2026-12-21T09:43:41+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0455ac1042b7ae5c820a7389 done from 127.0.0.1:41166 finish=tool_calls prompt=106506 (cache 104448) gen=515 reason=0 ttft=1.55s 117.1 tok/s 5.94s
+2026-12-21T09:43:41+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-8395b65d2e31d81949e1db91 chat stream from 127.0.0.1:41166 model=muse-glimmer-1-5-unc msgs=127 tools=5 prompt=107048 tok n=1 max_tokens=139057
+2026-12-21T09:43:47+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-8395b65d2e31d81949e1db91 done from 127.0.0.1:41166 finish=tool_calls prompt=107048 (cache 106496) gen=607 reason=0 ttft=0.50s 118.8 tok/s 5.60s
+2026-12-21T09:43:47+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-79a1d01eb6e3992d13161c2f chat stream from 127.0.0.1:41166 model=muse-glimmer-1-5-unc msgs=129 tools=5 prompt=107697 tok n=1 max_tokens=138326
+2026-12-21T09:43:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: W server: a reply left the 'plugin:museglimmer' reply format and was read by its recovery rules; at trace level the reply is logged
+2026-12-21T09:43:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-79a1d01eb6e3992d13161c2f done from 127.0.0.1:41166 finish=tool_calls prompt=107697 (cache 106496) gen=1108 reason=0 ttft=0.91s 121.2 tok/s 10.04s
+2026-12-21T09:43:57+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-da27cec4e871b5146bd1a70c chat stream from 127.0.0.1:41166 model=muse-glimmer-1-5-unc msgs=133 tools=5 prompt=108945 tok n=1 max_tokens=136975
+2026-12-21T09:44:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-da27cec4e871b5146bd1a70c done from 127.0.0.1:41166 finish=tool_calls prompt=108945 (cache 106496) gen=104 reason=0 ttft=1.74s 122.0 tok/s 2.59s
+2026-12-21T09:44:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e16dd73cabbec63b694acd82 chat stream from 127.0.0.1:50004 model=muse-glimmer-1-5-unc msgs=135 tools=5 prompt=110251 tok n=1 max_tokens=136066
+2026-12-21T09:44:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e16dd73cabbec63b694acd82 done from 127.0.0.1:50004 finish=tool_calls prompt=110251 (cache 108544) gen=225 reason=0 ttft=1.27s 52.2 tok/s 5.56s
+2026-12-21T09:44:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-78331eda3308a7f113339000 chat stream from 127.0.0.1:50004 model=muse-glimmer-1-5-unc msgs=137 tools=5 prompt=110732 tok n=1 max_tokens=134895
+2026-12-21T09:44:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d0eeb66ff23263b8f88c721b chat from 127.0.0.1:55038 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:44:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d0eeb66ff23263b8f88c721b done from 127.0.0.1:55038 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.25s 0.25s
+2026-12-21T09:44:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-78331eda3308a7f113339000 done from 127.0.0.1:50004 finish=tool_calls prompt=110732 (cache 108544) gen=435 reason=0 ttft=1.65s 118.6 tok/s 5.31s
+2026-12-21T09:44:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0e4264d57962a1eb28e92ce7 chat stream from 127.0.0.1:55038 model=muse-glimmer-1-5-unc msgs=139 tools=5 prompt=111741 tok n=1 max_tokens=133945
+2026-12-21T09:44:24+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0e4264d57962a1eb28e92ce7 done from 127.0.0.1:55038 finish=tool_calls prompt=111741 (cache 110592) gen=129 reason=0 ttft=0.90s 75.8 tok/s 2.59s
+2026-12-21T09:46:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1532b683cb3fe55a1833d5f6 chat from 127.0.0.1:39976 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:46:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1532b683cb3fe55a1833d5f6 done from 127.0.0.1:39976 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:48:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f4273bdd50cb8ed4a39e1d71 chat from 127.0.0.1:35346 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:48:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f4273bdd50cb8ed4a39e1d71 done from 127.0.0.1:35346 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:50:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-51a365ce9d175c489ca4bfbc chat from 127.0.0.1:36034 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:50:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-51a365ce9d175c489ca4bfbc done from 127.0.0.1:36034 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:52:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-50a12130389d0eebb78aa928 chat from 127.0.0.1:37466 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:52:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-50a12130389d0eebb78aa928 done from 127.0.0.1:37466 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:54:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-2df6d3f1a27f8c5437da451a chat from 127.0.0.1:60142 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:54:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-2df6d3f1a27f8c5437da451a done from 127.0.0.1:60142 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:56:24+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1806d85e5bc21f86ede3840d chat from 127.0.0.1:58992 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:56:24+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1806d85e5bc21f86ede3840d done from 127.0.0.1:58992 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:58:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c7fcfedcf0bb577a635e1b8c chat from 127.0.0.1:55336 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:58:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c7fcfedcf0bb577a635e1b8c done from 127.0.0.1:55336 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T10:00:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d39e96d663914381f2d82a3c chat from 127.0.0.1:35200 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:00:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d39e96d663914381f2d82a3c done from 127.0.0.1:35200 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T10:01:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a804d35e35fbed4fe9a3e2e0 chat stream from 127.0.0.1:58140 model=muse-glimmer-1-5-unc msgs=142 tools=5 prompt=111905 tok n=1 max_tokens=133477
+2026-12-21T10:01:17+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a804d35e35fbed4fe9a3e2e0 done from 127.0.0.1:58140 finish=tool_calls prompt=111905 (cache 110592) gen=184 reason=0 ttft=1.07s 60.3 tok/s 4.10s
+2026-12-21T10:01:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-35637a7dfebbec70cffbfc50 chat stream from 127.0.0.1:51442 model=muse-glimmer-1-5-unc msgs=144 tools=5 prompt=112055 tok n=1 max_tokens=133239
+2026-12-21T10:01:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-35637a7dfebbec70cffbfc50 done from 127.0.0.1:51442 finish=tool_calls prompt=112055 (cache 110592) gen=162 reason=0 ttft=1.08s 69.4 tok/s 3.40s
+2026-12-21T10:01:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-022f6bda992a6699eb6f251f chat stream from 127.0.0.1:51464 model=muse-glimmer-1-5-unc msgs=146 tools=5 prompt=112354 tok n=1 max_tokens=132887
+2026-12-21T10:01:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-022f6bda992a6699eb6f251f done from 127.0.0.1:51464 finish=tool_calls prompt=112354 (cache 110592) gen=133 reason=0 ttft=1.26s 91.7 tok/s 2.70s
+2026-12-21T10:01:33+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-962681efbee7b3dc48b563bd chat stream from 127.0.0.1:48124 model=muse-glimmer-1-5-unc msgs=148 tools=5 prompt=112753 tok n=1 max_tokens=132658
+2026-12-21T10:01:36+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-962681efbee7b3dc48b563bd done from 127.0.0.1:48124 finish=tool_calls prompt=112753 (cache 110592) gen=98 reason=0 ttft=1.62s 103.5 tok/s 2.56s
+2026-12-21T10:01:42+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-537e705df48e540311770d02 chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=150 tools=5 prompt=112911 tok n=1 max_tokens=132321
+2026-12-21T10:01:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-537e705df48e540311770d02 done from 127.0.0.1:42256 finish=tool_calls prompt=112911 (cache 112640) gen=49 reason=0 ttft=0.38s 110.6 tok/s 0.81s
+2026-12-21T10:01:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a6c63ef958665068ffaa79e4 chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=152 tools=5 prompt=113036 tok n=1 max_tokens=132200
+2026-12-21T10:01:45+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a6c63ef958665068ffaa79e4 done from 127.0.0.1:42256 finish=tool_calls prompt=113036 (cache 112640) gen=60 reason=0 ttft=0.50s 104.8 tok/s 1.07s
+2026-12-21T10:01:46+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-692ca21928d8fb09d991ac5a chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=155 tools=5 prompt=113403 tok n=1 max_tokens=130474
+2026-12-21T10:01:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-692ca21928d8fb09d991ac5a done from 127.0.0.1:42256 finish=tool_calls prompt=113403 (cache 112640) gen=276 reason=0 ttft=0.77s 52.1 tok/s 6.06s
+2026-12-21T10:01:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fc6739f1004e8c60233978ae chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=157 tools=5 prompt=114583 tok n=1 max_tokens=130473
+2026-12-21T10:02:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-fc6739f1004e8c60233978ae done from 127.0.0.1:42256 finish=tool_calls prompt=114583 (cache 112640) gen=917 reason=0 ttft=1.57s 144.3 tok/s 7.92s
+2026-12-21T10:02:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1fd7715ccc752cd6edd461da chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=159 tools=5 prompt=115533 tok n=1 max_tokens=129298
+2026-12-21T10:02:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1fd7715ccc752cd6edd461da done from 127.0.0.1:42256 finish=tool_calls prompt=115533 (cache 112640) gen=325 reason=0 ttft=2.20s 65.5 tok/s 7.15s
+2026-12-21T10:02:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-16ab5d8a9b6eacc96103acf9 chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=161 tools=5 prompt=115876 tok n=1 max_tokens=128886
+2026-12-21T10:02:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-16ab5d8a9b6eacc96103acf9 done from 127.0.0.1:42256 finish=tool_calls prompt=115876 (cache 114688) gen=66 reason=0 ttft=1.14s 118.4 tok/s 1.69s
+2026-12-21T10:02:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-895ffe161f35cb4be74640b3 chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=163 tools=5 prompt=116118 tok n=1 max_tokens=128691
+2026-12-21T10:02:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-895ffe161f35cb4be74640b3 done from 127.0.0.1:42256 finish=tool_calls prompt=116118 (cache 114688) gen=161 reason=0 ttft=1.23s 123.3 tok/s 2.53s
+2026-12-21T10:02:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-984c8ab0928c47e3d4b3e375 chat stream from 127.0.0.1:42256 model=muse-glimmer-1-5-unc msgs=165 tools=5 prompt=116312 tok n=1 max_tokens=128402
+2026-12-21T10:02:15+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-984c8ab0928c47e3d4b3e375 done from 127.0.0.1:42256 finish=tool_calls prompt=116312 (cache 114688) gen=97 reason=0 ttft=1.42s 128.3 tok/s 2.17s
+2026-12-21T10:02:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-952180127ead9ef46cce31d6 chat stream from 127.0.0.1:45074 model=muse-glimmer-1-5-unc msgs=167 tools=5 prompt=116496 tok n=1 max_tokens=128193
+2026-12-21T10:02:23+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-952180127ead9ef46cce31d6 done from 127.0.0.1:45074 finish=tool_calls prompt=116496 (cache 114688) gen=86 reason=0 ttft=1.50s 95.1 tok/s 2.40s
+2026-12-21T10:02:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-928da35f8e8c8ea8a5b26696 chat stream from 127.0.0.1:45074 model=muse-glimmer-1-5-unc msgs=169 tools=5 prompt=116663 tok n=1 max_tokens=128031
+2026-12-21T10:02:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-928da35f8e8c8ea8a5b26696 done from 127.0.0.1:45074 finish=tool_calls prompt=116663 (cache 114688) gen=62 reason=0 ttft=1.61s 87.3 tok/s 2.31s
+2026-12-21T10:02:28+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5b13d462e5702dc234dc647a chat stream from 127.0.0.1:59422 model=muse-glimmer-1-5-unc msgs=172 tools=5 prompt=117058 tok n=1 max_tokens=126301
+2026-12-21T10:02:29+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f276f5243450f23e3f316e1d chat from 127.0.0.1:50116 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:02:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f276f5243450f23e3f316e1d done from 127.0.0.1:50116 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=1.49s 1.49s
+2026-12-21T10:02:34+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5b13d462e5702dc234dc647a done from 127.0.0.1:59422 finish=tool_calls prompt=117058 (cache 114688) gen=229 reason=0 ttft=2.04s 53.8 tok/s 6.28s
+2026-12-21T10:02:35+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4db3f4ab546c5a3e536a4af0 chat stream from 127.0.0.1:59422 model=muse-glimmer-1-5-unc msgs=174 tools=5 prompt=117332 tok n=1 max_tokens=127245
+2026-12-21T10:02:37+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4db3f4ab546c5a3e536a4af0 done from 127.0.0.1:59422 finish=tool_calls prompt=117332 (cache 116736) gen=71 reason=0 ttft=0.90s 99.9 tok/s 1.61s
+2026-12-21T10:02:37+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ced380a792149cbf34d99c77 chat stream from 127.0.0.1:59422 model=muse-glimmer-1-5-unc msgs=176 tools=5 prompt=117840 tok n=1 max_tokens=126517
+2026-12-21T10:02:40+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ced380a792149cbf34d99c77 done from 127.0.0.1:59422 finish=tool_calls prompt=117840 (cache 116736) gen=99 reason=0 ttft=1.19s 78.5 tok/s 2.44s
+2026-12-21T10:02:40+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5c2f5c1aee2500165963158f chat stream from 127.0.0.1:59422 model=muse-glimmer-1-5-unc msgs=178 tools=5 prompt=118085 tok n=1 max_tokens=126301
+2026-12-21T10:02:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5c2f5c1aee2500165963158f done from 127.0.0.1:59422 finish=tool_calls prompt=118085 (cache 116736) gen=121 reason=0 ttft=1.37s 92.0 tok/s 2.67s
+2026-12-21T10:02:44+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a954dd50cebd6e451907a125 chat stream from 127.0.0.1:59422 model=muse-glimmer-1-5-unc msgs=180 tools=5 prompt=118274 tok n=1 max_tokens=126171
+2026-12-21T10:02:48+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a954dd50cebd6e451907a125 done from 127.0.0.1:59422 finish=tool_calls prompt=118274 (cache 116736) gen=258 reason=0 ttft=1.56s 104.2 tok/s 4.03s
+2026-12-21T10:02:49+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-453984a50e7320652fb3ea51 chat stream from 127.0.0.1:59422 model=muse-glimmer-1-5-unc msgs=182 tools=5 prompt=118596 tok n=1 max_tokens=125797
+2026-12-21T10:02:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-453984a50e7320652fb3ea51 done from 127.0.0.1:59422 finish=tool_calls prompt=118596 (cache 116736) gen=107 reason=0 ttft=1.66s 59.8 tok/s 3.43s
+2026-12-21T10:02:53+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-3f9d8f8642490b7d696461c1 chat stream from 127.0.0.1:34716 model=muse-glimmer-1-5-unc msgs=185 tools=5 prompt=119010 tok n=1 max_tokens=124026
+2026-12-21T10:03:05+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-3f9d8f8642490b7d696461c1 done from 127.0.0.1:34716 finish=tool_calls prompt=119010 (cache 116736) gen=460 reason=0 ttft=2.13s 47.2 tok/s 11.87s
+2026-12-21T10:03:05+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f9c8c8fd69778d1a6d5d5cc9 chat stream from 127.0.0.1:34716 model=muse-glimmer-1-5-unc msgs=187 tools=5 prompt=120622 tok n=1 max_tokens=123765
+2026-12-21T10:03:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f9c8c8fd69778d1a6d5d5cc9 done from 127.0.0.1:34716 finish=tool_calls prompt=120622 (cache 118784) gen=380 reason=0 ttft=1.82s 64.4 tok/s 7.71s
+2026-12-21T10:03:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-449c69b36c35108e8093c8ad chat stream from 127.0.0.1:52298 model=muse-glimmer-1-5-unc msgs=189 tools=5 prompt=121526 tok n=1 max_tokens=122607
+2026-12-21T10:03:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-449c69b36c35108e8093c8ad done from 127.0.0.1:52298 finish=tool_calls prompt=121526 (cache 118784) gen=308 reason=0 ttft=2.43s 67.9 tok/s 6.96s
+2026-12-21T10:03:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-791e9bf920719ab101946104 chat stream from 127.0.0.1:52298 model=muse-glimmer-1-5-unc msgs=191 tools=5 prompt=122292 tok n=1 max_tokens=121729
+2026-12-21T10:03:28+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-791e9bf920719ab101946104 done from 127.0.0.1:52298 finish=tool_calls prompt=122292 (cache 120832) gen=69 reason=0 ttft=1.55s 112.5 tok/s 2.16s
+2026-12-21T10:03:29+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0066417be3a2abdaacb0a785 chat stream from 127.0.0.1:52298 model=muse-glimmer-1-5-unc msgs=193 tools=5 prompt=122442 tok n=1 max_tokens=121385
+2026-12-21T10:03:33+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0066417be3a2abdaacb0a785 done from 127.0.0.1:52298 finish=tool_calls prompt=122442 (cache 120832) gen=226 reason=0 ttft=1.73s 92.2 tok/s 4.17s
+2026-12-21T10:03:34+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-24622f38f989ddbe7f9c3eee chat stream from 127.0.0.1:52298 model=muse-glimmer-1-5-unc msgs=195 tools=5 prompt=122741 tok n=1 max_tokens=121056
+2026-12-21T10:03:37+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-24622f38f989ddbe7f9c3eee done from 127.0.0.1:52298 finish=tool_calls prompt=122741 (cache 120832) gen=101 reason=0 ttft=1.84s 59.5 tok/s 3.52s
+2026-12-21T10:03:38+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ec04ad3aea8c40b4868a3493 chat stream from 127.0.0.1:60924 model=muse-glimmer-1-5-unc msgs=198 tools=5 prompt=123149 tok n=1 max_tokens=119266
+2026-12-21T10:03:42+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ec04ad3aea8c40b4868a3493 done from 127.0.0.1:60924 finish=tool_calls prompt=123149 (cache 120832) gen=197 reason=0 ttft=2.41s 126.5 tok/s 3.96s
+2026-12-21T10:03:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e57490af1ab8eafc94dbc59e chat stream from 127.0.0.1:60926 model=muse-glimmer-1-5-unc msgs=200 tools=5 prompt=123393 tok n=1 max_tokens=120276
+2026-12-21T10:03:45+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e57490af1ab8eafc94dbc59e done from 127.0.0.1:60926 finish=tool_calls prompt=123393 (cache 122880) gen=81 reason=0 ttft=1.20s 80.0 tok/s 2.20s
+2026-12-21T10:03:46+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0daec1f46323543a4435cdac chat stream from 127.0.0.1:60926 model=muse-glimmer-1-5-unc msgs=203 tools=5 prompt=123781 tok n=1 max_tokens=118540
+2026-12-21T10:03:49+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-0daec1f46323543a4435cdac done from 127.0.0.1:60926 finish=tool_calls prompt=123781 (cache 122880) gen=189 reason=0 ttft=1.57s 139.1 tok/s 2.93s
+2026-12-21T10:03:50+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-15256c16bcd7c0fd8ac55416 chat stream from 127.0.0.1:60926 model=muse-glimmer-1-5-unc msgs=205 tools=5 prompt=124017 tok n=1 max_tokens=119558
+2026-12-21T10:03:52+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-15256c16bcd7c0fd8ac55416 done from 127.0.0.1:60926 finish=tool_calls prompt=124017 (cache 122880) gen=88 reason=0 ttft=1.68s 116.8 tok/s 2.43s
+2026-12-21T10:03:53+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-dcb6cc4ebbb6a4c053aafc58 chat stream from 127.0.0.1:40358 model=muse-glimmer-1-5-unc msgs=208 tools=5 prompt=124438 tok n=1 max_tokens=117814
+2026-12-21T10:04:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-dcb6cc4ebbb6a4c053aafc58 done from 127.0.0.1:40358 finish=tool_calls prompt=124438 (cache 122880) gen=354 reason=0 ttft=2.21s 50.1 tok/s 9.26s
+2026-12-21T10:04:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-07678254cde6b27ccf0d8e19 chat stream from 127.0.0.1:40358 model=muse-glimmer-1-5-unc msgs=210 tools=5 prompt=125197 tok n=1 max_tokens=118168
+2026-12-21T10:04:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-07678254cde6b27ccf0d8e19 done from 127.0.0.1:40358 finish=tool_calls prompt=125197 (cache 122880) gen=70 reason=0 ttft=2.74s 114.9 tok/s 3.34s
+2026-12-21T10:04:07+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e157e5846f2f3c8e8fc377dd chat stream from 127.0.0.1:40358 model=muse-glimmer-1-5-unc msgs=212 tools=5 prompt=125518 tok n=1 max_tokens=117823
+2026-12-21T10:04:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e157e5846f2f3c8e8fc377dd done from 127.0.0.1:40358 finish=tool_calls prompt=125518 (cache 124928) gen=279 reason=0 ttft=1.53s 135.6 tok/s 3.59s
+2026-12-21T10:04:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e022e425b323515f04af5ec2 chat stream from 127.0.0.1:40358 model=muse-glimmer-1-5-unc msgs=214 tools=5 prompt=125831 tok n=1 max_tokens=117456
+2026-12-21T10:04:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e022e425b323515f04af5ec2 done from 127.0.0.1:40358 finish=tool_calls prompt=125831 (cache 124928) gen=137 reason=0 ttft=1.74s 69.1 tok/s 3.71s
+2026-12-21T10:04:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c65fecc61e29977d19f51f90 chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=216 tools=5 prompt=126055 tok n=1 max_tokens=117200
+2026-12-21T10:04:22+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c65fecc61e29977d19f51f90 done from 127.0.0.1:37684 finish=tool_calls prompt=126055 (cache 124928) gen=71 reason=0 ttft=1.84s 115.6 tok/s 2.45s
+2026-12-21T10:04:23+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ce017725641a281d12963729 chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=218 tools=5 prompt=126207 tok n=1 max_tokens=117055
+2026-12-21T10:04:26+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ce017725641a281d12963729 done from 127.0.0.1:37684 finish=tool_calls prompt=126207 (cache 124928) gen=190 reason=0 ttft=1.95s 106.0 tok/s 3.74s
+2026-12-21T10:04:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d55bf3a20972677337eb2046 chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=220 tools=5 prompt=126470 tok n=1 max_tokens=116767
+2026-12-21T10:04:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1d27f8697a3825d2ce04f666 chat from 127.0.0.1:49758 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:04:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1d27f8697a3825d2ce04f666 done from 127.0.0.1:49758 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.28s 0.28s
+2026-12-21T10:04:31+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d55bf3a20972677337eb2046 done from 127.0.0.1:37684 finish=tool_calls prompt=126470 (cache 124928) gen=216 reason=0 ttft=2.22s 126.3 tok/s 3.92s
+2026-12-21T10:04:32+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-dec9174c0ce888bd1f36be85 chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=222 tools=5 prompt=126759 tok n=1 max_tokens=116435
+2026-12-21T10:04:36+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-dec9174c0ce888bd1f36be85 done from 127.0.0.1:37684 finish=tool_calls prompt=126759 (cache 124928) gen=242 reason=0 ttft=2.33s 138.0 tok/s 4.08s
+2026-12-21T10:04:37+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e1cdd0790cd1ad5c74d0383e chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=224 tools=5 prompt=127074 tok n=1 max_tokens=116073
+2026-12-21T10:04:40+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e1cdd0790cd1ad5c74d0383e done from 127.0.0.1:37684 finish=tool_calls prompt=127074 (cache 124928) gen=62 reason=0 ttft=2.64s 101.9 tok/s 3.24s
+2026-12-21T10:04:41+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5a42717182e7499e7232ef8e chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=227 tools=5 prompt=127469 tok n=1 max_tokens=114328
+2026-12-21T10:04:45+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5a42717182e7499e7232ef8e done from 127.0.0.1:37684 finish=tool_calls prompt=127469 (cache 126976) gen=110 reason=0 ttft=1.61s 66.1 tok/s 3.26s
+2026-12-21T10:04:47+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d7c5868b58dc0afbc0491892 chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=229 tools=5 prompt=127599 tok n=1 max_tokens=115427
+2026-12-21T10:04:50+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d7c5868b58dc0afbc0491892 done from 127.0.0.1:37684 finish=tool_calls prompt=127599 (cache 126976) gen=114 reason=0 ttft=1.70s 119.2 tok/s 2.65s
+2026-12-21T10:04:51+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-cbaac99f1721918dc71609e5 chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=232 tools=5 prompt=128046 tok n=1 max_tokens=113665
+2026-12-21T10:05:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-cbaac99f1721918dc71609e5 done from 127.0.0.1:37684 finish=tool_calls prompt=128046 (cache 126976) gen=816 reason=0 ttft=2.17s 63.9 tok/s 14.92s
+2026-12-21T10:05:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-2a2f8ce094a553ef1eb9543c chat stream from 127.0.0.1:37684 model=muse-glimmer-1-5-unc msgs=234 tools=5 prompt=128893 tok n=1 max_tokens=113935
+2026-12-21T10:05:10+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-2a2f8ce094a553ef1eb9543c done from 127.0.0.1:37684 finish=tool_calls prompt=128893 (cache 126976) gen=73 reason=0 ttft=2.69s 83.8 tok/s 3.55s
+2026-12-21T10:05:15+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f9f15049c7ddc973534bad74 chat stream from 127.0.0.1:57426 model=muse-glimmer-1-5-unc msgs=236 tools=5 prompt=129050 tok n=1 max_tokens=113753
+2026-12-21T10:05:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f9f15049c7ddc973534bad74 done from 127.0.0.1:57426 finish=tool_calls prompt=129050 (cache 126976) gen=70 reason=0 ttft=2.93s 105.4 tok/s 3.59s
+2026-12-21T10:05:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-daf5079f8d182670d437e481 chat stream from 127.0.0.1:57426 model=muse-glimmer-1-5-unc msgs=238 tools=5 prompt=129201 tok n=1 max_tokens=113612
+2026-12-21T10:05:23+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-daf5079f8d182670d437e481 done from 127.0.0.1:57426 finish=tool_calls prompt=129201 (cache 129024) gen=242 reason=0 ttft=1.56s 112.4 tok/s 3.71s
+2026-12-21T10:05:24+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6cd3a18733093fe271867c28 chat stream from 127.0.0.1:57426 model=muse-glimmer-1-5-unc msgs=240 tools=5 prompt=129516 tok n=1 max_tokens=113265
+2026-12-21T10:05:27+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6cd3a18733093fe271867c28 done from 127.0.0.1:57426 finish=tool_calls prompt=129516 (cache 129024) gen=216 reason=0 ttft=1.76s 139.9 tok/s 3.30s
+2026-12-21T10:05:28+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1e23775d7916ba54ab5fc0f6 chat stream from 127.0.0.1:57426 model=muse-glimmer-1-5-unc msgs=242 tools=5 prompt=129805 tok n=1 max_tokens=112932
+2026-12-21T10:05:32+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1e23775d7916ba54ab5fc0f6 done from 127.0.0.1:57426 finish=tool_calls prompt=129805 (cache 129024) gen=268 reason=0 ttft=2.05s 133.9 tok/s 4.04s
+2026-12-21T10:05:33+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5cf3d4ef2f6ce2292386eeb5 chat stream from 127.0.0.1:57426 model=muse-glimmer-1-5-unc msgs=244 tools=5 prompt=130146 tok n=1 max_tokens=112540
+2026-12-21T10:05:36+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-5cf3d4ef2f6ce2292386eeb5 done from 127.0.0.1:57426 finish=tool_calls prompt=130146 (cache 129024) gen=102 reason=0 ttft=2.18s 111.4 tok/s 3.09s
+2026-12-21T10:05:39+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a2c7bdd222e2aadd15e29675 chat stream from 127.0.0.1:59384 model=muse-glimmer-1-5-unc msgs=246 tools=5 prompt=130286 tok n=1 max_tokens=112357
+2026-12-21T10:05:42+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a2c7bdd222e2aadd15e29675 done from 127.0.0.1:59384 finish=tool_calls prompt=130286 (cache 129024) gen=54 reason=0 ttft=2.29s 115.8 tok/s 2.75s
+2026-12-21T10:05:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-bcf1ebfb57d5190c787392f6 chat stream from 127.0.0.1:59384 model=muse-glimmer-1-5-unc msgs=249 tools=5 prompt=130647 tok n=1 max_tokens=110644
+2026-12-21T10:05:49+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-bcf1ebfb57d5190c787392f6 done from 127.0.0.1:59384 finish=tool_calls prompt=130647 (cache 129024) gen=279 reason=0 ttft=2.74s 73.0 tok/s 6.54s
+2026-12-21T10:05:50+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4303da0a135a7e1ac2dcaf60 chat stream from 127.0.0.1:59384 model=muse-glimmer-1-5-unc msgs=251 tools=5 prompt=130991 tok n=1 max_tokens=111543
+2026-12-21T10:05:54+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4303da0a135a7e1ac2dcaf60 done from 127.0.0.1:59384 finish=tool_calls prompt=130991 (cache 129024) gen=53 reason=0 ttft=2.94s 113.5 tok/s 3.40s
+2026-12-21T10:05:55+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-3ff5534c8c24c82ec19194be chat stream from 127.0.0.1:59384 model=muse-glimmer-1-5-unc msgs=254 tools=5 prompt=131351 tok n=1 max_tokens=109834
+2026-12-21T10:06:12+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-3ff5534c8c24c82ec19194be done from 127.0.0.1:59384 finish=tool_calls prompt=131351 (cache 129024) gen=685 reason=0 ttft=3.42s 49.0 tok/s 17.37s
+2026-12-21T10:06:13+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-afc220dedc5023c3a5376e1f chat stream from 127.0.0.1:59384 model=muse-glimmer-1-5-unc msgs=256 tools=5 prompt=132061 tok n=1 max_tokens=110291
+2026-12-21T10:06:31+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b17bfd62093a61944ed56bdc chat from 127.0.0.1:35624 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:06:31+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b17bfd62093a61944ed56bdc done from 127.0.0.1:35624 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.27s 0.27s
+2026-12-21T10:06:42+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-afc220dedc5023c3a5376e1f done from 127.0.0.1:59384 finish=tool_calls prompt=132061 (cache 131072) gen=1650 reason=0 ttft=2.41s 60.8 tok/s 29.52s
+2026-12-21T10:06:43+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-53057ea2db36c57b44efbe9f chat stream from 127.0.0.1:59384 model=muse-glimmer-1-5-unc msgs=258 tools=5 prompt=133735 tok n=1 max_tokens=108366
+2026-12-21T10:06:48+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-53057ea2db36c57b44efbe9f done from 127.0.0.1:59384 finish=tool_calls prompt=133735 (cache 131072) gen=108 reason=0 ttft=3.66s 70.8 tok/s 5.17s
+2026-12-21T10:06:50+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-67a706ff36ab4a3a86aa851d chat stream from 127.0.0.1:51794 model=muse-glimmer-1-5-unc msgs=260 tools=5 prompt=133936 tok n=1 max_tokens=108164
+2026-12-21T10:06:54+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-67a706ff36ab4a3a86aa851d done from 127.0.0.1:51794 finish=tool_calls prompt=133936 (cache 133120) gen=81 reason=0 ttft=2.39s 93.8 tok/s 3.25s
+2026-12-21T10:06:55+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a5d298bd0b421d14e3d67a6a chat stream from 127.0.0.1:51794 model=muse-glimmer-1-5-unc msgs=262 tools=5 prompt=134098 tok n=1 max_tokens=107980
+2026-12-21T10:06:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a5d298bd0b421d14e3d67a6a done from 127.0.0.1:51794 finish=tool_calls prompt=134098 (cache 133120) gen=88 reason=0 ttft=2.41s 64.6 tok/s 3.76s
+2026-12-21T10:07:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e64d64161278d911b8e0385f chat stream from 127.0.0.1:51794 model=muse-glimmer-1-5-unc msgs=265 tools=5 prompt=134519 tok n=1 max_tokens=106221
+2026-12-21T10:07:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-e64d64161278d911b8e0385f done from 127.0.0.1:51794 finish=tool_calls prompt=134519 (cache 133120) gen=112 reason=0 ttft=2.88s 138.8 tok/s 3.68s
+2026-12-21T10:07:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-befea2a390428f1dc8a0bf01 chat stream from 127.0.0.1:45732 model=muse-glimmer-1-5-unc msgs=267 tools=5 prompt=134919 tok n=1 max_tokens=107106
+2026-12-21T10:07:15+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-befea2a390428f1dc8a0bf01 done from 127.0.0.1:45732 finish=tool_calls prompt=134919 (cache 133120) gen=57 reason=0 ttft=3.17s 156.7 tok/s 3.53s
+2026-12-21T10:07:15+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c59f4241299a8c0f3142400e chat stream from 127.0.0.1:45732 model=muse-glimmer-1-5-unc msgs=269 tools=5 prompt=135035 tok n=1 max_tokens=106891
+2026-12-21T10:07:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c59f4241299a8c0f3142400e done from 127.0.0.1:45732 finish=stop prompt=135035 (cache 133120) gen=350 reason=0 ttft=3.19s 51.9 tok/s 9.91s
+2026-12-21T10:08:34+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6a95a7b0b3f33972ab46a933 chat from 127.0.0.1:36838 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:08:34+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6a95a7b0b3f33972ab46a933 done from 127.0.0.1:36838 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s

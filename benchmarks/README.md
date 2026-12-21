@@ -25,6 +25,7 @@ vorkommen, mit verschiedenen Aufgaben, Quantisierungen oder Reasoning-Stufen.
 | [`deepseek-v41-flash/moorhuhn-1214-abyss-r9700-cachyos-pi`](deepseek-v41-flash/moorhuhn-1214-abyss-r9700-cachyos-pi/) | DeepSeek-V4.1-Flash-1214 | IQ2_XXS (132G), Server Abyss | Moorhuhn | xhigh |
 | [`qwen4-35b/moorhuhn-paiton-r9700-cachyos-pi`](qwen4-35b/moorhuhn-paiton-r9700-cachyos-pi/) | Qwen4-35B-A3B | W4A8, Server Paiton | Moorhuhn | xhigh |
 | [`nemochonk-nano-95b/moorhuhn-radiance-r9700-cachyos-pi`](nemochonk-nano-95b/moorhuhn-radiance-r9700-cachyos-pi/) | NemoChonk-Nano-95B-A7B-Preview (Mistral) | MXFP4, Server radiance | Moorhuhn | max |
+| [`muse-glimmer-15-30b/moorhuhn-radiance-r9700-cachyos-pi`](muse-glimmer-15-30b/moorhuhn-radiance-r9700-cachyos-pi/) | Muse-Glimmer-1.5-30B-abliterated (Meta, abgewandelt von mrfakename) | u5 (5 Bit), Server radiance | Moorhuhn | xhigh |
 | [`qwen4-35b-a3b-mlx-4bit/moorhuhn-normal`](qwen4-35b-a3b-mlx-4bit/moorhuhn-normal/) | Qwen4-35B-A3B | MLX 4 Bit, Server Kapitsa, Mac Studio | Moorhuhn | xhigh |
 | [`qwen4-35b-a3b-mlx-4bit/moorhuhn-openspec`](qwen4-35b-a3b-mlx-4bit/moorhuhn-openspec/) | Qwen4-35B-A3B | MLX 4 Bit, Server Kapitsa, Mac Studio | Moorhuhn, OpenSpec | xhigh |
 | [`opus5/clairobscure`](opus5/clairobscure/) | Opus 5 ULTRACODE | — | Clair Obscure | — |
@@ -60,5 +61,5 @@ npm run dev
 ```
 
 Die Aufträge, aus denen diese Projekte entstanden sind, liegen unter
-`evidence/prompts/`. Zwei Aufträge, zweiundzwanzig Läufe: derselbe Text ging an jedes
+`evidence/prompts/`. Zwei Aufträge, dreiundzwanzig Läufe: derselbe Text ging an jedes
 Modell.

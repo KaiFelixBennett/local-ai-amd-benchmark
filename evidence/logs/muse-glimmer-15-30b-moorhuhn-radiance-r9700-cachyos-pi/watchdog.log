@@ -1,0 +1,50 @@
+2026-12-21T09:20:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-586b89627122ac8a29e4a138 chat from 127.0.0.1:46154 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:20:03+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-586b89627122ac8a29e4a138 done from 127.0.0.1:46154 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:21:55+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d67aecab7c3f7873db4c558f chat from 127.0.0.1:38092 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:21:59+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d67aecab7c3f7873db4c558f done from 127.0.0.1:38092 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=4.52s 4.52s
+2026-12-21T09:23:56+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9c61bc8605bd6544391e6a34 chat from 127.0.0.1:37880 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:23:56+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-9c61bc8605bd6544391e6a34 done from 127.0.0.1:37880 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:25:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a7c7633174b2c89f4a1379e6 chat from 127.0.0.1:48638 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:25:58+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a7c7633174b2c89f4a1379e6 done from 127.0.0.1:48638 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.19s 0.19s
+2026-12-21T09:28:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-70b28125223389b8032ae4d8 chat from 127.0.0.1:49396 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:28:00+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-70b28125223389b8032ae4d8 done from 127.0.0.1:49396 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.17s 0.17s
+2026-12-21T09:30:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-bb9da82e6b4e52685e50d08b chat from 127.0.0.1:56864 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:30:01+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-bb9da82e6b4e52685e50d08b done from 127.0.0.1:56864 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.18s 0.18s
+2026-12-21T09:32:04+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c98426d8bede4b8272bb373 chat from 127.0.0.1:60560 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:32:04+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6c98426d8bede4b8272bb373 done from 127.0.0.1:60560 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.20s 0.20s
+2026-12-21T09:34:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ec8e72bef1cf3642fdc9e2df chat from 127.0.0.1:56376 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:34:06+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-ec8e72bef1cf3642fdc9e2df done from 127.0.0.1:56376 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.21s 0.21s
+2026-12-21T09:36:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4c3e80b4037841af8dea6d50 chat from 127.0.0.1:60936 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:36:08+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-4c3e80b4037841af8dea6d50 done from 127.0.0.1:60936 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.21s 0.21s
+2026-12-21T09:38:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b0bf9bbacbcd353239fde629 chat from 127.0.0.1:37808 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:38:09+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b0bf9bbacbcd353239fde629 done from 127.0.0.1:37808 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.21s 0.21s
+2026-12-21T09:40:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a5dace8f2ac2ba8f40044a7c chat from 127.0.0.1:34394 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:40:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-a5dace8f2ac2ba8f40044a7c done from 127.0.0.1:34394 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.23s 0.23s
+2026-12-21T09:42:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6dba1876b13678a0b19c5b2d chat from 127.0.0.1:52962 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:42:11+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6dba1876b13678a0b19c5b2d done from 127.0.0.1:52962 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.23s 0.23s
+2026-12-21T09:44:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d0eeb66ff23263b8f88c721b chat from 127.0.0.1:55038 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:44:14+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d0eeb66ff23263b8f88c721b done from 127.0.0.1:55038 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.25s 0.25s
+2026-12-21T09:46:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1532b683cb3fe55a1833d5f6 chat from 127.0.0.1:39976 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:46:16+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1532b683cb3fe55a1833d5f6 done from 127.0.0.1:39976 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:48:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f4273bdd50cb8ed4a39e1d71 chat from 127.0.0.1:35346 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:48:18+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f4273bdd50cb8ed4a39e1d71 done from 127.0.0.1:35346 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:50:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-51a365ce9d175c489ca4bfbc chat from 127.0.0.1:36034 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:50:19+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-51a365ce9d175c489ca4bfbc done from 127.0.0.1:36034 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:52:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-50a12130389d0eebb78aa928 chat from 127.0.0.1:37466 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:52:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-50a12130389d0eebb78aa928 done from 127.0.0.1:37466 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:54:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-2df6d3f1a27f8c5437da451a chat from 127.0.0.1:60142 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:54:21+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-2df6d3f1a27f8c5437da451a done from 127.0.0.1:60142 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:56:24+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1806d85e5bc21f86ede3840d chat from 127.0.0.1:58992 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:56:24+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1806d85e5bc21f86ede3840d done from 127.0.0.1:58992 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T09:58:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c7fcfedcf0bb577a635e1b8c chat from 127.0.0.1:55336 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T09:58:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-c7fcfedcf0bb577a635e1b8c done from 127.0.0.1:55336 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T10:00:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d39e96d663914381f2d82a3c chat from 127.0.0.1:35200 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:00:25+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-d39e96d663914381f2d82a3c done from 127.0.0.1:35200 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s
+2026-12-21T10:02:29+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f276f5243450f23e3f316e1d chat from 127.0.0.1:50116 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:02:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-f276f5243450f23e3f316e1d done from 127.0.0.1:50116 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=1.49s 1.49s
+2026-12-21T10:04:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1d27f8697a3825d2ce04f666 chat from 127.0.0.1:49758 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:04:30+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-1d27f8697a3825d2ce04f666 done from 127.0.0.1:49758 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.28s 0.28s
+2026-12-21T10:06:31+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b17bfd62093a61944ed56bdc chat from 127.0.0.1:35624 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:06:31+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-b17bfd62093a61944ed56bdc done from 127.0.0.1:35624 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.27s 0.27s
+2026-12-21T10:08:34+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6a95a7b0b3f33972ab46a933 chat from 127.0.0.1:36838 model=muse-glimmer-1-5-unc msgs=1 tools=0 prompt=153 tok n=1 max_tokens=1
+2026-12-21T10:08:34+01:00 cachyos-ai llm-muse15unc-run[2576872]: I req chatcmpl-6a95a7b0b3f33972ab46a933 done from 127.0.0.1:36838 finish=length prompt=153 (cache 0) gen=1 reason=0 ttft=0.13s 0.13s

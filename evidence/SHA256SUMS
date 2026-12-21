@@ -62,6 +62,16 @@ a393e732e9d1e87edd7434b29b163ca97c942bf7701252ab625cc0a273b07b1b *logs/nemochonk
 a30ab2105248082191c50c90f0d22e1dd2a7c984b294d136a6aa60930ffcdb39 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/engine.log
 30139e69f5a8c5e1be9a2f9bf38eb81582e04f730b97bbcff55ecf12fd45ec8a *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl
 baa5e01aff137c7e40cd9f02f2c71385722028e605fcf6306ccfcf0df8aa9270 *logs/nemochonk-nano-95b-moorhuhn-radiance-r9700-cachyos-pi/watchdog.log
+ba97abf0b2ff60a9675539b5d82446eda9b77fc47559316d128239a2a7a410df *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/config/llm-meter.mjs
+6844d17ad978a529bd2c198e8e9cc3e563bfbec5c8fbd5f18d2088f62aee28d0 *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/config/muse15-u5.recipe
+52886c5c12b1fae6948e917046ac3cac21058ca077ef6a60b965bf355eec9a07 *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/config/muse15unc.sha256
+c7784eb6288e9b87e8de1cf2b408c93b75848daf9825838272be10b67629fdcc *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/config/muse15unc.yaml
+d6b98c4b335682f0943d20bbf4658dfdddb2d44062dc50758d442cfe9706b4d1 *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/config/run-radiance.sh
+4e7a2cd7cd14912046f77cab2e697b9fe9fd4a398f592dfa8246a17aec5987b8 *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/config/system.txt
+9bae565a397bf7ad7128ed919c1f2309644c59c122e9f2ecd3ee5f6858bf7410 *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/counters.log
+f3a9aaac68f4f1bad65d5b2855dea9e6da612b41f910d20911c65ad617d40cbc *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/engine.log
+da20997f16e88d16770ad3247013366844dabf89d73bbe1665cfd39429e1dd21 *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/requests.jsonl
+e3666c6c75b56b84207b909b2b43a764826e95b99dae0e710f935c96575359bf *logs/muse-glimmer-15-30b-moorhuhn-radiance-r9700-cachyos-pi/watchdog.log
 d39a79299c2b90683ad09d29b6b62230c97640e7a3895c70bdc1d57bdaab1bc8 *logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/kapitsa.log
 b117b0e62262935f6d600606253565c96c3903a8464de39cc155a59c1672c8a2 *logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl
 b4e0728c0bb081be119294bbdc6dde2071f765f592856d35e25f7c704b6dc0ac *logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/kapitsa.log
