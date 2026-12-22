@@ -28,6 +28,8 @@ vorkommen, mit verschiedenen Aufgaben, Quantisierungen oder Reasoning-Stufen.
 | [`muse-glimmer-15-30b/moorhuhn-radiance-r9700-cachyos-pi`](muse-glimmer-15-30b/moorhuhn-radiance-r9700-cachyos-pi/) | Muse-Glimmer-1.5-30B-abliterated (Meta, abgewandelt von mrfakename) | u5 (5 Bit), Server radiance | Moorhuhn | xhigh |
 | [`qwen4-35b-a3b-mlx-4bit/moorhuhn-normal`](qwen4-35b-a3b-mlx-4bit/moorhuhn-normal/) | Qwen4-35B-A3B | MLX 4 Bit, Server Kapitsa, Mac Studio | Moorhuhn | xhigh |
 | [`qwen4-35b-a3b-mlx-4bit/moorhuhn-openspec`](qwen4-35b-a3b-mlx-4bit/moorhuhn-openspec/) | Qwen4-35B-A3B | MLX 4 Bit, Server Kapitsa, Mac Studio | Moorhuhn, OpenSpec | xhigh |
+| [`deepseek-v41-flash/moorhuhn-1214-gufo-evox2-linux-pi`](deepseek-v41-flash/moorhuhn-1214-gufo-evox2-linux-pi/) | DeepSeek-V4.1-Flash-1214 | UD-IQ2_XXS (280 GiB), Server Gufo, AI MAX 395 unter Arch Linux, beigesteuert | Moorhuhn | auto |
+| [`qwen38-flashnext/moorhuhn-halogen-0239-evox2-linux-pi`](qwen38-flashnext/moorhuhn-halogen-0239-evox2-linux-pi/) | Qwen3.8-Flash-Next-Uncensored | IQ4_XS, Server Halogen 0.23.9, AI MAX 395 unter Arch Linux, beigesteuert | Moorhuhn | xhigh |
 | [`opus5/clairobscure`](opus5/clairobscure/) | Opus 5 ULTRACODE | — | Clair Obscure | — |
 | [`opus5/moorhuhn`](opus5/moorhuhn/) | Opus 5 | — | Moorhuhn | high |
 | [`sonnet5/moorhuhn`](sonnet5/moorhuhn/) | Sonnet 5 | — | Moorhuhn | — |
@@ -61,5 +63,5 @@ npm run dev
 ```
 
 Die Aufträge, aus denen diese Projekte entstanden sind, liegen unter
-`evidence/prompts/`. Zwei Aufträge, dreiundzwanzig Läufe: derselbe Text ging an jedes
+`evidence/prompts/`. Zwei Aufträge, fünfundzwanzig Läufe: derselbe Text ging an jedes
 Modell.
