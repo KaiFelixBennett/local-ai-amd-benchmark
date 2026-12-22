@@ -966,7 +966,7 @@ bytes. The measurement bugs found so far are listed under
 
 Games from the community that are shared as showcases rather than benchmark runs — no speed figures, not part of the tables.
 
-- [Moorland Mayhem – Featherstorm](community-projects/moorland-mayhem.md) — built by Hermes Agent subagents (glm-5.4) from a German specification: 3 maps, 6 modes, 100 % procedural assets, 253 tests.
+- [Moorland Mayhem – Featherstorm](community-projects/moorland-mayhem.md) — built by Hermes Agent subagents on the cloud model glm-5.4 (via z.ai) from a German specification: 3 maps, 6 modes, 100 % procedural assets, 253 tests.
 
 ## License and citation
 

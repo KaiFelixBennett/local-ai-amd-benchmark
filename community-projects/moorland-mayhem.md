@@ -1,6 +1,6 @@
 # Moorland Mayhem – Featherstorm
 
-A Moorhuhn-style browser game built entirely by local AI agents — shared here as a **community showcase**, not as a benchmark run (no server log, no speed figures).
+A Moorhuhn-style browser game built by Hermes Agent with subagents, running locally, on the cloud model glm-5.4 via the z.ai API — shared here as a **community showcase**, not as a benchmark run (no server log, no speed figures).
 
 | | |
 |---|---|
