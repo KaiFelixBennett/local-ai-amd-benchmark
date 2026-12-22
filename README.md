@@ -962,6 +962,12 @@ bytes. The measurement bugs found so far are listed under
 | [**RadeonForge**](https://github.com/KaiFelixBennett/RadeonForge) | Fine-tuning on Radeon GPUs with QLoRA over ROCm, on Windows via WSL2 and on Linux. With a Gemma-4 example, a live dashboard and validation. |
 | [**llama-cpp-turboquant**](https://github.com/KaiFelixBennett/llama-cpp-turboquant) | The llama.cpp fork with the TurboQuant KV cache on which part of these measurements was produced, build `bd9bd1b`. |
 
+## Community projects
+
+Games from the community that are shared as showcases rather than benchmark runs — no speed figures, not part of the tables.
+
+- [Moorland Mayhem – Featherstorm](community-projects/moorland-mayhem.md) — built by Hermes Agent subagents (glm-5.4) from a German specification: 3 maps, 6 modes, 100 % procedural assets, 253 tests.
+
 ## License and citation
 
 **Code MIT · measurement data CC-BY-4.0.** Quote the numbers, and please quote them with their
