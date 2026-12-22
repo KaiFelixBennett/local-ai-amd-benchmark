@@ -48,4 +48,4 @@ without `node_modules`. You do not need to touch the tables or `data/runs.json`.
 python scripts/parse_logs.py path/to/server.log
 ```
 
-Six log formats are read, llama.cpp among them. The header of the script lists them all.
+Seven log formats are read, llama.cpp and Gufo among them. The header of the script lists them all.

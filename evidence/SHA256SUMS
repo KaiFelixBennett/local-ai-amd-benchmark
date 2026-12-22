@@ -76,3 +76,9 @@ d39a79299c2b90683ad09d29b6b62230c97640e7a3895c70bdc1d57bdaab1bc8 *logs/qwen4-35b
 b117b0e62262935f6d600606253565c96c3903a8464de39cc155a59c1672c8a2 *logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl
 b4e0728c0bb081be119294bbdc6dde2071f765f592856d35e25f7c704b6dc0ac *logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/kapitsa.log
 b70c42446312abe4c496359be09510aa17926287ffac5e9c40de0c0086bc5f75 *logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl
+7bd954c691c41184c54774df0859b4eccc5249fd904f0a50ba06b2dfb2615dce *logs/deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi/config/start-befehl.txt
+d82d5058e5ad6f98ebb4cea2f710fea1b9defe5ef43b26c2cd7dedf5ab3f20a8 *logs/deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi/lauf.json
+b117e75f2d85ff47db9582e51cc44690f95bcf4658371436a1db5ff6e1203680 *logs/deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi/server.log
+41e3beaad6a5ae465058fb4ff90ea467e075979022c9af3342cf2c964d0d1b5b *logs/qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi/config/start-befehl.txt
+2b0faf3d8a709c2af78e8ca79e9d041ff423249fa11a8ff02c7b23330a254de7 *logs/qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi/lauf.json
+f9c5f807cdfe602c9b9bd7bfb315585bd320adc18911a26794904c5931765b02 *logs/qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi/server.log

@@ -251,5 +251,43 @@
   ],
   "aka": "der beigesteuerte Mac Studio",
   "evidence": "benchmarks/qwen4-35b-a3b-mlx-4bit/README.md"
+ },
+ "evox2-arch": {
+  "id": "evox2-arch",
+  "name": "AMD Ryzen AI Max+ 395",
+  "short": "AI MAX 395",
+  "color": "#cb7815",
+  "arch": "Strix Halo · Radeon 8060S · gfx1151",
+  "memory": "128 GiB unified, unter Linux 123 GiB nutzbar",
+  "alloc": null,
+  "price": null,
+  "specs": [
+   [
+    "Rechner",
+    "GMKtec EVO-X2 (NucBox)"
+   ],
+   [
+    "Chip",
+    "AMD Ryzen AI Max+ 395, Radeon 8060S"
+   ],
+   [
+    "Arbeitsspeicher",
+    "128 GiB LPDDR5X, unter Linux 123 GiB nutzbar"
+   ],
+   [
+    "System",
+    "Arch Linux, Kernel 7.2.11"
+   ],
+   [
+    "Grafiktreiber",
+    "Mesa/RADV 26.2.5; Gufo über ROCm (HIP)"
+   ],
+   [
+    "Besonderheit",
+    "Derselbe Rechner wie evox2, für diese Läufe unter Arch Linux"
+   ]
+  ],
+  "aka": "derselbe EVO-X2, hier unter Arch Linux",
+  "evidence": "benchmarks/deepseek-v41-flash/moorhuhn-1214-gufo-evox2-linux-pi/LAUF.md"
  }
 }

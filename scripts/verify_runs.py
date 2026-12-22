@@ -86,6 +86,16 @@ Zwei Regeln, die jede Zahl hier bestimmen:
    Dann zaehlt fuer jede Antwort die Summe: ihre eigene Rate plus die Raten aller
    Antworten, die zur selben Zeit liefen, jede gewichtet mit dem Anteil der
    Ueberschneidung. Prefill ebenso ueber gleichzeitig einlesende Anfragen.
+
+10. Die Laeufe mit gufo liegen als server.log in einem Belegordner. Je fertige
+   Anfrage gibt es eine Zeile "event=completed" mit den Zahlen des Servers:
+   prefill_tokens sind die neu gelesenen Prompt-Tokens, ttft_ms die Zeit bis zum
+   ersten Token, duration_ms die ganze Dauer. Gelesen wird wie in Regel 8:
+   Prefill sind prefill_tokens durch ttft_ms, Decode die Tokens NACH dem ersten
+   durch duration_ms minus ttft_ms. gufos eigene prefill_tps und decode_tps
+   dienen nur als Gegenprobe. Zaehlen nur Anfragen mit status=200 und
+   outcome=completed. Offen ist eine Anfrage von ihrer Zeile "event=received"
+   bis "event=completed"; das Arbeitsfenster folgt daraus wie in Regel 4.
 """
 import io
 import os
@@ -110,10 +120,16 @@ PREFILL = re.compile(
 # Die Rundenangabe fehlt, wenn die Antwort ohne Spekulation lief. Eine
 # Prefill-Rate steht nicht darin; sie ist hier die Zahl der neuen Prompt-Tokens
 # (prompt minus cached) geteilt durch die gemeldete Prefill-Zeit.
+# Seit Halogen 0.23 steht hinter den gecachten Tokens ihr Anteil: "(6898 cached, 98.7%)".
 HALOGEN = re.compile(
     r"^serve_api: mtp (\d+) tok in [\d.]+s = ([\d.]+) t/s"
     r"(?: \| \d+ rounds, commit [\d.]+/round)?"
-    r" \| prompt (\d+)(?: \((\d+) cached\))?, prefill ([\d.]+)s", re.M)
+    r" \| prompt (\d+)(?: \((\d+) cached(?:, [\d.]+%)?\))?, prefill ([\d.]+)s", re.M)
+
+# gufo (Regel 10): die Anfragezeilen seines Kanals [http], eingegangen und fertig.
+GUFO = re.compile(
+    r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) \[\w+\] \[http\] request=(\S+) event=(received|completed)"
+    r" method=POST path=/v1/chat/completions(.*)$", re.M)
 
 # Strata schreibt je Antwort eine Zeile in sein Engine-Protokoll, mit Uhrzeit
 # davor, wenn scripts/strata_mitschrift.py sie mitgeschrieben hat (Regel 5).
@@ -201,6 +217,37 @@ def strata_fenster(text, zeilen):
         vorher = sek
         spannen.append((sek - (int(m.group(7)) + int(m.group(9))) / 1000.0, sek))
     spannen.sort()
+    pausen, ende = 0.0, None
+    for anfang, schluss in spannen:
+        if ende is not None and anfang - ende > PAUSE:
+            pausen += anfang - ende
+        ende = schluss if ende is None else max(ende, schluss)
+    return {"anfragen": len(spannen),
+            "arbeitsfenster_min": (ende - spannen[0][0] - pausen) / 60.0}
+
+
+def gufo_anfragen(text):
+    """Regel 10: beantwortete Anfragen mit Beginn und Ende in Sekunden."""
+    from datetime import datetime
+    beginn, anfragen = {}, []
+    for m in GUFO.finditer(text):
+        t = datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S").timestamp()
+        if m.group(3) == "received":
+            beginn[m.group(2)] = t
+            continue
+        f = dict(re.findall(r"(\w+)=(\S+)", m.group(4)))
+        if f.get("status") == "200" and f.get("outcome") == "completed":
+            f["anfang"] = beginn.get(m.group(2), t - float(f["duration_ms"]) / 1000.0)
+            f["ende"] = t
+            anfragen.append(f)
+    return anfragen
+
+
+def gufo_fenster(anfragen):
+    """Regel 10: offen von event=received bis event=completed; Pausen wie in Regel 4."""
+    if not anfragen:
+        return None
+    spannen = sorted((a["anfang"], a["ende"]) for a in anfragen)
     pausen, ende = 0.0, None
     for anfang, schluss in spannen:
         if ende is not None and anfang - ende > PAUSE:
@@ -313,6 +360,10 @@ BELEGE = {
         "evidence/logs/qwen4-35b-moorhuhn-kapitsa-macstudio-claude/requests.jsonl",
     "qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude":
         "evidence/logs/qwen4-35b-moorhuhn-openspec-kapitsa-macstudio-claude/requests.jsonl",
+    "deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi":
+        "evidence/logs/deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi/server.log",
+    "qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi":
+        "evidence/logs/qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi/server.log",
 }
 
 # Laeufe aus llama-bench: eine Kennzahl je Einstellung, keine Verteilung. Die
@@ -356,7 +407,7 @@ def aus_tabelle(pfad):
 
 
 def messwerte(pfad):
-    halogen, strata, abyss = [], [], []
+    halogen, strata, abyss, gufo = [], [], [], []
     meter = meter_anfragen(pfad) if os.path.basename(pfad) == "requests.jsonl" else None
     if pfad.lower().endswith(".csv"):
         dec, pre = aus_tabelle(pfad)
@@ -379,7 +430,14 @@ def messwerte(pfad):
         text = io.open(pfad, encoding="utf-8", errors="replace").read()
         halogen = list(HALOGEN.finditer(text))
         strata = [] if halogen else list(STRATA.finditer(text))
-        if strata:
+        gufo = [] if (halogen or strata) else gufo_anfragen(text)
+        if gufo:
+            dec = [(int(a["generated_tokens"]),
+                    (int(a["generated_tokens"]) - 1) * 1000.0 / (float(a["duration_ms"]) - float(a["ttft_ms"])))
+                   for a in gufo if int(a["generated_tokens"]) > 1 and float(a["duration_ms"]) > float(a["ttft_ms"])]
+            pre = [(int(a["prefill_tokens"]), int(a["prefill_tokens"]) * 1000.0 / float(a["ttft_ms"]))
+                   for a in gufo if int(a["prefill_tokens"]) > 0 and float(a["ttft_ms"]) > 0]
+        elif strata:
             dec = [(int(m.group(8)), int(m.group(8)) * 1000.0 / int(m.group(9)))
                    for m in strata if int(m.group(8)) > 0 and int(m.group(9)) > 0]
             pre = [(int(m.group(6)), int(m.group(6)) * 1000.0 / int(m.group(7)))
@@ -428,6 +486,8 @@ def messwerte(pfad):
         ergebnis["proxy"] = meter_fenster(meter)
     elif abyss:
         ergebnis["proxy"] = abyss_fenster(abyss)
+    elif gufo:
+        ergebnis["proxy"] = gufo_fenster(gufo)
     return ergebnis
 
 

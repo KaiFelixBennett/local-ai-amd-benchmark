@@ -1,0 +1,29 @@
+{
+  "name": "moorland-mayhem-featherstorm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Moorland Mayhem – Featherstorm. Ein modernes Arcade-Shooter-Spiel inspiriert vom klassischen Moorhuhn-Genre, mit vollständig eigenen prozeduralen Assets.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lint": "eslint src tests",
+    "format": "prettier --write src tests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "^3.87.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.3.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}
