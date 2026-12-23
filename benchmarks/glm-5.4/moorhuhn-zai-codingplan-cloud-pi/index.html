@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Moorland Mayhem – Featherstorm</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1420'/%3E%3Ccircle cx='32' cy='30' r='16' fill='%23d9c3a0'/%3E%3Ccircle cx='38' cy='26' r='4' fill='%23ffcc00'/%3E%3Ccircle cx='39' cy='26' r='2' fill='%23111'/%3E%3Cpath d='M46 32 L60 30 L47 38 Z' fill='%23f2b135'/%3E%3Cpath d='M20 38 Q28 50 40 42' stroke='%238a6a4a' stroke-width='4' fill='none'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Moorland Mayhem – Featherstorm: Ein cartoonhafter 2D-Arcade-Schießstand im Moor. Original, prozedural, mit Phaser 3."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container"></div>
+      <div id="ui" aria-live="polite">
+        <!-- ===================== HUD ===================== -->
+        <div id="hud" class="hidden">
+          <div class="hud-panel hud-tl theme-amber">
+            <div class="hud-label" data-i18n="hud.score">Punkte</div>
+            <div class="hud-row">
+              <div id="hud-score" class="hud-score">0</div>
+              <div id="hud-best" class="hud-best"></div>
+            </div>
+            <div id="hud-combo-wrap" class="hud-combo-wrap">
+              <span id="hud-combo" class="hud-combo">0</span>
+              <span id="hud-mult" class="hud-mult">x1</span>
+              <div class="hud-combo-bar"><div id="hud-combo-fill"></div></div>
+            </div>
+          </div>
+          <div class="hud-panel hud-tr">
+            <div class="hud-label" data-i18n="hud.time">Zeit</div>
+            <div id="hud-time" class="hud-time">2:00</div>
+            <div id="hud-phase" class="hud-phase"></div>
+          </div>
+          <div class="hud-panel hud-br">
+            <div id="hud-ammo" class="hud-ammo"></div>
+            <div id="hud-reload" class="hud-reload"></div>
+            <div id="hud-reserve" class="hud-reserve"></div>
+          </div>
+          <div class="hud-panel hud-bl">
+            <div id="hud-event" class="hud-event hidden"></div>
+            <div id="hud-chain" class="hud-chain hidden"></div>
+            <div id="hud-challenge" class="hud-challenge hidden"></div>
+          </div>
+          <div id="hud-boss" class="hud-boss hidden">
+            <div id="hud-boss-name" class="hud-boss-name"></div>
+            <div class="hud-boss-bar"><div id="hud-boss-fill"></div></div>
+            <div id="hud-boss-hp" class="hud-boss-hp"></div>
+          </div>
+          <div id="hud-countdown" class="hud-countdown hidden"></div>
+          <div id="hud-tutorial" class="hud-tutorial hidden">
+            <div id="hud-tutorial-title" class="hud-tutorial-title"></div>
+            <div id="hud-tutorial-text" class="hud-tutorial-text"></div>
+            <div class="hud-tutorial-progress"><div id="hud-tutorial-fill"></div></div>
+          </div>
+        </div>
+        <div id="announce" class="hidden">
+          <div id="announce-title"></div>
+          <div id="announce-sub"></div>
+        </div>
+        <div id="quip" class="hidden"></div>
+        <div id="flash"></div>
+        <div id="vignette"></div>
+
+        <!-- ===================== Titel ===================== -->
+        <section id="view-title" class="view view-title">
+          <div class="title-box">
+            <h1 class="title-main"><span data-i18n="app.title">Moorland Mayhem</span></h1>
+            <h2 class="title-sub" data-i18n="app.subtitle">Featherstorm</h2>
+            <p class="title-tagline" data-i18n="app.tagline"></p>
+          </div>
+          <div class="title-actions">
+            <button
+              id="btn-title-start"
+              class="btn btn-primary btn-big"
+              data-i18n="common.clickToStart"
+            >
+              Klicken zum Starten
+            </button>
+            <p class="hint" data-i18n="common.audioHint"></p>
+          </div>
+          <div class="title-footer">
+            <span id="title-version">v1.0</span>
+            <span data-i18n="credits.disclaimer"></span>
+          </div>
+        </section>
+
+        <!-- ===================== Hauptmenü ===================== -->
+        <section id="view-menu" class="view view-menu hidden">
+          <div class="menu-box">
+            <h1 class="menu-title" data-i18n="app.title">Moorland Mayhem</h1>
+            <div class="menu-sub"><span data-i18n="app.subtitle">Featherstorm</span></div>
+            <nav class="menu-nav">
+              <button id="btn-play" class="btn btn-primary" data-i18n="menu.play">Spielen</button>
+              <button id="btn-tutorial" class="btn" data-i18n="menu.tutorial">Tutorial</button>
+              <button id="btn-howto" class="btn" data-i18n="menu.howto">Anleitung</button>
+              <button id="btn-daily" class="btn btn-accent" data-i18n="menu.dailyTitle">
+                Tages-Herausforderung
+              </button>
+              <div class="menu-row">
+                <button id="btn-highscores" class="btn" data-i18n="menu.highscores">
+                  Highscores
+                </button>
+                <button id="btn-challenges" class="btn" data-i18n="menu.challenges">
+                  Herausforderungen
+                </button>
+              </div>
+              <div class="menu-row">
+                <button id="btn-progress" class="btn" data-i18n="menu.progress">Fortschritt</button>
+                <button id="btn-achievements" class="btn" data-i18n="menu.achievements">
+                  Erfolge
+                </button>
+                <button id="btn-stats" class="btn" data-i18n="menu.stats">Statistik</button>
+              </div>
+              <div class="menu-row">
+                <button id="btn-settings" class="btn" data-i18n="menu.settings">
+                  Einstellungen
+                </button>
+                <button id="btn-credits" class="btn" data-i18n="menu.credits">Credits</button>
+              </div>
+            </nav>
+            <div class="menu-status">
+              <span id="menu-level"></span>
+              <span id="menu-coins"></span>
+              <span id="menu-daily"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Modus & Karte ===================== -->
+        <section id="view-play" class="view view-play hidden">
+          <div class="play-box">
+            <h2 class="view-title-text" data-i18n="menu.modeSelect">Modus wählen</h2>
+            <div id="mode-grid" class="card-grid"></div>
+            <h2 class="view-title-text" data-i18n="menu.mapSelect">Karte wählen</h2>
+            <div id="map-grid" class="card-grid"></div>
+            <div class="play-footer">
+              <div id="play-info" class="play-info"></div>
+              <button id="btn-back-menu" class="btn btn-ghost" data-i18n="menu.back">Zurück</button>
+              <button id="btn-start" class="btn btn-primary btn-big" data-i18n="menu.start">
+                Runde starten
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Anleitung ===================== -->
+        <section id="view-howto" class="view view-page hidden">
+          <div class="page-box wide">
+            <h2 class="view-title-text" data-i18n="howto.title">Anleitung</h2>
+            <div class="howto-grid">
+              <div class="howto-col">
+                <h3 data-i18n="howto.aim"></h3>
+                <p data-i18n="howto.shoot"></p>
+                <h3 data-i18n="howto.reload"></h3>
+                <p data-i18n="howto.mag"></p>
+                <h3 data-i18n="howto.combo"></h3>
+                <p data-i18n="howto.perfect"></p>
+                <h3 data-i18n="howto.env"></h3>
+                <p data-i18n="howto.events"></p>
+                <h3 data-i18n="howto.boss"></h3>
+                <p data-i18n="howto.pause"></p>
+              </div>
+              <div class="howto-col">
+                <h3 data-i18n="howto.keys"></h3>
+                <ul class="key-list">
+                  <li><kbd>LMB</kbd> <span data-i18n="howto.shoot"></span></li>
+                  <li><kbd>RMB</kbd> / <kbd>R</kbd> <span data-i18n="howto.key.reload"></span></li>
+                  <li><kbd>Esc</kbd> / <kbd>P</kbd> <span data-i18n="howto.key.pause"></span></li>
+                  <li><kbd>C</kbd> <span data-i18n="howto.key.crosshair"></span></li>
+                  <li><kbd>F</kbd> <span data-i18n="howto.key.fullscreen"></span></li>
+                </ul>
+                <p data-i18n="howto.gamepad"></p>
+                <p data-i18n="howto.touch"></p>
+                <h3 data-i18n="howto.target.title"></h3>
+                <div id="howto-targets" class="target-list"></div>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button id="btn-howto-back" class="btn btn-ghost" data-i18n="menu.back">
+                Zurück
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Pause ===================== -->
+        <section id="view-pause" class="view view-pause hidden">
+          <div class="page-box">
+            <h2 class="view-title-text" data-i18n="hud.paused">Pause</h2>
+            <div class="pause-stats" id="pause-stats"></div>
+            <div class="menu-nav">
+              <button id="btn-resume" class="btn btn-primary" data-i18n="menu.resume">
+                Weiter
+              </button>
+              <button id="btn-pause-settings" class="btn" data-i18n="menu.settings">
+                Einstellungen
+              </button>
+              <button id="btn-pause-restart" class="btn" data-i18n="menu.restart">
+                Neu starten
+              </button>
+              <button id="btn-pause-end" class="btn btn-danger" data-i18n="menu.endRound">
+                Runde beenden
+              </button>
+              <button id="btn-pause-quit" class="btn btn-ghost" data-i18n="menu.quitToTitle">
+                Zum Hauptmenü
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Ergebnis ===================== -->
+        <section id="view-results" class="view view-results hidden">
+          <div class="page-box wide result-box">
+            <h2 class="view-title-text" id="result-title"></h2>
+            <div class="result-top">
+              <div class="result-score-block">
+                <div class="hud-label" data-i18n="result.total">Gesamt</div>
+                <div id="result-score" class="result-score">0</div>
+                <div id="result-best" class="result-best"></div>
+              </div>
+              <div class="result-rank-block">
+                <div class="hud-label" data-i18n="result.rank">Rang</div>
+                <div id="result-rank" class="result-rank">D</div>
+                <div id="result-next" class="result-next"></div>
+              </div>
+              <div class="result-rewards">
+                <div id="result-xp-row">
+                  <span data-i18n="result.xp">XP</span> <b id="result-xp">+0</b>
+                </div>
+                <div id="result-coins-row">
+                  <span data-i18n="result.coins">Münzen</span> <b id="result-coins">+0</b>
+                </div>
+                <div id="result-level-row">
+                  <span data-i18n="common.level">Level</span> <b id="result-level">1</b>
+                  <span id="result-level-bar" class="mini-bar"><i></i></span>
+                </div>
+              </div>
+            </div>
+            <div id="result-new" class="result-new hidden" data-i18n="result.newRecord"></div>
+            <div class="result-grid" id="result-grid"></div>
+            <div id="result-targets" class="result-targets"></div>
+            <div id="result-unlocks" class="result-unlocks"></div>
+            <div class="page-actions">
+              <button id="btn-result-restart" class="btn" data-i18n="menu.restart">
+                Neu starten
+              </button>
+              <button id="btn-result-menu" class="btn btn-primary" data-i18n="menu.quitToTitle">
+                Zum Hauptmenü
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Highscores ===================== -->
+        <section id="view-highscores" class="view view-page hidden">
+          <div class="page-box wide">
+            <h2 class="view-title-text" data-i18n="highscores.title">Highscores</h2>
+            <div class="tabs" id="hs-tabs"></div>
+            <table class="table" id="hs-table">
+              <thead>
+                <tr>
+                  <th data-i18n="highscores.rank">#</th>
+                  <th data-i18n="highscores.score">Punkte</th>
+                  <th data-i18n="result.rank">Rang</th>
+                  <th data-i18n="highscores.combo">Combo</th>
+                  <th data-i18n="highscores.accuracy">Treffer</th>
+                  <th data-i18n="highscores.date">Datum</th>
+                </tr>
+              </thead>
+              <tbody id="hs-body"></tbody>
+            </table>
+            <div class="page-actions">
+              <button id="btn-hs-back" class="btn btn-ghost" data-i18n="menu.back">Zurück</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Statistik ===================== -->
+        <section id="view-stats" class="view view-page hidden">
+          <div class="page-box wide">
+            <h2 class="view-title-text" data-i18n="stats.title">Statistik</h2>
+            <div id="stats-grid" class="stat-grid"></div>
+            <h3 data-i18n="stats.targets"></h3>
+            <div id="stats-targets" class="target-list"></div>
+            <div class="page-actions">
+              <button id="btn-stats-back" class="btn btn-ghost" data-i18n="menu.back">
+                Zurück
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Fortschritt ===================== -->
+        <section id="view-progress" class="view view-page hidden">
+          <div class="page-box wide">
+            <h2 class="view-title-text" data-i18n="progress.title">Fortschritt</h2>
+            <div id="progress-summary" class="progress-summary"></div>
+            <div class="xp-bar big"><i id="progress-xp-fill"></i></div>
+            <div class="tabs" id="progress-tabs"></div>
+            <div id="progress-grid" class="card-grid small"></div>
+            <div class="page-actions">
+              <button id="btn-progress-reset" class="btn btn-danger" data-i18n="menu.resetProgress">
+                Fortschritt zurücksetzen
+              </button>
+              <button id="btn-progress-back" class="btn btn-ghost" data-i18n="menu.back">
+                Zurück
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Erfolge ===================== -->
+        <section id="view-achievements" class="view view-page hidden">
+          <div class="page-box wide">
+            <h2 class="view-title-text" data-i18n="ach.title">Erfolge</h2>
+            <div id="ach-summary" class="progress-summary"></div>
+            <div id="ach-grid" class="card-grid small"></div>
+            <div class="page-actions">
+              <button id="btn-ach-back" class="btn btn-ghost" data-i18n="menu.back">Zurück</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Herausforderungen ===================== -->
+        <section id="view-challenges" class="view view-page hidden">
+          <div class="page-box">
+            <h2 class="view-title-text" data-i18n="challenges.title">Herausforderungen</h2>
+            <p class="muted" id="challenges-reset"></p>
+            <div id="challenge-list" class="challenge-list"></div>
+            <div class="page-actions">
+              <button id="btn-challenges-back" class="btn btn-ghost" data-i18n="menu.back">
+                Zurück
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Einstellungen ===================== -->
+        <section id="view-settings" class="view view-page hidden">
+          <div class="page-box wide">
+            <h2 class="view-title-text" data-i18n="settings.title">Einstellungen</h2>
+            <div class="settings-grid">
+              <div class="settings-col">
+                <h3 data-i18n="settings.audio"></h3>
+                <label class="slider"
+                  ><span data-i18n="settings.master"></span
+                  ><input
+                    type="range"
+                    id="set-master"
+                    min="0"
+                    max="1"
+                    step="0.05" /><output></output
+                ></label>
+                <label class="slider"
+                  ><span data-i18n="settings.music"></span
+                  ><input type="range" id="set-music" min="0" max="1" step="0.05" /><output></output
+                ></label>
+                <label class="slider"
+                  ><span data-i18n="settings.sfx"></span
+                  ><input type="range" id="set-sfx" min="0" max="1" step="0.05" /><output></output
+                ></label>
+                <label class="slider"
+                  ><span data-i18n="settings.ambient"></span
+                  ><input
+                    type="range"
+                    id="set-ambient"
+                    min="0"
+                    max="1"
+                    step="0.05" /><output></output
+                ></label>
+                <h3 data-i18n="settings.display"></h3>
+                <label class="toggle"
+                  ><span data-i18n="settings.fullscreen"></span
+                  ><input type="checkbox" id="set-fullscreen"
+                /></label>
+                <label class="select"
+                  ><span data-i18n="settings.quality"></span>
+                  <select id="set-quality">
+                    <option value="low" data-i18n="settings.quality.low"></option>
+                    <option value="medium" data-i18n="settings.quality.medium"></option>
+                    <option value="high" data-i18n="settings.quality.high"></option>
+                  </select>
+                </label>
+                <label class="slider"
+                  ><span data-i18n="settings.screenshake"></span
+                  ><input type="range" id="set-shake" min="0" max="1" step="0.1" /><output></output
+                ></label>
+                <label class="slider"
+                  ><span data-i18n="settings.particles"></span
+                  ><input
+                    type="range"
+                    id="set-particles"
+                    min="0.3"
+                    max="1.5"
+                    step="0.1" /><output></output
+                ></label>
+                <label class="slider"
+                  ><span data-i18n="settings.crosshairSize"></span
+                  ><input
+                    type="range"
+                    id="set-cross-size"
+                    min="0.6"
+                    max="1.6"
+                    step="0.1" /><output></output
+                ></label>
+                <label class="select"
+                  ><span data-i18n="settings.crosshairColor"></span>
+                  <select id="set-cross-color">
+                    <option value="amber" data-i18n="settings.color.amber"></option>
+                    <option value="mint" data-i18n="settings.color.mint"></option>
+                    <option value="rose" data-i18n="settings.color.rose"></option>
+                    <option value="sky" data-i18n="settings.color.sky"></option>
+                    <option value="white" data-i18n="settings.color.white"></option>
+                    <option value="violet" data-i18n="settings.color.violet"></option>
+                  </select>
+                </label>
+                <label class="toggle"
+                  ><span data-i18n="settings.fps"></span><input type="checkbox" id="set-fps"
+                /></label>
+                <h3 data-i18n="settings.language"></h3>
+                <label class="select"
+                  ><span data-i18n="settings.language"></span>
+                  <select id="set-locale">
+                    <option value="auto" data-i18n="settings.lang.auto"></option>
+                    <option value="de" data-i18n="settings.lang.de"></option>
+                    <option value="en" data-i18n="settings.lang.en"></option>
+                  </select>
+                </label>
+              </div>
+              <div class="settings-col">
+                <h3 data-i18n="settings.accessibility"></h3>
+                <label class="toggle"
+                  ><span data-i18n="settings.colorblind"></span
+                  ><input type="checkbox" id="set-colorblind"
+                /></label>
+                <p class="hint" data-i18n="settings.colorblind.hint"></p>
+                <label class="toggle"
+                  ><span data-i18n="settings.highContrast"></span
+                  ><input type="checkbox" id="set-contrast"
+                /></label>
+                <label class="toggle"
+                  ><span data-i18n="settings.reducedMotion"></span
+                  ><input type="checkbox" id="set-motion"
+                /></label>
+                <label class="toggle"
+                  ><span data-i18n="settings.reducedFlashes"></span
+                  ><input type="checkbox" id="set-flashes"
+                /></label>
+                <h3 data-i18n="settings.cosmetics"></h3>
+                <div class="select-row">
+                  <span data-i18n="settings.crosshair"></span
+                  ><select id="set-crosshair"></select>
+                </div>
+                <div class="select-row">
+                  <span data-i18n="settings.hud"></span
+                  ><select id="set-hud"></select>
+                </div>
+                <div class="select-row">
+                  <span data-i18n="settings.weapon"></span
+                  ><select id="set-weapon"></select>
+                </div>
+                <div id="cosmetics-list" class="cosmetics"></div>
+                <h3 data-i18n="settings.bindings"></h3>
+                <div class="binding-row">
+                  <span data-i18n="settings.binding.reload"></span
+                  ><button class="btn btn-small binding" id="bind-reload"></button>
+                </div>
+                <div class="binding-row">
+                  <span data-i18n="settings.binding.pause"></span
+                  ><button class="btn btn-small binding" id="bind-pause"></button>
+                </div>
+                <div class="binding-row">
+                  <span data-i18n="settings.binding.crosshairToggle"></span
+                  ><button class="btn btn-small binding" id="bind-cross"></button>
+                </div>
+                <p class="hint muted" id="bind-hint"></p>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button id="btn-settings-export" class="btn" data-i18n="settings.export"></button>
+              <button id="btn-settings-import" class="btn" data-i18n="settings.import"></button>
+              <input type="file" id="settings-import-file" accept="application/json,.json" hidden />
+              <button
+                id="btn-settings-reset"
+                class="btn btn-danger"
+                data-i18n="settings.reset"
+              ></button>
+              <button id="btn-settings-back" class="btn btn-ghost" data-i18n="menu.back">
+                Zurück
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== Credits ===================== -->
+        <section id="view-credits" class="view view-page hidden">
+          <div class="page-box">
+            <h2 class="view-title-text" data-i18n="credits.title">Credits</h2>
+            <p data-i18n="credits.text"></p>
+            <p data-i18n="credits.tech"></p>
+            <p data-i18n="credits.thanks"></p>
+            <p class="muted" data-i18n="credits.disclaimer"></p>
+            <div class="page-actions">
+              <button id="btn-credits-back" class="btn btn-ghost" data-i18n="menu.back">
+                Zurück
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="toasts" class="toasts"></div>
+        <div id="confirm" class="modal hidden">
+          <div class="modal-box">
+            <p id="confirm-text"></p>
+            <div class="page-actions">
+              <button id="confirm-yes" class="btn btn-danger" data-i18n="common.yes">Ja</button>
+              <button id="confirm-no" class="btn btn-ghost" data-i18n="common.cancel">
+                Abbrechen
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="hud-fps" class="debug hud-fps hidden"></div>
+        <div id="debug" class="debug hidden"></div>
+        <div id="loading" class="loading">
+          <div class="spinner"></div>
+          <span data-i18n="common.loading"></span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

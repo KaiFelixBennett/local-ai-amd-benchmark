@@ -1,0 +1,34 @@
+{
+  "name": "moorland-mayhem-featherstorm",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Moorland Mayhem – Featherstorm: a humorous 2D cartoon arcade shooter",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.0.0",
+    "jsdom": "^26.0.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

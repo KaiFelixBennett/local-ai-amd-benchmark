@@ -1,0 +1,2146 @@
+{
+  "modell": "inkling-2-mini-gufo",
+  "protokoll": "benchmark.securesight.ai#mitmachen",
+  "promptSha256": "cb902a5df3b94b1187d8edbfee2307cc0e095e3a63fbc78a70de4deb0a2fcf44",
+  "thinking": "xhigh",
+  "wallS": 10450,
+  "deckelS": 50400,
+  "deckelErreicht": false,
+  "weiterNachrichten": 0,
+  "turns": 421,
+  "tools": 420,
+  "input": 227849,
+  "output": 416853,
+  "cacheRead": 55948469,
+  "letzterStop": "stop",
+  "letzterFehler": null,
+  "stops": [
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "toolUse",
+    "stop"
+  ],
+  "packageJson": true,
+  "npmInstall": true,
+  "build": true,
+  "tests": true,
+  "quellzeilen": 9593,
+  "dateien": 49,
+  "buildAuszug": "atherstorm@1.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming...\n✓ 32 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     1.53 kB │ gzip:   0.74 kB\ndist/assets/index-DN4FXq1c.css     25.18 kB │ gzip:   5.55 kB\ndist/assets/index-BufxEGxp.js   1,375.73 kB │ gzip: 368.27 kB\n\n✓ built in 423ms\n",
+  "testAuszug": "(\u001b[22m\u001b[2m17 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/save.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 8\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m11 passed\u001b[39m\u001b[22m\u001b[90m (11)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m90 passed\u001b[39m\u001b[22m\u001b[90m (90)\u001b[39m\n\u001b[2m   Start at \u001b[22m 21:43:34\n\u001b[2m   Duration \u001b[22m 273ms\u001b[2m (transform 67%, import 20%, tests 8%, worker 5%)\u001b[22m\n\n",
+  "verlauf": [
+    {
+      "tS": 4,
+      "stop": "toolUse",
+      "out": 68
+    },
+    {
+      "tS": 5,
+      "stop": "toolUse",
+      "out": 95
+    },
+    {
+      "tS": 107,
+      "stop": "toolUse",
+      "out": 4837
+    },
+    {
+      "tS": 110,
+      "stop": "toolUse",
+      "out": 138
+    },
+    {
+      "tS": 115,
+      "stop": "toolUse",
+      "out": 161
+    },
+    {
+      "tS": 127,
+      "stop": "toolUse",
+      "out": 695
+    },
+    {
+      "tS": 136,
+      "stop": "toolUse",
+      "out": 653
+    },
+    {
+      "tS": 337,
+      "stop": "toolUse",
+      "out": 9377
+    },
+    {
+      "tS": 374,
+      "stop": "toolUse",
+      "out": 2288
+    },
+    {
+      "tS": 570,
+      "stop": "toolUse",
+      "out": 13220
+    },
+    {
+      "tS": 637,
+      "stop": "toolUse",
+      "out": 4241
+    },
+    {
+      "tS": 694,
+      "stop": "toolUse",
+      "out": 3579
+    },
+    {
+      "tS": 724,
+      "stop": "toolUse",
+      "out": 1939
+    },
+    {
+      "tS": 927,
+      "stop": "toolUse",
+      "out": 11947
+    },
+    {
+      "tS": 933,
+      "stop": "toolUse",
+      "out": 328
+    },
+    {
+      "tS": 1096,
+      "stop": "toolUse",
+      "out": 10077
+    },
+    {
+      "tS": 1419,
+      "stop": "toolUse",
+      "out": 16350
+    },
+    {
+      "tS": 1603,
+      "stop": "toolUse",
+      "out": 8326
+    },
+    {
+      "tS": 1614,
+      "stop": "toolUse",
+      "out": 637
+    },
+    {
+      "tS": 1757,
+      "stop": "toolUse",
+      "out": 6759
+    },
+    {
+      "tS": 1790,
+      "stop": "toolUse",
+      "out": 1874
+    },
+    {
+      "tS": 1806,
+      "stop": "toolUse",
+      "out": 1381
+    },
+    {
+      "tS": 1877,
+      "stop": "toolUse",
+      "out": 2915
+    },
+    {
+      "tS": 1910,
+      "stop": "toolUse",
+      "out": 2057
+    },
+    {
+      "tS": 2054,
+      "stop": "toolUse",
+      "out": 6581
+    },
+    {
+      "tS": 2061,
+      "stop": "toolUse",
+      "out": 513
+    },
+    {
+      "tS": 2237,
+      "stop": "toolUse",
+      "out": 7864
+    },
+    {
+      "tS": 2246,
+      "stop": "toolUse",
+      "out": 547
+    },
+    {
+      "tS": 2339,
+      "stop": "toolUse",
+      "out": 4018
+    },
+    {
+      "tS": 2452,
+      "stop": "toolUse",
+      "out": 4795
+    },
+    {
+      "tS": 2873,
+      "stop": "toolUse",
+      "out": 16362
+    },
+    {
+      "tS": 3384,
+      "stop": "toolUse",
+      "out": 23892
+    },
+    {
+      "tS": 3544,
+      "stop": "toolUse",
+      "out": 4866
+    },
+    {
+      "tS": 3576,
+      "stop": "toolUse",
+      "out": 1556
+    },
+    {
+      "tS": 3586,
+      "stop": "toolUse",
+      "out": 470
+    },
+    {
+      "tS": 3975,
+      "stop": "toolUse",
+      "out": 21342
+    },
+    {
+      "tS": 3998,
+      "stop": "toolUse",
+      "out": 1132
+    },
+    {
+      "tS": 4003,
+      "stop": "toolUse",
+      "out": 135
+    },
+    {
+      "tS": 4058,
+      "stop": "toolUse",
+      "out": 1544
+    },
+    {
+      "tS": 4061,
+      "stop": "toolUse",
+      "out": 109
+    },
+    {
+      "tS": 4063,
+      "stop": "toolUse",
+      "out": 107
+    },
+    {
+      "tS": 4068,
+      "stop": "toolUse",
+      "out": 154
+    },
+    {
+      "tS": 4070,
+      "stop": "toolUse",
+      "out": 68
+    },
+    {
+      "tS": 4074,
+      "stop": "toolUse",
+      "out": 131
+    },
+    {
+      "tS": 4078,
+      "stop": "toolUse",
+      "out": 152
+    },
+    {
+      "tS": 4093,
+      "stop": "toolUse",
+      "out": 526
+    },
+    {
+      "tS": 4096,
+      "stop": "toolUse",
+      "out": 95
+    },
+    {
+      "tS": 4100,
+      "stop": "toolUse",
+      "out": 111
+    },
+    {
+      "tS": 4108,
+      "stop": "toolUse",
+      "out": 218
+    },
+    {
+      "tS": 4110,
+      "stop": "toolUse",
+      "out": 86
+    },
+    {
+      "tS": 4111,
+      "stop": "toolUse",
+      "out": 49
+    },
+    {
+      "tS": 4113,
+      "stop": "toolUse",
+      "out": 65
+    },
+    {
+      "tS": 4121,
+      "stop": "toolUse",
+      "out": 258
+    },
+    {
+      "tS": 4130,
+      "stop": "toolUse",
+      "out": 263
+    },
+    {
+      "tS": 4146,
+      "stop": "toolUse",
+      "out": 887
+    },
+    {
+      "tS": 4159,
+      "stop": "toolUse",
+      "out": 369
+    },
+    {
+      "tS": 4166,
+      "stop": "toolUse",
+      "out": 293
+    },
+    {
+      "tS": 4176,
+      "stop": "toolUse",
+      "out": 335
+    },
+    {
+      "tS": 4188,
+      "stop": "toolUse",
+      "out": 376
+    },
+    {
+      "tS": 4193,
+      "stop": "toolUse",
+      "out": 198
+    },
+    {
+      "tS": 4220,
+      "stop": "toolUse",
+      "out": 685
+    },
+    {
+      "tS": 4231,
+      "stop": "toolUse",
+      "out": 490
+    },
+    {
+      "tS": 4232,
+      "stop": "toolUse",
+      "out": 46
+    },
+    {
+      "tS": 4265,
+      "stop": "toolUse",
+      "out": 824
+    },
+    {
+      "tS": 4269,
+      "stop": "toolUse",
+      "out": 160
+    },
+    {
+      "tS": 4273,
+      "stop": "toolUse",
+      "out": 132
+    },
+    {
+      "tS": 4285,
+      "stop": "toolUse",
+      "out": 297
+    },
+    {
+      "tS": 4296,
+      "stop": "toolUse",
+      "out": 586
+    },
+    {
+      "tS": 4301,
+      "stop": "toolUse",
+      "out": 162
+    },
+    {
+      "tS": 4332,
+      "stop": "toolUse",
+      "out": 1470
+    },
+    {
+      "tS": 4346,
+      "stop": "toolUse",
+      "out": 401
+    },
+    {
+      "tS": 4362,
+      "stop": "toolUse",
+      "out": 475
+    },
+    {
+      "tS": 4387,
+      "stop": "toolUse",
+      "out": 1297
+    },
+    {
+      "tS": 4406,
+      "stop": "toolUse",
+      "out": 842
+    },
+    {
+      "tS": 4409,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 4410,
+      "stop": "toolUse",
+      "out": 64
+    },
+    {
+      "tS": 4414,
+      "stop": "toolUse",
+      "out": 169
+    },
+    {
+      "tS": 4462,
+      "stop": "toolUse",
+      "out": 1699
+    },
+    {
+      "tS": 4548,
+      "stop": "toolUse",
+      "out": 3779
+    },
+    {
+      "tS": 4551,
+      "stop": "toolUse",
+      "out": 93
+    },
+    {
+      "tS": 4555,
+      "stop": "toolUse",
+      "out": 206
+    },
+    {
+      "tS": 4697,
+      "stop": "toolUse",
+      "out": 6117
+    },
+    {
+      "tS": 5033,
+      "stop": "toolUse",
+      "out": 659
+    },
+    {
+      "tS": 5039,
+      "stop": "toolUse",
+      "out": 257
+    },
+    {
+      "tS": 5041,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 5045,
+      "stop": "toolUse",
+      "out": 229
+    },
+    {
+      "tS": 5062,
+      "stop": "toolUse",
+      "out": 913
+    },
+    {
+      "tS": 5066,
+      "stop": "toolUse",
+      "out": 488
+    },
+    {
+      "tS": 5240,
+      "stop": "toolUse",
+      "out": 10028
+    },
+    {
+      "tS": 5262,
+      "stop": "toolUse",
+      "out": 866
+    },
+    {
+      "tS": 5264,
+      "stop": "toolUse",
+      "out": 89
+    },
+    {
+      "tS": 5270,
+      "stop": "toolUse",
+      "out": 227
+    },
+    {
+      "tS": 5273,
+      "stop": "toolUse",
+      "out": 96
+    },
+    {
+      "tS": 5399,
+      "stop": "toolUse",
+      "out": 8001
+    },
+    {
+      "tS": 5410,
+      "stop": "toolUse",
+      "out": 581
+    },
+    {
+      "tS": 5411,
+      "stop": "toolUse",
+      "out": 49
+    },
+    {
+      "tS": 5414,
+      "stop": "toolUse",
+      "out": 304
+    },
+    {
+      "tS": 5419,
+      "stop": "toolUse",
+      "out": 273
+    },
+    {
+      "tS": 5428,
+      "stop": "toolUse",
+      "out": 314
+    },
+    {
+      "tS": 5429,
+      "stop": "toolUse",
+      "out": 63
+    },
+    {
+      "tS": 5447,
+      "stop": "toolUse",
+      "out": 721
+    },
+    {
+      "tS": 5450,
+      "stop": "toolUse",
+      "out": 127
+    },
+    {
+      "tS": 5453,
+      "stop": "toolUse",
+      "out": 109
+    },
+    {
+      "tS": 5464,
+      "stop": "toolUse",
+      "out": 510
+    },
+    {
+      "tS": 5564,
+      "stop": "toolUse",
+      "out": 7626
+    },
+    {
+      "tS": 5574,
+      "stop": "toolUse",
+      "out": 418
+    },
+    {
+      "tS": 5583,
+      "stop": "toolUse",
+      "out": 368
+    },
+    {
+      "tS": 5585,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 5589,
+      "stop": "toolUse",
+      "out": 125
+    },
+    {
+      "tS": 5592,
+      "stop": "toolUse",
+      "out": 137
+    },
+    {
+      "tS": 5864,
+      "stop": "toolUse",
+      "out": 16432
+    },
+    {
+      "tS": 5886,
+      "stop": "toolUse",
+      "out": 1004
+    },
+    {
+      "tS": 5891,
+      "stop": "toolUse",
+      "out": 152
+    },
+    {
+      "tS": 5913,
+      "stop": "toolUse",
+      "out": 1227
+    },
+    {
+      "tS": 5921,
+      "stop": "toolUse",
+      "out": 322
+    },
+    {
+      "tS": 5929,
+      "stop": "toolUse",
+      "out": 222
+    },
+    {
+      "tS": 5936,
+      "stop": "toolUse",
+      "out": 272
+    },
+    {
+      "tS": 5937,
+      "stop": "toolUse",
+      "out": 73
+    },
+    {
+      "tS": 5942,
+      "stop": "toolUse",
+      "out": 265
+    },
+    {
+      "tS": 5970,
+      "stop": "toolUse",
+      "out": 907
+    },
+    {
+      "tS": 5972,
+      "stop": "toolUse",
+      "out": 69
+    },
+    {
+      "tS": 5974,
+      "stop": "toolUse",
+      "out": 85
+    },
+    {
+      "tS": 5976,
+      "stop": "toolUse",
+      "out": 81
+    },
+    {
+      "tS": 5977,
+      "stop": "toolUse",
+      "out": 56
+    },
+    {
+      "tS": 5980,
+      "stop": "toolUse",
+      "out": 83
+    },
+    {
+      "tS": 5982,
+      "stop": "toolUse",
+      "out": 82
+    },
+    {
+      "tS": 5985,
+      "stop": "toolUse",
+      "out": 119
+    },
+    {
+      "tS": 5989,
+      "stop": "toolUse",
+      "out": 147
+    },
+    {
+      "tS": 5992,
+      "stop": "toolUse",
+      "out": 119
+    },
+    {
+      "tS": 6002,
+      "stop": "toolUse",
+      "out": 323
+    },
+    {
+      "tS": 6005,
+      "stop": "toolUse",
+      "out": 143
+    },
+    {
+      "tS": 6007,
+      "stop": "toolUse",
+      "out": 76
+    },
+    {
+      "tS": 6013,
+      "stop": "toolUse",
+      "out": 228
+    },
+    {
+      "tS": 6014,
+      "stop": "toolUse",
+      "out": 78
+    },
+    {
+      "tS": 6016,
+      "stop": "toolUse",
+      "out": 78
+    },
+    {
+      "tS": 6019,
+      "stop": "toolUse",
+      "out": 114
+    },
+    {
+      "tS": 6022,
+      "stop": "toolUse",
+      "out": 116
+    },
+    {
+      "tS": 6024,
+      "stop": "toolUse",
+      "out": 49
+    },
+    {
+      "tS": 6041,
+      "stop": "toolUse",
+      "out": 612
+    },
+    {
+      "tS": 6047,
+      "stop": "toolUse",
+      "out": 289
+    },
+    {
+      "tS": 6053,
+      "stop": "toolUse",
+      "out": 212
+    },
+    {
+      "tS": 6063,
+      "stop": "toolUse",
+      "out": 336
+    },
+    {
+      "tS": 6068,
+      "stop": "toolUse",
+      "out": 229
+    },
+    {
+      "tS": 6072,
+      "stop": "toolUse",
+      "out": 232
+    },
+    {
+      "tS": 6081,
+      "stop": "toolUse",
+      "out": 209
+    },
+    {
+      "tS": 6088,
+      "stop": "toolUse",
+      "out": 337
+    },
+    {
+      "tS": 6093,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 6094,
+      "stop": "toolUse",
+      "out": 48
+    },
+    {
+      "tS": 6096,
+      "stop": "toolUse",
+      "out": 167
+    },
+    {
+      "tS": 6108,
+      "stop": "toolUse",
+      "out": 493
+    },
+    {
+      "tS": 6111,
+      "stop": "toolUse",
+      "out": 70
+    },
+    {
+      "tS": 6116,
+      "stop": "toolUse",
+      "out": 163
+    },
+    {
+      "tS": 6136,
+      "stop": "toolUse",
+      "out": 703
+    },
+    {
+      "tS": 6173,
+      "stop": "toolUse",
+      "out": 1245
+    },
+    {
+      "tS": 6203,
+      "stop": "toolUse",
+      "out": 1633
+    },
+    {
+      "tS": 6206,
+      "stop": "toolUse",
+      "out": 219
+    },
+    {
+      "tS": 6207,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 6211,
+      "stop": "toolUse",
+      "out": 203
+    },
+    {
+      "tS": 6212,
+      "stop": "toolUse",
+      "out": 68
+    },
+    {
+      "tS": 6220,
+      "stop": "toolUse",
+      "out": 493
+    },
+    {
+      "tS": 6227,
+      "stop": "toolUse",
+      "out": 253
+    },
+    {
+      "tS": 6230,
+      "stop": "toolUse",
+      "out": 113
+    },
+    {
+      "tS": 6257,
+      "stop": "toolUse",
+      "out": 1161
+    },
+    {
+      "tS": 6261,
+      "stop": "toolUse",
+      "out": 229
+    },
+    {
+      "tS": 6308,
+      "stop": "toolUse",
+      "out": 2866
+    },
+    {
+      "tS": 6313,
+      "stop": "toolUse",
+      "out": 170
+    },
+    {
+      "tS": 6318,
+      "stop": "toolUse",
+      "out": 270
+    },
+    {
+      "tS": 6334,
+      "stop": "toolUse",
+      "out": 532
+    },
+    {
+      "tS": 6346,
+      "stop": "toolUse",
+      "out": 659
+    },
+    {
+      "tS": 6350,
+      "stop": "toolUse",
+      "out": 131
+    },
+    {
+      "tS": 6356,
+      "stop": "toolUse",
+      "out": 349
+    },
+    {
+      "tS": 6357,
+      "stop": "toolUse",
+      "out": 46
+    },
+    {
+      "tS": 6360,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 6368,
+      "stop": "toolUse",
+      "out": 354
+    },
+    {
+      "tS": 6371,
+      "stop": "toolUse",
+      "out": 102
+    },
+    {
+      "tS": 6374,
+      "stop": "toolUse",
+      "out": 145
+    },
+    {
+      "tS": 6387,
+      "stop": "toolUse",
+      "out": 351
+    },
+    {
+      "tS": 6430,
+      "stop": "toolUse",
+      "out": 1399
+    },
+    {
+      "tS": 6673,
+      "stop": "toolUse",
+      "out": 13245
+    },
+    {
+      "tS": 6692,
+      "stop": "toolUse",
+      "out": 949
+    },
+    {
+      "tS": 6695,
+      "stop": "toolUse",
+      "out": 66
+    },
+    {
+      "tS": 6726,
+      "stop": "toolUse",
+      "out": 1227
+    },
+    {
+      "tS": 6734,
+      "stop": "toolUse",
+      "out": 87
+    },
+    {
+      "tS": 6738,
+      "stop": "toolUse",
+      "out": 103
+    },
+    {
+      "tS": 6742,
+      "stop": "toolUse",
+      "out": 117
+    },
+    {
+      "tS": 6765,
+      "stop": "toolUse",
+      "out": 1087
+    },
+    {
+      "tS": 6825,
+      "stop": "toolUse",
+      "out": 575
+    },
+    {
+      "tS": 6826,
+      "stop": "toolUse",
+      "out": 61
+    },
+    {
+      "tS": 6840,
+      "stop": "toolUse",
+      "out": 343
+    },
+    {
+      "tS": 6841,
+      "stop": "toolUse",
+      "out": 46
+    },
+    {
+      "tS": 6857,
+      "stop": "toolUse",
+      "out": 250
+    },
+    {
+      "tS": 6858,
+      "stop": "toolUse",
+      "out": 72
+    },
+    {
+      "tS": 6868,
+      "stop": "toolUse",
+      "out": 296
+    },
+    {
+      "tS": 6874,
+      "stop": "toolUse",
+      "out": 259
+    },
+    {
+      "tS": 6887,
+      "stop": "toolUse",
+      "out": 209
+    },
+    {
+      "tS": 6892,
+      "stop": "toolUse",
+      "out": 157
+    },
+    {
+      "tS": 6898,
+      "stop": "toolUse",
+      "out": 202
+    },
+    {
+      "tS": 6903,
+      "stop": "toolUse",
+      "out": 154
+    },
+    {
+      "tS": 6909,
+      "stop": "toolUse",
+      "out": 214
+    },
+    {
+      "tS": 6913,
+      "stop": "toolUse",
+      "out": 117
+    },
+    {
+      "tS": 6939,
+      "stop": "toolUse",
+      "out": 890
+    },
+    {
+      "tS": 6941,
+      "stop": "toolUse",
+      "out": 103
+    },
+    {
+      "tS": 6951,
+      "stop": "toolUse",
+      "out": 190
+    },
+    {
+      "tS": 6960,
+      "stop": "toolUse",
+      "out": 88
+    },
+    {
+      "tS": 6990,
+      "stop": "toolUse",
+      "out": 773
+    },
+    {
+      "tS": 7004,
+      "stop": "toolUse",
+      "out": 454
+    },
+    {
+      "tS": 7018,
+      "stop": "toolUse",
+      "out": 471
+    },
+    {
+      "tS": 7036,
+      "stop": "toolUse",
+      "out": 527
+    },
+    {
+      "tS": 7073,
+      "stop": "toolUse",
+      "out": 1108
+    },
+    {
+      "tS": 7075,
+      "stop": "toolUse",
+      "out": 47
+    },
+    {
+      "tS": 7099,
+      "stop": "toolUse",
+      "out": 474
+    },
+    {
+      "tS": 7109,
+      "stop": "toolUse",
+      "out": 327
+    },
+    {
+      "tS": 7137,
+      "stop": "toolUse",
+      "out": 824
+    },
+    {
+      "tS": 7189,
+      "stop": "toolUse",
+      "out": 1783
+    },
+    {
+      "tS": 7227,
+      "stop": "toolUse",
+      "out": 932
+    },
+    {
+      "tS": 7270,
+      "stop": "toolUse",
+      "out": 1293
+    },
+    {
+      "tS": 7285,
+      "stop": "toolUse",
+      "out": 531
+    },
+    {
+      "tS": 7293,
+      "stop": "toolUse",
+      "out": 106
+    },
+    {
+      "tS": 7342,
+      "stop": "toolUse",
+      "out": 439
+    },
+    {
+      "tS": 7355,
+      "stop": "toolUse",
+      "out": 371
+    },
+    {
+      "tS": 7381,
+      "stop": "toolUse",
+      "out": 845
+    },
+    {
+      "tS": 7391,
+      "stop": "toolUse",
+      "out": 149
+    },
+    {
+      "tS": 7406,
+      "stop": "toolUse",
+      "out": 33
+    },
+    {
+      "tS": 7419,
+      "stop": "toolUse",
+      "out": 382
+    },
+    {
+      "tS": 7422,
+      "stop": "toolUse",
+      "out": 98
+    },
+    {
+      "tS": 7459,
+      "stop": "toolUse",
+      "out": 1378
+    },
+    {
+      "tS": 7527,
+      "stop": "toolUse",
+      "out": 1706
+    },
+    {
+      "tS": 7552,
+      "stop": "toolUse",
+      "out": 476
+    },
+    {
+      "tS": 7554,
+      "stop": "toolUse",
+      "out": 69
+    },
+    {
+      "tS": 7561,
+      "stop": "toolUse",
+      "out": 201
+    },
+    {
+      "tS": 7591,
+      "stop": "toolUse",
+      "out": 1077
+    },
+    {
+      "tS": 7641,
+      "stop": "toolUse",
+      "out": 1583
+    },
+    {
+      "tS": 7682,
+      "stop": "toolUse",
+      "out": 1287
+    },
+    {
+      "tS": 7726,
+      "stop": "toolUse",
+      "out": 938
+    },
+    {
+      "tS": 7789,
+      "stop": "toolUse",
+      "out": 1397
+    },
+    {
+      "tS": 7792,
+      "stop": "toolUse",
+      "out": 185
+    },
+    {
+      "tS": 7814,
+      "stop": "toolUse",
+      "out": 967
+    },
+    {
+      "tS": 7857,
+      "stop": "toolUse",
+      "out": 148
+    },
+    {
+      "tS": 7928,
+      "stop": "toolUse",
+      "out": 1207
+    },
+    {
+      "tS": 7942,
+      "stop": "toolUse",
+      "out": 394
+    },
+    {
+      "tS": 7944,
+      "stop": "toolUse",
+      "out": 103
+    },
+    {
+      "tS": 7951,
+      "stop": "toolUse",
+      "out": 88
+    },
+    {
+      "tS": 7980,
+      "stop": "toolUse",
+      "out": 977
+    },
+    {
+      "tS": 8021,
+      "stop": "toolUse",
+      "out": 875
+    },
+    {
+      "tS": 8043,
+      "stop": "toolUse",
+      "out": 638
+    },
+    {
+      "tS": 8046,
+      "stop": "toolUse",
+      "out": 47
+    },
+    {
+      "tS": 8087,
+      "stop": "toolUse",
+      "out": 1002
+    },
+    {
+      "tS": 8098,
+      "stop": "toolUse",
+      "out": 174
+    },
+    {
+      "tS": 8142,
+      "stop": "toolUse",
+      "out": 1823
+    },
+    {
+      "tS": 8145,
+      "stop": "toolUse",
+      "out": 64
+    },
+    {
+      "tS": 8202,
+      "stop": "toolUse",
+      "out": 1314
+    },
+    {
+      "tS": 8257,
+      "stop": "toolUse",
+      "out": 496
+    },
+    {
+      "tS": 8261,
+      "stop": "toolUse",
+      "out": 113
+    },
+    {
+      "tS": 8275,
+      "stop": "toolUse",
+      "out": 577
+    },
+    {
+      "tS": 8289,
+      "stop": "toolUse",
+      "out": 228
+    },
+    {
+      "tS": 8290,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 8306,
+      "stop": "toolUse",
+      "out": 584
+    },
+    {
+      "tS": 8315,
+      "stop": "toolUse",
+      "out": 81
+    },
+    {
+      "tS": 8378,
+      "stop": "toolUse",
+      "out": 714
+    },
+    {
+      "tS": 8421,
+      "stop": "toolUse",
+      "out": 913
+    },
+    {
+      "tS": 8454,
+      "stop": "toolUse",
+      "out": 520
+    },
+    {
+      "tS": 8457,
+      "stop": "toolUse",
+      "out": 56
+    },
+    {
+      "tS": 8463,
+      "stop": "toolUse",
+      "out": 146
+    },
+    {
+      "tS": 8475,
+      "stop": "toolUse",
+      "out": 305
+    },
+    {
+      "tS": 8495,
+      "stop": "toolUse",
+      "out": 748
+    },
+    {
+      "tS": 8558,
+      "stop": "toolUse",
+      "out": 2931
+    },
+    {
+      "tS": 8560,
+      "stop": "toolUse",
+      "out": 41
+    },
+    {
+      "tS": 8613,
+      "stop": "toolUse",
+      "out": 2483
+    },
+    {
+      "tS": 8992,
+      "stop": "toolUse",
+      "out": 3165
+    },
+    {
+      "tS": 8994,
+      "stop": "toolUse",
+      "out": 62
+    },
+    {
+      "tS": 9000,
+      "stop": "toolUse",
+      "out": 250
+    },
+    {
+      "tS": 9012,
+      "stop": "toolUse",
+      "out": 536
+    },
+    {
+      "tS": 9023,
+      "stop": "toolUse",
+      "out": 670
+    },
+    {
+      "tS": 9026,
+      "stop": "toolUse",
+      "out": 113
+    },
+    {
+      "tS": 9031,
+      "stop": "toolUse",
+      "out": 245
+    },
+    {
+      "tS": 9032,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9034,
+      "stop": "toolUse",
+      "out": 79
+    },
+    {
+      "tS": 9086,
+      "stop": "toolUse",
+      "out": 3238
+    },
+    {
+      "tS": 9088,
+      "stop": "toolUse",
+      "out": 71
+    },
+    {
+      "tS": 9090,
+      "stop": "toolUse",
+      "out": 58
+    },
+    {
+      "tS": 9093,
+      "stop": "toolUse",
+      "out": 122
+    },
+    {
+      "tS": 9096,
+      "stop": "toolUse",
+      "out": 201
+    },
+    {
+      "tS": 9098,
+      "stop": "toolUse",
+      "out": 58
+    },
+    {
+      "tS": 9101,
+      "stop": "toolUse",
+      "out": 184
+    },
+    {
+      "tS": 9104,
+      "stop": "toolUse",
+      "out": 140
+    },
+    {
+      "tS": 9124,
+      "stop": "toolUse",
+      "out": 1073
+    },
+    {
+      "tS": 9134,
+      "stop": "toolUse",
+      "out": 368
+    },
+    {
+      "tS": 9139,
+      "stop": "toolUse",
+      "out": 229
+    },
+    {
+      "tS": 9149,
+      "stop": "toolUse",
+      "out": 642
+    },
+    {
+      "tS": 9154,
+      "stop": "toolUse",
+      "out": 185
+    },
+    {
+      "tS": 9158,
+      "stop": "toolUse",
+      "out": 117
+    },
+    {
+      "tS": 9161,
+      "stop": "toolUse",
+      "out": 187
+    },
+    {
+      "tS": 9170,
+      "stop": "toolUse",
+      "out": 296
+    },
+    {
+      "tS": 9172,
+      "stop": "toolUse",
+      "out": 72
+    },
+    {
+      "tS": 9177,
+      "stop": "toolUse",
+      "out": 208
+    },
+    {
+      "tS": 9177,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9183,
+      "stop": "toolUse",
+      "out": 251
+    },
+    {
+      "tS": 9185,
+      "stop": "toolUse",
+      "out": 77
+    },
+    {
+      "tS": 9186,
+      "stop": "toolUse",
+      "out": 64
+    },
+    {
+      "tS": 9188,
+      "stop": "toolUse",
+      "out": 71
+    },
+    {
+      "tS": 9188,
+      "stop": "toolUse",
+      "out": 47
+    },
+    {
+      "tS": 9198,
+      "stop": "toolUse",
+      "out": 456
+    },
+    {
+      "tS": 9199,
+      "stop": "toolUse",
+      "out": 41
+    },
+    {
+      "tS": 9216,
+      "stop": "toolUse",
+      "out": 1143
+    },
+    {
+      "tS": 9224,
+      "stop": "toolUse",
+      "out": 359
+    },
+    {
+      "tS": 9234,
+      "stop": "toolUse",
+      "out": 604
+    },
+    {
+      "tS": 9284,
+      "stop": "toolUse",
+      "out": 1723
+    },
+    {
+      "tS": 9319,
+      "stop": "toolUse",
+      "out": 292
+    },
+    {
+      "tS": 9321,
+      "stop": "toolUse",
+      "out": 61
+    },
+    {
+      "tS": 9321,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9322,
+      "stop": "toolUse",
+      "out": 47
+    },
+    {
+      "tS": 9349,
+      "stop": "toolUse",
+      "out": 1033
+    },
+    {
+      "tS": 9360,
+      "stop": "toolUse",
+      "out": 601
+    },
+    {
+      "tS": 9378,
+      "stop": "toolUse",
+      "out": 343
+    },
+    {
+      "tS": 9378,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9431,
+      "stop": "toolUse",
+      "out": 2100
+    },
+    {
+      "tS": 9433,
+      "stop": "toolUse",
+      "out": 79
+    },
+    {
+      "tS": 9437,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 9439,
+      "stop": "toolUse",
+      "out": 78
+    },
+    {
+      "tS": 9440,
+      "stop": "toolUse",
+      "out": 49
+    },
+    {
+      "tS": 9441,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 9445,
+      "stop": "toolUse",
+      "out": 79
+    },
+    {
+      "tS": 9457,
+      "stop": "toolUse",
+      "out": 401
+    },
+    {
+      "tS": 9476,
+      "stop": "toolUse",
+      "out": 1081
+    },
+    {
+      "tS": 9496,
+      "stop": "toolUse",
+      "out": 184
+    },
+    {
+      "tS": 9506,
+      "stop": "toolUse",
+      "out": 606
+    },
+    {
+      "tS": 9510,
+      "stop": "toolUse",
+      "out": 298
+    },
+    {
+      "tS": 9511,
+      "stop": "toolUse",
+      "out": 41
+    },
+    {
+      "tS": 9513,
+      "stop": "toolUse",
+      "out": 88
+    },
+    {
+      "tS": 9524,
+      "stop": "toolUse",
+      "out": 652
+    },
+    {
+      "tS": 9526,
+      "stop": "toolUse",
+      "out": 174
+    },
+    {
+      "tS": 9529,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 9532,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 9538,
+      "stop": "toolUse",
+      "out": 201
+    },
+    {
+      "tS": 9548,
+      "stop": "toolUse",
+      "out": 469
+    },
+    {
+      "tS": 9552,
+      "stop": "toolUse",
+      "out": 131
+    },
+    {
+      "tS": 9554,
+      "stop": "toolUse",
+      "out": 114
+    },
+    {
+      "tS": 9579,
+      "stop": "toolUse",
+      "out": 1509
+    },
+    {
+      "tS": 9580,
+      "stop": "toolUse",
+      "out": 57
+    },
+    {
+      "tS": 9588,
+      "stop": "toolUse",
+      "out": 424
+    },
+    {
+      "tS": 9592,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9596,
+      "stop": "toolUse",
+      "out": 272
+    },
+    {
+      "tS": 9600,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 9603,
+      "stop": "toolUse",
+      "out": 96
+    },
+    {
+      "tS": 9614,
+      "stop": "toolUse",
+      "out": 309
+    },
+    {
+      "tS": 9616,
+      "stop": "toolUse",
+      "out": 89
+    },
+    {
+      "tS": 9622,
+      "stop": "toolUse",
+      "out": 82
+    },
+    {
+      "tS": 9633,
+      "stop": "toolUse",
+      "out": 249
+    },
+    {
+      "tS": 9638,
+      "stop": "toolUse",
+      "out": 202
+    },
+    {
+      "tS": 9650,
+      "stop": "toolUse",
+      "out": 84
+    },
+    {
+      "tS": 9658,
+      "stop": "toolUse",
+      "out": 147
+    },
+    {
+      "tS": 9683,
+      "stop": "toolUse",
+      "out": 363
+    },
+    {
+      "tS": 9688,
+      "stop": "toolUse",
+      "out": 208
+    },
+    {
+      "tS": 9690,
+      "stop": "toolUse",
+      "out": 65
+    },
+    {
+      "tS": 9691,
+      "stop": "toolUse",
+      "out": 41
+    },
+    {
+      "tS": 9698,
+      "stop": "toolUse",
+      "out": 221
+    },
+    {
+      "tS": 9703,
+      "stop": "toolUse",
+      "out": 197
+    },
+    {
+      "tS": 9704,
+      "stop": "toolUse",
+      "out": 48
+    },
+    {
+      "tS": 9724,
+      "stop": "toolUse",
+      "out": 918
+    },
+    {
+      "tS": 9731,
+      "stop": "toolUse",
+      "out": 364
+    },
+    {
+      "tS": 9735,
+      "stop": "toolUse",
+      "out": 154
+    },
+    {
+      "tS": 9744,
+      "stop": "toolUse",
+      "out": 497
+    },
+    {
+      "tS": 9747,
+      "stop": "toolUse",
+      "out": 70
+    },
+    {
+      "tS": 9750,
+      "stop": "toolUse",
+      "out": 141
+    },
+    {
+      "tS": 9765,
+      "stop": "toolUse",
+      "out": 691
+    },
+    {
+      "tS": 9766,
+      "stop": "toolUse",
+      "out": 69
+    },
+    {
+      "tS": 9783,
+      "stop": "toolUse",
+      "out": 388
+    },
+    {
+      "tS": 9784,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9789,
+      "stop": "toolUse",
+      "out": 312
+    },
+    {
+      "tS": 9803,
+      "stop": "toolUse",
+      "out": 441
+    },
+    {
+      "tS": 9809,
+      "stop": "toolUse",
+      "out": 186
+    },
+    {
+      "tS": 9837,
+      "stop": "toolUse",
+      "out": 1048
+    },
+    {
+      "tS": 9838,
+      "stop": "toolUse",
+      "out": 58
+    },
+    {
+      "tS": 9853,
+      "stop": "toolUse",
+      "out": 867
+    },
+    {
+      "tS": 9854,
+      "stop": "toolUse",
+      "out": 42
+    },
+    {
+      "tS": 9863,
+      "stop": "toolUse",
+      "out": 506
+    },
+    {
+      "tS": 9874,
+      "stop": "toolUse",
+      "out": 436
+    },
+    {
+      "tS": 9882,
+      "stop": "toolUse",
+      "out": 508
+    },
+    {
+      "tS": 9887,
+      "stop": "toolUse",
+      "out": 81
+    },
+    {
+      "tS": 9890,
+      "stop": "toolUse",
+      "out": 212
+    },
+    {
+      "tS": 9910,
+      "stop": "toolUse",
+      "out": 993
+    },
+    {
+      "tS": 9930,
+      "stop": "toolUse",
+      "out": 622
+    },
+    {
+      "tS": 9952,
+      "stop": "toolUse",
+      "out": 369
+    },
+    {
+      "tS": 9953,
+      "stop": "toolUse",
+      "out": 44
+    },
+    {
+      "tS": 9969,
+      "stop": "toolUse",
+      "out": 783
+    },
+    {
+      "tS": 10010,
+      "stop": "toolUse",
+      "out": 1378
+    },
+    {
+      "tS": 10034,
+      "stop": "toolUse",
+      "out": 276
+    },
+    {
+      "tS": 10042,
+      "stop": "toolUse",
+      "out": 300
+    },
+    {
+      "tS": 10052,
+      "stop": "toolUse",
+      "out": 353
+    },
+    {
+      "tS": 10059,
+      "stop": "toolUse",
+      "out": 258
+    },
+    {
+      "tS": 10062,
+      "stop": "toolUse",
+      "out": 106
+    },
+    {
+      "tS": 10064,
+      "stop": "toolUse",
+      "out": 84
+    },
+    {
+      "tS": 10077,
+      "stop": "toolUse",
+      "out": 630
+    },
+    {
+      "tS": 10081,
+      "stop": "toolUse",
+      "out": 155
+    },
+    {
+      "tS": 10088,
+      "stop": "toolUse",
+      "out": 203
+    },
+    {
+      "tS": 10098,
+      "stop": "toolUse",
+      "out": 292
+    },
+    {
+      "tS": 10099,
+      "stop": "toolUse",
+      "out": 44
+    },
+    {
+      "tS": 10110,
+      "stop": "toolUse",
+      "out": 340
+    },
+    {
+      "tS": 10115,
+      "stop": "toolUse",
+      "out": 194
+    },
+    {
+      "tS": 10126,
+      "stop": "toolUse",
+      "out": 336
+    },
+    {
+      "tS": 10164,
+      "stop": "toolUse",
+      "out": 1260
+    },
+    {
+      "tS": 10165,
+      "stop": "toolUse",
+      "out": 53
+    },
+    {
+      "tS": 10167,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 10169,
+      "stop": "toolUse",
+      "out": 94
+    },
+    {
+      "tS": 10171,
+      "stop": "toolUse",
+      "out": 142
+    },
+    {
+      "tS": 10230,
+      "stop": "toolUse",
+      "out": 521
+    },
+    {
+      "tS": 10278,
+      "stop": "toolUse",
+      "out": 988
+    },
+    {
+      "tS": 10292,
+      "stop": "toolUse",
+      "out": 599
+    },
+    {
+      "tS": 10294,
+      "stop": "toolUse",
+      "out": 63
+    },
+    {
+      "tS": 10342,
+      "stop": "toolUse",
+      "out": 516
+    },
+    {
+      "tS": 10360,
+      "stop": "toolUse",
+      "out": 363
+    },
+    {
+      "tS": 10378,
+      "stop": "toolUse",
+      "out": 538
+    },
+    {
+      "tS": 10380,
+      "stop": "toolUse",
+      "out": 88
+    },
+    {
+      "tS": 10384,
+      "stop": "toolUse",
+      "out": 113
+    },
+    {
+      "tS": 10394,
+      "stop": "toolUse",
+      "out": 89
+    },
+    {
+      "tS": 10407,
+      "stop": "toolUse",
+      "out": 239
+    },
+    {
+      "tS": 10409,
+      "stop": "toolUse",
+      "out": 69
+    },
+    {
+      "tS": 10412,
+      "stop": "toolUse",
+      "out": 43
+    },
+    {
+      "tS": 10416,
+      "stop": "toolUse",
+      "out": 56
+    },
+    {
+      "tS": 10425,
+      "stop": "toolUse",
+      "out": 257
+    },
+    {
+      "tS": 10450,
+      "stop": "stop",
+      "out": 814
+    }
+  ]
+}
