@@ -28,9 +28,9 @@ tried out first hand on local, affordable AMD hardware.</p>
 <p>
   <a href="https://benchmark.securesight.ai"><img alt="Website benchmark.securesight.ai" src="https://img.shields.io/badge/website-benchmark.securesight.ai-cb7815?style=flat-square"></a>
   <a href="#every-measured-run"><img alt="Fastest run: Qwen4-35B-A3B on Paiton with the R9700, 200.34 t/s decode median" src="https://img.shields.io/badge/fastest_run-200.34_t%2Fs_%C2%B7_Paiton_%C2%B7_R9700-e0533d?style=flat-square"></a>
-  <a href="#verify-every-number"><img alt="8,087,818 tokens generated, as printed by scripts/parse_logs.py" src="https://img.shields.io/badge/tokens_generated-8%2C087%2C818-1c9ab8?style=flat-square"></a>
-  <a href="evidence/SHA256SUMS"><img alt="16 runs with raw server data, pinned by SHA-256" src="https://img.shields.io/badge/raw_logs-16_%C2%B7_SHA--256_pinned-8957e5?style=flat-square"></a>
-  <img alt="Servers: llama.cpp on Vulkan, Strata, Abyss, radiance and Kapitsa in two runs each, Halogen and Paiton in one run each" src="https://img.shields.io/badge/servers-llama.cpp_Vulkan_%C2%B7_Strata_%C2%B7_Halogen_%C2%B7_Abyss_%C2%B7_Paiton_%C2%B7_radiance_%C2%B7_Kapitsa-141130?style=flat-square">
+  <a href="#verify-every-number"><img alt="8,886,937 tokens generated, as printed by scripts/parse_logs.py" src="https://img.shields.io/badge/tokens_generated-8%2C886%2C937-1c9ab8?style=flat-square"></a>
+  <a href="evidence/SHA256SUMS"><img alt="18 runs with raw server data, pinned by SHA-256" src="https://img.shields.io/badge/raw_logs-18_%C2%B7_SHA--256_pinned-8957e5?style=flat-square"></a>
+  <img alt="Servers: llama.cpp on Vulkan, Strata, Abyss, Halogen, radiance and Kapitsa in two runs each, Paiton and Gufo in one run each" src="https://img.shields.io/badge/servers-llama.cpp_Vulkan_%C2%B7_Strata_%C2%B7_Halogen_%C2%B7_Abyss_%C2%B7_Paiton_%C2%B7_radiance_%C2%B7_Kapitsa_%C2%B7_Gufo-141130?style=flat-square">
   <a href="#license-and-citation"><img alt="Code MIT, measurement data CC BY 4.0" src="https://img.shields.io/badge/license-MIT_%C2%B7_data_CC_BY_4.0-3fb950?style=flat-square"></a>
 </p>
 
@@ -52,8 +52,8 @@ in 6 h 39 min without a single “continue”: 30.65 t/s, quality 33 of 40.<br>
 ## At a glance
 
 Every local model got one of two prompts, in VS Code Copilot Chat, in the agent pi or in Claude Code, and then
-worked on its own against a local server: `llama-server`, Strata, Abyss, radiance and Kapitsa in two runs each,
-Halogen and Paiton in one each. What it
+worked on its own against a local server: `llama-server`, Strata, Abyss, Halogen, radiance and Kapitsa in two runs each,
+Paiton and Gufo in one each. What it
 shipped is a playable game. What the server log recorded is what it cost, and two
 independent scripts re-derive every agent run figure from those logs. Each run has its own
 page on
@@ -133,7 +133,7 @@ The log covers the first of two sessions<br>
 
 <a id="halogen-the-fastest-run"></a>
 
-## Halogen, the fastest run on the AI MAX 395
+## Halogen on the AI MAX 395
 
 <div align="center">
 <a href="https://benchmark.securesight.ai/spiel/qwen38-flashnext-moorhuhn-halogen-evox2/"><img src="media/gif/moorhuhn-flashnext-halogen.gif" width="720" alt="The last seconds of a Blitz round in Moorland Mayhem, Federsturm, built by Qwen3.8-Flash-Next on Halogen: birds, a combo counter and PERFECT popups, played by a script"></a>
@@ -145,7 +145,9 @@ The same model with the same Moorhuhn prompt, byte for byte, on the same AMD AI 
 overlay. No other agent run on this machine decodes faster, and prompts from 8,000 new tokens up go in
 at a median of 1,120.69 t/s. Faster still are the runs on graphics cards, the two with Strata,
 Qwen4-35B-A3B with Paiton and the two with radiance, and the two of Qwen4-35B-A3B
-with Kapitsa on a Mac Studio, see [Every measured run](#every-measured-run).
+with Kapitsa on a Mac Studio, see [Every measured run](#every-measured-run). A contributed run on the
+same AI MAX 395, on Arch Linux, decodes faster still, 55.66 t/s with Halogen 0.23.9 and the uncensored
+weights of the same model.
 
 | Decode median | Decode p10 to p90 | Prefill from 8,000 new tokens | Requests | Tokens generated | Working window |
 |--:|--:|--:|--:|--:|--:|
@@ -293,7 +295,7 @@ Python 3, no dependencies. `parse_logs.py` also reads a log of your own: pass it
 
 ## Every measured run
 
-Sixteen agent runs have raw server data: nine a server log, two the request log of their server, three
+Eighteen agent runs have raw server data: eleven a server log, two the request log of their server, three
 the request log of a gateway in front of it, two the log of Kapitsa with the times of the agent's session.
 Their speed is the median over every response of 200 tokens or more in that log.
 
@@ -311,6 +313,8 @@ Their speed is the median over every response of 200 tokens or more in that log.
 | Qwen3.8-Flash-Next<br><sub>W4B · Halogen</sub> | Moorhuhn | **38.28** | **32** ✓ | 11 | [log](evidence/logs/qwen38-flashnext-moorhuhn-halogen-evox2.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-moorhuhn-halogen-evox2) |
 | Qwen3.8-Flash-Next<br><sub>UD-Q4_K_XL</sub> | Clair Obscure | **10.93** | 22 | 0 | [log](evidence/logs/qwen38-flashnext-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next/en?lauf=qwen38-flashnext-clairobscure-evox2) |
 | DeepSeek-V4-Flash-0731<br><sub>UD-IQ3_XXS</sub> | Clair Obscure | **7.02** | 16 | 0 | [log](evidence/logs/deepseek-v4-flash-clairobscur-halo.log) · [page](https://benchmark.securesight.ai/m/deepseek-v4-flash-0731/en?lauf=deepseek-v4-flash-clairobscure-evox2) |
+| DeepSeek-V4.1-Flash-1214<br><sub>UD-IQ2_XXS · Gufo · Arch Linux · contributed</sub> | Moorhuhn | **23.48** | 33 | 11 | [log](evidence/logs/deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi/server.log) · [notes](benchmarks/deepseek-v41-flash/moorhuhn-1214-gufo-evox2-linux-pi/LAUF.md) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1214/en?lauf=deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi) |
+| Qwen3.8-Flash-Next-Uncensored<br><sub>IQ4_XS · Halogen 0.23.9 · Arch Linux · contributed</sub> | Moorhuhn | **55.66** | 21 | 10 | [log](evidence/logs/qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi/server.log) · [notes](benchmarks/qwen38-flashnext/moorhuhn-halogen-0239-evox2-linux-pi/LAUF.md) · [page](https://benchmark.securesight.ai/m/qwen38-flash-next-uncensored/en?lauf=qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi) |
 | **Radeon AI PRO R9700 · Threadripper, CachyOS** | | | | | |
 | DeepSeek-V4.1-Flash-1017<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **30.65** | **33** ✓ | 8 | [log](evidence/logs/deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1017/en?lauf=deepseek-v41-flash-moorhuhn-abyss-r9700-cachyos-pi) |
 | DeepSeek-V4.1-Flash-1214<br><sub>IQ2_XXS · Abyss</sub> | Moorhuhn | **31.14** | **32** ✓ | 9 | [log](evidence/logs/deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi/requests.jsonl) · [page](https://benchmark.securesight.ai/m/deepseek-v41-flash-1214/en?lauf=deepseek-v41-flash-1214-moorhuhn-abyss-r9700-cachyos-pi) |
@@ -347,6 +351,8 @@ The Qwen3.8-27B UD-Q4_K_XL log covers only the first 3.2 hours of a run of about
 | Muse-Glimmer-1.5-30B-abliterated 5 bit · radiance · Moorhuhn | 55 of 125 | 51.61 to 137.35 | 1,851.08<br><sub>n = 5</sub> | 18,109 | 98,989 | 23.0 |
 | Qwen4-35B-A3B MLX 4 bit · Kapitsa · Mac Studio · Moorhuhn | 427 of 637 | 119.04 to 166.26<br><sub>summed</sub> | 1,946.74<br><sub>n = 59, summed</sub> | 92,718 | 1,109,035 | 326.1<br><sub>summed over parallel requests; the server computed for 143.4</sub> |
 | Qwen4-35B-A3B MLX 4 bit · Kapitsa · OpenSpec · Mac Studio · Moorhuhn | 979 of 1,539 | 141.32 to 166.24 | 2,184.79<br><sub>n = 23</sub> | 20,867 | 1,119,126 | 132.1 |
+| DeepSeek-V4.1-Flash-1214 UD-IQ2_XXS · Gufo · AI MAX 395 · Moorhuhn | 200 of 266 | 19.12 to 30.22 | 1,011.22<br><sub>n = 7</sub> | 132,680 | 581,963 | 400.0 |
+| Qwen3.8-Flash-Next-Uncensored IQ4_XS · Halogen 0.23.9 · AI MAX 395 · Moorhuhn | 173 of 293 | 44.13 to 67.02 | 1,527.84<br><sub>n = 13</sub> | 215,496 | 217,156 | 92.9 |
 
 <sub><b>n</b> scored responses of all responses · <b>Prefill</b> median t/s over the requests that brought 8,000 new tokens or more, <b>n</b> in that cell being their number; what came from the prompt cache does not count. With four or five such requests the median is a weak figure. Halogen logs no prefill rate, so there it is the new prompt tokens divided by the prefill time the server reports · <b>Tokens</b> generated over all responses · <b>GPU min</b> decode plus prefill as timed by the server; where requests ran at the same time, the sum counts the same minutes more than once. Totals as <code>parse_logs.py</code> prints them: 5,003 scored responses, 8,087,818 tokens generated, 73.6 h of GPU time.</sub>
 
@@ -793,6 +799,10 @@ all of them stated in the scripts' headers:
 - **vLLM with Paiton reports no times per request.** A gateway on the same machine measured them:
   prefill is the new prompt tokens divided by the time to the first token, decode the tokens after
   the first one divided by the time that was left. The two runs on radiance went through the same gateway.
+- **Gufo writes one line per finished request** with its own token counts, the time to the first
+  token and the whole duration. It is read by the same rule as the gateway: prefill is the new prompt
+  tokens divided by the time to the first token, decode the tokens after the first one divided by the
+  rest of the duration.
 
 <details>
 <summary><b>Corrections: three measurement bugs found and fixed in these scripts</b></summary>
@@ -854,7 +864,7 @@ Stated plainly, because a benchmark that hides its gaps is marketing.
 
 | Gap | Affects | Status |
 |---|---|---|
-| **Confirmed quality scores** | nine of twenty-three scored runs | Nine rubric scores are confirmed, the others are proposals. |
+| **Confirmed quality scores** | nine of twenty-five scored runs | Nine rubric scores are confirmed, the others are proposals. |
 | **Energy** | both machines | Not measured. Needs a wall meter or `amdsmi` sampling. |
 | **The same quant on both machines** | any hardware comparison | Without it there is no true head to head, only two lists. |
 | **Agent logs for Laguna S 2.1 and Qwen3.5-122B-A10B** | AMD AI MAX 395 | Both have builds and synthetic sweeps but no agent log, so neither can join the Pareto front. |
@@ -961,6 +971,12 @@ bytes. The measurement bugs found so far are listed under
 | [**gemma4-turboquant-rdna4**](https://github.com/KaiFelixBennett/gemma4-turboquant-rdna4) | Gemma-4-31B with a full 256 K context on an RDNA4 card, TurboQuant KV cache and flash attention for llama.cpp, with real measurements. |
 | [**RadeonForge**](https://github.com/KaiFelixBennett/RadeonForge) | Fine-tuning on Radeon GPUs with QLoRA over ROCm, on Windows via WSL2 and on Linux. With a Gemma-4 example, a live dashboard and validation. |
 | [**llama-cpp-turboquant**](https://github.com/KaiFelixBennett/llama-cpp-turboquant) | The llama.cpp fork with the TurboQuant KV cache on which part of these measurements was produced, build `bd9bd1b`. |
+
+## Community projects
+
+Games from the community that are shared as showcases rather than benchmark runs — no speed figures, not part of the tables.
+
+- [Moorland Mayhem – Featherstorm](community-projects/moorland-mayhem.md) — built by Hermes Agent subagents on the cloud model glm-5.4 (via z.ai) from a German specification: 3 maps, 6 modes, 100 % procedural assets, 253 tests.
 
 ## License and citation
 

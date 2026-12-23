@@ -13,7 +13,7 @@ the script is right.
     python scripts/parse_logs.py --json   emit machine-readable output
     python scripts/parse_logs.py <file>   analyse one log of your own
 
-Six log formats are read, and the script tells them apart by their lines:
+Seven log formats are read, and the script tells them apart by their lines:
 
   llama.cpp  "prompt eval time" and "eval time" lines of llama-server.
   Halogen    one "serve_api: mtp" line per response from halogen-flash-server,
@@ -64,6 +64,14 @@ Six log formats are read, and the script tells them apart by their lines:
              time from the first token to the end, prefill the new prompt tokens
              over the time to the first token, see note 9. The gateway's source
              lies in the run's config/ directory.
+  gufo       a server.log of "gufo serve llm", read from evidence/logs/<run>/. One
+             "[http] ... event=completed" line per finished request carries the
+             server's own token counts and times, for example
+               2026-12-21 11:32:32 [INFO] [http] request=r2 event=completed method=POST
+                 path=/v1/chat/completions status=200 duration_ms=21619.5 outcome=completed
+                 prompt_tokens=8533 prefill_tokens=8533 generated_tokens=139 finish=stop
+                 ... ttft_ms=16092.8 prefill_tps=531.2 decode_tps=25.1 ...
+             Read by the rule of llm-meter, see note 11.
   Kapitsa    a directory evidence/logs/<run>/ with kapitsa.log, the engine's own
              log, and a requests.jsonl in the format of llm-meter, built by
              scripts/kapitsa_timeline.py from that log and the agent's Claude Code
@@ -185,6 +193,17 @@ BANDS = (1, 32, 512, 2048, 8000, 32768)   # lower bounds of the prefill bands, n
 #    they overlap. Prefill is summed the same way over requests reading at the same time. A
 #    run without overlap keeps its own rates. Lines the session does not record, side requests
 #    of Claude Code, carry an estimated end ("time": "estimated") between their neighbours.
+#
+# 11. gufo only: each finished request has one "event=completed" line with the
+#    server's own counts and times. prefill_tokens are the prompt tokens the server had
+#    to read (prompt_tokens minus cached_tokens), ttft_ms the time to the first token and
+#    duration_ms the time from receiving the request to its last token. They are read by
+#    the rule of note 9: prefill is prefill_tokens over the time to the first token, a
+#    lower bound; decode counts the tokens after the first over the rest of the duration.
+#    gufo prints prefill_tps and decode_tps itself; they serve as a cross-check only
+#    (its decode_tps counts the first token too). Requests that did not end with status
+#    200 and outcome "completed" are not answers and are left out. A request is open from
+#    its "event=received" line to its "event=completed" line; the log has whole seconds.
 PAUSE_SECONDS = 60
 METER_LEFT_OUT = {
     "qwen4-35b-moorhuhn-paiton-r9700-cachyos-pi": ("chatcmpl-9d51f94994c26157",),
@@ -265,11 +284,18 @@ def percentile(sorted_values, fraction):
 
 
 # One line per response from halogen-flash-server; see the note at the top. The
-# rounds part is missing when a response ran without speculation.
+# rounds part is missing when a response ran without speculation. Since 0.23 the
+# cached part carries its share as well: "prompt 6987 (6898 cached, 98.7%)".
 HALOGEN = re.compile(
     r"^serve_api: mtp (\d+) tok in ([\d.]+)s = ([\d.]+) t/s"
     r"(?: \| \d+ rounds, commit [\d.]+/round)?"
-    r" \| prompt (\d+)(?: \((\d+) cached\))?, prefill ([\d.]+)s", re.M)
+    r" \| prompt (\d+)(?: \((\d+) cached(?:, [\d.]+%)?\))?, prefill ([\d.]+)s", re.M)
+
+# gufo, note 11: the request lines of its [http] channel, received and completed.
+GUFO = re.compile(
+    r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) \[\w+\] \[http\] request=(\S+) event=(received|completed)"
+    r" method=POST path=/v1/chat/completions(.*)$", re.M)
+GUFO_FIELD = re.compile(r"(\w+)=(\S+)")
 
 # One line per response in Strata's engine log, with the wall clock time in front when
 # scripts/strata_mitschrift.py wrote the copy. Groups: 1-3 time, 4 prompt, 5 reused,
@@ -360,6 +386,40 @@ def abyss_window(rows):
             "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
 
 
+def gufo_rows(txt):
+    """The answered requests of a gufo log with the times they were open, note 11."""
+    import datetime
+    seen, rows, left_out = {}, [], 0
+    for m in GUFO.finditer(txt):
+        t = datetime.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")
+        if m.group(3) == "received":
+            seen[m.group(2)] = t
+            continue
+        f = dict(GUFO_FIELD.findall(m.group(4)))
+        if f.get("status") != "200" or f.get("outcome") != "completed":
+            left_out += 1
+            continue
+        f["id"], f["end"] = m.group(2), t
+        f["start"] = seen.get(m.group(2), t - datetime.timedelta(milliseconds=float(f["duration_ms"])))
+        rows.append(f)
+    return rows, left_out
+
+
+def gufo_window(rows):
+    """Requests answered and working window of a gufo log, notes 5 and 11."""
+    if not rows:
+        return None
+    spans = sorted((r["start"], r["end"]) for r in rows)
+    pauses, end = [], None
+    for s, e in spans:
+        if end is not None and (s - end).total_seconds() > PAUSE_SECONDS:
+            pauses.append((s - end).total_seconds() / 60.0)
+        end = e if end is None else max(end, e)
+    span = (end - spans[0][0]).total_seconds() / 60.0
+    return {"requests": len(spans), "span_minutes": round(span, 1), "pauses": len(pauses),
+            "pause_minutes": round(sum(pauses), 1), "working_minutes": round(span - sum(pauses), 1)}
+
+
 def is_meter(path, txt):
     """True for a requests.jsonl written by llm-meter.mjs, note 9."""
     return os.path.basename(path) == "requests.jsonl" and '"ttftS"' in txt[:2000]
@@ -434,6 +494,7 @@ def analyse(path):
     abyss = os.path.basename(path) == "requests.jsonl" and not meter
     halogen = [] if (abyss or meter) else list(HALOGEN.finditer(txt))
     strata = [] if (abyss or meter or halogen) else list(STRATA.finditer(txt))
+    gufo = not (abyss or meter or halogen or strata) and GUFO.search(txt) is not None
     if meter:
         kapitsa = '"thread"' in txt[:2000]
         fmt = "kapitsa" if kapitsa else "llm-meter"
@@ -584,6 +645,36 @@ def analyse(path):
             "proxy": proxy_figures(txt),
         }
         prefill_ms = sum(float(m.group(6)) * 1000.0 for m in halogen)
+    elif gufo:
+        fmt = "gufo"
+        rows, left_out = gufo_rows(txt)
+        decode, prefill, requests, finish, own = [], [], [], {}, []
+        for r in rows:
+            out, total, first = int(r["generated_tokens"]), float(r["duration_ms"]), float(r["ttft_ms"])
+            if out > 1 and total > first:
+                decode.append(((out - 1) * 1000.0 / (total - first), out, total - first))
+                own.append(float(r["decode_tps"]))
+            new = int(r["prefill_tokens"])
+            if new > 0 and first > 0:
+                prefill.append((new * 1000.0 / first, new, first))
+                requests.append((new, first / 1000.0))
+            finish[r["finish"]] = finish.get(r["finish"], 0) + 1
+        scored = sorted(float(r["decode_tps"]) for r in rows if int(r["generated_tokens"]) >= DECODE_MIN_TOKENS)
+        extra = {
+            "lines": len(rows) + left_out,
+            "left_out": left_out,
+            "prompt_tokens": sum(int(r["prompt_tokens"]) for r in rows),
+            "new_prompt_tokens": sum(int(r["prefill_tokens"]) for r in rows),
+            "reused_tokens": sum(int(r["prompt_tokens"]) - int(r["prefill_tokens"]) for r in rows),
+            "largest_prompt_total": max(int(r["prompt_tokens"]) for r in rows) if rows else None,
+            "new_tokens_median": statistics.median([int(r["prefill_tokens"]) for r in rows]) if rows else None,
+            "drafts_accepted": sum(int(r.get("draft_accepted") or 0) for r in rows),
+            "drafts": sum(int(r.get("draft_proposed") or 0) for r in rows),
+            "printed_decode_median": r2(statistics.median(scored)) if scored else None,
+            "finish": finish,
+            "window": gufo_window(rows),
+        }
+        prefill_ms = sum(float(r["ttft_ms"]) for r in rows)
     else:
         fmt = "llama.cpp"
         requests = None
@@ -612,7 +703,10 @@ def analyse(path):
 
     result = {
         # Abyss and llm-meter runs are directories; their requests.jsonl is named by run, see expected_sums().
-        "log": (extra["run"] + "/requests.jsonl") if (abyss or meter) else os.path.basename(path),
+        # So is every server.log in a run directory.
+        "log": (extra["run"] + "/requests.jsonl") if (abyss or meter) else
+               (os.path.basename(os.path.dirname(os.path.abspath(path))) + "/server.log")
+               if os.path.basename(path) == "server.log" else os.path.basename(path),
         "format": fmt,
         "sha256": hashlib.sha256(raw).hexdigest(),
         "bytes": len(raw),
@@ -674,7 +768,11 @@ def main(argv):
         sums = {}
     else:
         paths = sorted(glob.glob(os.path.join(LOG_DIR, "*.log"))
-                       + glob.glob(os.path.join(LOG_DIR, "*", "requests.jsonl")))
+                       + glob.glob(os.path.join(LOG_DIR, "*", "requests.jsonl"))
+                       # A server.log in a run directory is read only when no requests.jsonl
+                       # lies next to it: there it is evidence, not the source, see note 7.
+                       + [p for p in glob.glob(os.path.join(LOG_DIR, "*", "server.log"))
+                          if not os.path.exists(os.path.join(os.path.dirname(p), "requests.jsonl"))])
         sums = expected_sums()
         if not paths:
             print("No logs in %s" % LOG_DIR)
@@ -761,6 +859,21 @@ def main(argv):
             x = a["window"]
             if x:
                 print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 9]"
+                      % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
+        if "gufo" in r:
+            a = r["gufo"]
+            print("    run      %d answered requests; %d lines left out (not status 200 and completed)   [note 11]"
+                  % (a["lines"] - a["left_out"], a["left_out"]))
+            print("    prompts  %d tokens in total, %d of them new, %d reused; %s new per request in the median; largest prompt %s tokens in total"
+                  % (a["prompt_tokens"], a["new_prompt_tokens"], a["reused_tokens"], a["new_tokens_median"],
+                     a["largest_prompt_total"]))
+            print("    drafts   %d of %d accepted (%s)   gufo's own decode_tps median %s, first token included   finish %s"
+                  % (a["drafts_accepted"], a["drafts"],
+                     ("%.1f %%" % (100.0 * a["drafts_accepted"] / a["drafts"])) if a["drafts"] else "none",
+                     a["printed_decode_median"], ", ".join("%s %d" % kv for kv in sorted(a["finish"].items()))))
+            x = a["window"]
+            if x:
+                print("    window   %d requests answered; %.1f min from the first start to the last answer, %d pauses over %d s totalling %.1f min: working window %.1f min   [notes 5, 11]"
                       % (x["requests"], x["span_minutes"], x["pauses"], PAUSE_SECONDS, x["pause_minutes"], x["working_minutes"]))
         if "abyss" in r:
             a = r["abyss"]

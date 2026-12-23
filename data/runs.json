@@ -1515,5 +1515,141 @@
   },
   "wall_minutes": 42,
   "limit_wait_minutes": 7
+ },
+ {
+  "slug": "deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "quant": "UD-IQ2_XXS (280 GiB)",
+  "engine": "Gufo",
+  "hw": "evox2-arch",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "auto (Voreinstellung von Gufo; pi meldete off)",
+  "decode": {
+   "median": 23.48,
+   "p10": 19.12,
+   "p90": 30.22,
+   "peak": 38.21,
+   "n": 200
+  },
+  "prefill": {
+   "median": 1011.22,
+   "max": 1090.57,
+   "n": 7,
+   "min_new_tokens": 8000
+  },
+  "tokens": 574220,
+  "fixes": null,
+  "code": {
+   "dateien": 69,
+   "zeilen_quelle": 23198,
+   "dateien_test": 11,
+   "zeilen_test": 1082
+  },
+  "quality": 33,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 8,
+   "presentation": 9,
+   "code_quality": 7,
+   "scope": 9,
+   "status": "proposal"
+  },
+  "spec": "DSpark-Entwurfsmodell (Q2K-Q4K, 4,7 GiB)",
+  "build": "Gufo b4ffa66 (Container gufo-runtime, ROCm)",
+  "ctx": 262144,
+  "kv": null,
+  "ub": null,
+  "cmd": "gufo serve llm -m /m/DeepSeek-V4.1-Flash-1214-UD-IQ2_XXS-00001-of-00006.gguf --served-model-name deepseek-v4.1-flash-orig -i 0.0.0.0 -p 8080 -c 262144 --speculative dspark --dspark-model /m/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf",
+  "media": null,
+  "source": "Gufo-Serverprotokoll (server.log), je fertige Anfrage eine Zeile event=completed mit den Zahlen des Servers; 200 von 266 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py (Note 11 und Regel 10)",
+  "note": "Beigesteuerter Lauf: derselbe Auftrag auf einem EVO-X2 mit AMD Ryzen AI Max+ 395 unter Linux, mit Gufo und dem Entwurfsmodell DSpark. Die Unsloth-Quantisierung UD-IQ2_XXS ist 280 GiB groß, mehr als der Rechner Speicher hat; Gufo liest die Experten bei Bedarf von der SSD. Nicht die 132-GB-Datei des Laufs mit Abyss. Agent pi 1.10.0 ohne Projektdateien, Skills und Erweiterungen. pi meldete die Denkstufe off, weil die Provider-Erweiterung das Modell ohne reasoning eingetragen hatte; das Modell dachte trotzdem mit Gufos Voreinstellung auto. Eine Eingabe, nach 6 h 47 min von selbst fertig, kein Weiter. Build und Tests liefen danach sauber.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/deepseek-v41-flash-1214-moorhuhn-gufo-evox2-linux-pi/server.log",
+   "sha256": "b117e75f2d85ff47db9582e51cc44690f95bcf4658371436a1db5ff6e1203680",
+   "bytes": 2710813,
+   "antworten_gesamt": 266,
+   "gewertet": 200,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Decode je Antwort: generated_tokens nach dem ersten geteilt durch duration_ms minus ttft_ms; Prefill je Anfrage: prefill_tokens (neu gelesen) geteilt durch ttft_ms; gewertet ab 8000 neuen Tokens je Anfrage"
+  },
+  "tokens_all": 581963,
+  "responses_all": 266,
+  "requests": 266,
+  "gpu_minutes": {
+   "decode": 383.7,
+   "prefill": 16.3
+  },
+  "largest_prompt_tokens": 132680,
+  "wall_minutes": 408,
+  "datum": "2026-12-21"
+ },
+ {
+  "slug": "qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi",
+  "model": "Qwen3.8-Flash-Next-Uncensored",
+  "quant": "IQ4_XS",
+  "engine": "Halogen",
+  "hw": "evox2-arch",
+  "task": "Moorhuhn",
+  "kind": "agent",
+  "reasoning": "xhigh",
+  "decode": {
+   "median": 55.66,
+   "p10": 44.13,
+   "p90": 67.02,
+   "peak": 76.6,
+   "n": 173
+  },
+  "prefill": {
+   "median": 1527.84,
+   "max": 1712.13,
+   "n": 13,
+   "min_new_tokens": 8000
+  },
+  "tokens": 204334,
+  "fixes": null,
+  "code": {
+   "dateien": 49,
+   "zeilen_quelle": 10215,
+   "dateien_test": 10,
+   "zeilen_test": 799
+  },
+  "quality": 21,
+  "quality_scale": 40,
+  "rubric": {
+   "game_feel": 5,
+   "presentation": 4,
+   "code_quality": 6,
+   "scope": 6,
+   "status": "proposal"
+  },
+  "spec": "MTP",
+  "build": "halogen-flash-server 0.23.9 im Container",
+  "ctx": 262144,
+  "kv": null,
+  "ub": null,
+  "cmd": null,
+  "media": null,
+  "source": "Halogen-Serverprotokoll (halogen-flash-server 0.23.9) ohne Proxy, 173 von 293 Antworten ab 200 Tokens; nachgerechnet von scripts/parse_logs.py und scripts/verify_runs.py",
+  "note": "Beigesteuerter Lauf: derselbe Auftrag auf einem EVO-X2 mit AMD Ryzen AI Max+ 395 unter Linux, mit Halogen 0.23.9 und der Uncensored-Fassung von Qwen3.8-Flash-Next in IQ4_XS (davenetdev, Halogen-Format), also andere Gewichte als in den übrigen Qwen3.8-Flash-Next-Läufen. Agent pi 1.10.0 ohne Projektdateien, Skills und Erweiterungen. pi meldete die Denkstufe off, Halogen setzte aber xhigh als Voreinstellung des Servers. Eine Eingabe, nach 1 h 44 min von selbst fertig, kein Weiter; die Laufzeit stammt aus der Mitschrift des Agenten, das Serverprotokoll hat keine Uhrzeiten. Der Server nennt 293 Antworten, pi 239 Runden: bei 54 Antworten beendete Halogen das Denken nach einem Token, dazu kommt eine kurze Bereitschaftsprobe vor dem Lauf. Build und Tests liefen danach sauber.",
+  "depth": null,
+  "evidence": {
+   "log": "evidence/logs/qwen38-flashnext-moorhuhn-halogen0239-evox2-linux-pi/server.log",
+   "sha256": "f9c5f807cdfe602c9b9bd7bfb315585bd320adc18911a26794904c5931765b02",
+   "bytes": 485260,
+   "antworten_gesamt": 293,
+   "gewertet": 173,
+   "regel": "Antworten ab 200 Tokens; Perzentile nach Rangplatz. Prefill je Anfrage: neue Tokens im Prompt geteilt durch die gemeldete Zeit für den Prefill; gewertet ab 8000 neuen Tokens je Anfrage"
+  },
+  "tokens_all": 217156,
+  "responses_all": 293,
+  "requests": 293,
+  "gpu_minutes": {
+   "decode": 66.5,
+   "prefill": 26.4
+  },
+  "largest_prompt_tokens": 215496,
+  "wall_minutes": 105,
+  "datum": "2026-12-22"
  }
 ]

@@ -31,8 +31,8 @@ Dekodieren (Antworten ab 200 Token, n=200): Median 23.6 t/s, Spanne 16.0–38.3.
 
 - Start des Servers: `gufo serve llm -m /m/DeepSeek-V4.1-Flash-1214-UD-IQ2_XXS-00001-of-00006.gguf --served-model-name deepseek-v4.1-flash-orig -i 0.0.0.0 -p 8080 -c 262144 --speculative dspark --dspark-model /m/DeepSeek-V4.1-Flash-1214-DSpark-draft-Q2K-Q4K.gguf`
 - Aufruf von pi, immer im leeren Ordner `moorhuhn`: `pi -p --mode json --session-dir <ordner> --no-context-files --no-skills --no-extensions -e bench-provider.mjs --model bench/<alias> --thinking xhigh "<Auftragstext>"`
-- Die Erweiterung `bench-provider.mjs` meldet pi nur Adresse, Kontextfenster 262 144 und höchstens 32 768 Token je Antwort. Beide Skripte (`bench-moorhuhn-kai.mjs`, `bench-provider.mjs`) stehen im Repository AncientVoid unter `scripts/evo/`.
-- Im Rohprotokoll liegen Server-Log, `lauf.json` (Kennzahlen und Verlauf je Antwort) und der Startbefehl. Das Verlaufsprotokoll von pi (`pi-session.jsonl`) habe ich auf Wunsch nicht ins Repository gelegt.
+- Die Erweiterung `bench-provider.mjs` meldet pi nur Adresse, Kontextfenster 262 144 und höchstens 32 768 Token je Antwort. Beide Skripte (`bench-moorhuhn-kai.mjs`, `bench-provider.mjs`) liegen in einem nicht öffentlichen Repository.
+- Das Verlaufsprotokoll von pi ist nicht veröffentlicht, die Kennzahlen des Laufs liegen als `lauf.json` im Rohprotokoll.
 
 ## Abweichungen von deinem Protokoll (ehrlich aufgelistet)
 

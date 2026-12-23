@@ -31,8 +31,8 @@ Kein Server-Log, weil es eine Cloud-API ist. Geschwindigkeiten (Tokens je Sekund
 
 - Start des Servers: `(Cloud-API, kein eigener Server) Basisadresse der Schnittstelle: https://api.z.ai/api/coding/paas/v4, Modell glm-5.4`
 - Aufruf von pi, immer im leeren Ordner `moorhuhn`: `pi -p --mode json --session-dir <ordner> --no-context-files --no-skills --no-extensions -e bench-provider.mjs --model bench/<alias> --thinking xhigh "<Auftragstext>"`
-- Die Erweiterung `bench-provider.mjs` meldet pi nur Adresse, Kontextfenster 262 144 und höchstens 32 768 Token je Antwort. Beide Skripte (`bench-moorhuhn-kai.mjs`, `bench-provider.mjs`) stehen im Repository AncientVoid unter `scripts/evo/`.
-- Im Rohprotokoll liegen Server-Log, `lauf.json` (Kennzahlen und Verlauf je Antwort) und der Startbefehl. Das Verlaufsprotokoll von pi (`pi-session.jsonl`) habe ich auf Wunsch nicht ins Repository gelegt.
+- Die Erweiterung `bench-provider.mjs` meldet pi nur Adresse, Kontextfenster 262 144 und höchstens 32 768 Token je Antwort. Beide Skripte (`bench-moorhuhn-kai.mjs`, `bench-provider.mjs`) liegen in einem nicht öffentlichen Repository.
+- Das Verlaufsprotokoll von pi ist nicht veröffentlicht, die Kennzahlen des Laufs liegen als `lauf.json` im Rohprotokoll.
 
 ## Abweichungen von deinem Protokoll (ehrlich aufgelistet)
 

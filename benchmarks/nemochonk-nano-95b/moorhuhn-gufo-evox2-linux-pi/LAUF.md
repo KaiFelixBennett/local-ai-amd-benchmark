@@ -31,8 +31,8 @@ Dekodieren (Antworten ab 200 Token, n=156): Median 63.7 t/s, Spanne 46.9–126.2
 
 - Start des Servers: `gufo serve llm -m /m/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf --served-model-name nemochonk-nano-95b-gufo -i 0.0.0.0 -p 8080 -c 262144 --speculative mtp --mtp-model /m/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf --reasoning-effort max`
 - Aufruf von pi, immer im leeren Ordner `moorhuhn`: `pi -p --mode json --session-dir <ordner> --no-context-files --no-skills --no-extensions -e bench-provider.mjs --model bench/<alias> --thinking xhigh "<Auftragstext>"`
-- Die Erweiterung `bench-provider.mjs` meldet pi nur Adresse, Kontextfenster 262 144 und höchstens 32 768 Token je Antwort. Beide Skripte (`bench-moorhuhn-kai.mjs`, `bench-provider.mjs`) stehen im Repository AncientVoid unter `scripts/evo/`.
-- Im Rohprotokoll liegen Server-Log, `lauf.json` (Kennzahlen und Verlauf je Antwort) und der Startbefehl. Das Verlaufsprotokoll von pi (`pi-session.jsonl`) habe ich auf Wunsch nicht ins Repository gelegt.
+- Die Erweiterung `bench-provider.mjs` meldet pi nur Adresse, Kontextfenster 262 144 und höchstens 32 768 Token je Antwort. Beide Skripte (`bench-moorhuhn-kai.mjs`, `bench-provider.mjs`) liegen in einem nicht öffentlichen Repository.
+- Das Verlaufsprotokoll von pi ist nicht veröffentlicht, die Kennzahlen des Laufs liegen als `lauf.json` im Rohprotokoll.
 
 ## Abweichungen von deinem Protokoll (ehrlich aufgelistet)
 
