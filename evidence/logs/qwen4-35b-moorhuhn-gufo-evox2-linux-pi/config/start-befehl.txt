@@ -1,0 +1,1 @@
+gufo serve llm -m /m/unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --served-model-name qwen4-35b-gufo -i 0.0.0.0 -p 8080 -c 262144 --speculative dflash2 --dflash-model /m/gufo-org/drafter/qwen4/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf --reasoning-effort xhigh

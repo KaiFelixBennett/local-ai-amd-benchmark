@@ -1,0 +1,1 @@
+gufo serve llm -m /m/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/UD-Q4_K_XL/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf --served-model-name nemochonk-nano-95b-gufo -i 0.0.0.0 -p 8080 -c 262144 --speculative mtp --mtp-model /m/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf --reasoning-effort max

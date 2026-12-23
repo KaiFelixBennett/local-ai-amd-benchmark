@@ -1,0 +1,1 @@
+gufo serve llm -m /m/unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-Q4_K_XL.gguf --served-model-name inkling-2-mini-gufo -i 0.0.0.0 -p 8080 -c 262144 --speculative dflash2 --dflash-model /m/gufo-org/drafter/inkling/Inkling-2-Mini-DFlash2-Q4_K_M.gguf --reasoning-effort xhigh

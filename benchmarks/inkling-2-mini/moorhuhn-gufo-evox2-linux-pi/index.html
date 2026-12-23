@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Moorland Mayhem – Featherstorm</title>
+    <meta
+      name="description"
+      content="Moorland Mayhem – Featherstorm: ein humorvoller Cartoon-Arcade-Shooter über das Moor."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%231d3b2a'/%3E%3Cpath d='M32 14c8 2 12 10 12 18s-6 12-12 16c-6-4-12-10-12-18s6-16 12-18z' fill='%23f6c453'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23f3ead8'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-frame">
+        <div id="game-mount"></div>
+        <div id="hud" class="hidden" aria-hidden="true"></div>
+        <div id="screen-root"></div>
+      </div>
+
+      <!-- Boot/Splash -->
+      <div id="screen-boot" class="screen visible">
+        <div class="boot-card">
+          <div class="boot-feather">🪺</div>
+          <h1 class="boot-title">Moorland Mayhem</h1>
+          <p class="boot-sub">Featherstorm</p>
+          <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+          <p class="boot-note" id="boot-status">Lade Moor …</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

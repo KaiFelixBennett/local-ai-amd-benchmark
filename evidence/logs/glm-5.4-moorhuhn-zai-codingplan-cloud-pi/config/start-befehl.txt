@@ -1,0 +1,1 @@
+(Cloud-API, kein eigener Server) Basisadresse der Schnittstelle: https://api.z.ai/api/coding/paas/v4, Modell glm-5.4
